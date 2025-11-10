@@ -89,30 +89,13 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span data-testid="text-footer-address">Luxembourg</span>
+                <div data-testid="text-footer-address">
+                  <div className="font-medium">Purefy Luxembourg</div>
+                  <div>16 Duarrefstrooss</div>
+                  <div>9990 Wäisswampech</div>
+                </div>
               </li>
             </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-border pt-8 mb-8">
-          <div className="bg-accent/30 rounded-lg p-6">
-            <h3 className="font-semibold mb-3" data-testid="text-footer-career-title">
-              Rejoindre l'équipe de Purefy ?
-            </h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Déposez votre CV par email, et un texte bref expliquant votre candidature spontanée.
-              Exemple de profils recherchés: techniques, commerciaux, ...
-            </p>
-            <Button 
-              variant="outline" 
-              asChild
-              data-testid="button-footer-career"
-            >
-              <a href="mailto:rh@purefy.lu?subject=Je souhaite déposer ma candidature">
-                Envoyer mon CV par email
-              </a>
-            </Button>
           </div>
         </div>
 
