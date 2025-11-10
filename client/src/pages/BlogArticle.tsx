@@ -7,6 +7,8 @@ import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
 import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.webp";
 import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.webp";
+import Reveal from "@/components/Reveal";
+import { fadeInUp } from "@/lib/animations";
 
 const articles: Record<string, {
   title: string;
@@ -166,14 +168,17 @@ export default function BlogArticle() {
       <main className="flex-1">
         <article className="py-12 md:py-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Link href="/blog">
+            <Reveal variants={fadeInUp}>
+              <Link href="/blog">
               <button className="flex items-center gap-2 text-muted-foreground hover-elevate px-2 py-1 rounded-md mb-8">
                 <ArrowLeft className="w-4 h-4" />
                 Retour au blog
               </button>
-            </Link>
+              </Link>
+            </Reveal>
 
-            <div className="mb-8">
+            <Reveal delay={0.1} variants={fadeInUp}>
+              <div className="mb-8">
               <Badge variant="secondary" className="mb-4">
                 {article.category}
               </Badge>
@@ -190,19 +195,23 @@ export default function BlogArticle() {
                   {article.readTime}
                 </span>
               </div>
-            </div>
+              </div>
+            </Reveal>
 
             {article.image && (
-              <div className="mb-12 rounded-xl overflow-hidden">
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <div className="mb-12 rounded-xl overflow-hidden">
                 <img 
                   src={article.image} 
                   alt={article.title}
                   className="w-full h-auto"
                 />
-              </div>
+                </div>
+              </Reveal>
             )}
 
-            <div 
+            <Reveal delay={0.3} variants={fadeInUp}>
+              <div 
               className="prose prose-lg max-w-none"
               dangerouslySetInnerHTML={{ 
                 __html: article.content
@@ -221,9 +230,11 @@ export default function BlogArticle() {
                   })
                   .join('')
               }}
-            />
+              />
+            </Reveal>
 
-            <div className="mt-16 p-8 bg-primary/5 rounded-xl">
+            <Reveal delay={0.4} variants={fadeInUp}>
+              <div className="mt-16 p-8 bg-primary/5 rounded-xl">
               <h3 className="text-2xl font-bold mb-4">
                 Intéressé par nos solutions d'adoucissement d'eau ?
               </h3>
@@ -235,7 +246,8 @@ export default function BlogArticle() {
                   Demander un devis gratuit
                 </button>
               </Link>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </article>
       </main>

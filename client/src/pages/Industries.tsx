@@ -7,6 +7,8 @@ import { Factory, Zap, Settings, BarChart, Clock, Shield } from "lucide-react";
 import industrialImage from "@assets/generated_images/Industrial_water_treatment_eb6ae880.webp";
 import medicalWaterImage from "@assets/pexels-shvets-production-8413097_1762787377030.webp";
 import foodIndustryImage from "@assets/MjAyMzA3ZDkyODY1MjgxMGM2NDNlZDIxMGZlMDg3NGE4OTQwNTc_1762789511735.webp";
+import Reveal from "@/components/Reveal";
+import { fadeInUp } from "@/lib/animations";
 
 import { Link } from "wouter";
 
@@ -16,7 +18,8 @@ export default function Industries() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="relative min-h-[500px] flex items-center overflow-hidden">
+        <Reveal>
+          <div className="relative min-h-[500px] flex items-center overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${industrialImage})` }}
@@ -40,21 +43,25 @@ export default function Industries() {
               </Button>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
+            <Reveal variants={fadeInUp}>
+              <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
                 Votre partenaire unique pour vos systèmes d'eau
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
                 Simplifiez votre gestion en choisissant un seul intermédiaire et sous-traitant pour vos systèmes d'eau.
               </p>
-            </div>
+              </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Card className="p-8">
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Factory className="w-7 h-7 text-primary" />
                 </div>
@@ -64,8 +71,10 @@ export default function Industries() {
                   intercommunales et autres grands sites industriels.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Zap className="w-7 h-7 text-primary" />
                 </div>
@@ -75,8 +84,10 @@ export default function Industries() {
                   Réduisez la consommation et les coûts opérationnels.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.3} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Settings className="w-7 h-7 text-primary" />
                 </div>
@@ -86,8 +97,10 @@ export default function Industries() {
                   Prolongez la durée de vie de vos équipements.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.4} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <BarChart className="w-7 h-7 text-primary" />
                 </div>
@@ -97,8 +110,10 @@ export default function Industries() {
                   Optimisez vos processus industriels.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.5} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Clock className="w-7 h-7 text-primary" />
                 </div>
@@ -108,8 +123,10 @@ export default function Industries() {
                   Minimisez les temps d'arrêt de production.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8 bg-primary text-primary-foreground">
+              <Reveal delay={0.6} variants={fadeInUp}>
+                <Card className="p-8 bg-primary text-primary-foreground">
                 <div className="w-14 h-14 rounded-lg bg-white/20 flex items-center justify-center mb-6">
                   <Shield className="w-7 h-7" />
                 </div>
@@ -119,31 +136,37 @@ export default function Industries() {
                   Un seul partenaire pour tous vos besoins.
                 </p>
               </Card>
+              </Reveal>
             </div>
 
             <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="rounded-lg overflow-hidden shadow-lg">
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={medicalWaterImage} 
                   alt="Hygiène médicale - Eau pure pour secteur hospitalier et soins de santé"
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
-              </div>
-              <div className="rounded-lg overflow-hidden shadow-lg">
+                </div>
+              </Reveal>
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={foodIndustryImage} 
                   alt="Industrie agroalimentaire - Systèmes de traitement d'eau pour production industrielle"
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
-              </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
-          <div className="max-w-4xl mx-auto text-center">
+          <Reveal variants={fadeInUp}>
+            <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Solutions industrielles sur mesure
             </h2>
@@ -154,7 +177,8 @@ export default function Industries() {
             <Button size="lg" asChild>
               <Link href="/contact">Demander une étude technique</Link>
             </Button>
-          </div>
+            </div>
+          </Reveal>
         </section>
 
         <PartnersLogos 

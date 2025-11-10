@@ -7,6 +7,8 @@ import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
 import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.webp";
 import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.webp";
+import Reveal from "@/components/Reveal";
+import { fadeInUp } from "@/lib/animations";
 
 const blogPosts = [
   {
@@ -46,7 +48,8 @@ export default function Blog() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="bg-gradient-to-br from-primary/10 to-accent/10 py-20">
+        <Reveal>
+          <div className="bg-gradient-to-br from-primary/10 to-accent/10 py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
               Blog Purefy
@@ -56,13 +59,15 @@ export default function Blog() {
               sur le traitement de l'eau.
             </p>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {blogPosts.map((post) => (
-                <Card 
+              {blogPosts.map((post, index) => (
+                <Reveal key={post.id} delay={index * 0.1} variants={fadeInUp}>
+                  <Card 
                   key={post.id} 
                   className="overflow-hidden hover-elevate transition-all duration-300 group"
                   data-testid={`card-blog-${post.id}`}
@@ -103,6 +108,7 @@ export default function Blog() {
                     </Link>
                   </div>
                 </Card>
+                </Reveal>
               ))}
             </div>
           </div>

@@ -9,6 +9,8 @@ import waterGlassImage from "@assets/pexels-mikhail-nilov-6933132_1762777364339.
 import familyKitchenImage from "@assets/pexels-rdne-5593640_1762777364339.webp";
 import handWashingImage from "@assets/pexels-ketut-subiyanto-4474058_1762777364340.webp";
 import childFishImage from "@assets/pexels-mart-production-8434582_1762777364340.webp";
+import Reveal from "@/components/Reveal";
+import { fadeInUp } from "@/lib/animations";
 
 import { Link } from "wouter";
 
@@ -18,7 +20,8 @@ export default function Particuliers() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="relative min-h-[600px] flex items-center overflow-hidden">
+        <Reveal>
+          <div className="relative min-h-[600px] flex items-center overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${happyFamilyImage})` }}
@@ -43,12 +46,14 @@ export default function Particuliers() {
               </Button>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <div>
+              <Reveal variants={fadeInUp}>
+                <div>
                 <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
                   Aux petits soins
                 </p>
@@ -71,37 +76,46 @@ export default function Particuliers() {
                 <Button asChild data-testid="button-care-quote">
                   <Link href="/contact">Demander un devis gratuit</Link>
                 </Button>
-              </div>
+                </div>
+              </Reveal>
 
               <div className="grid grid-cols-2 gap-6">
-                <Card className="p-6 bg-primary text-primary-foreground">
+                <Reveal delay={0.1} variants={fadeInUp}>
+                  <Card className="p-6 bg-primary text-primary-foreground">
                   <div className="text-4xl font-bold mb-2">+2000</div>
                   <p className="text-sm opacity-90">familles luxembourgeoises</p>
                   <p className="text-xs mt-2 opacity-75">
                     Faites confiance à l'expérience de milliers de familles satisfaites
                   </p>
                 </Card>
-                <Card className="p-6">
+                </Reveal>
+                <Reveal delay={0.2} variants={fadeInUp}>
+                  <Card className="p-6">
                   <div className="text-4xl font-bold text-primary mb-2">+3M</div>
                   <p className="text-sm text-muted-foreground">de litres d'eau adoucie</p>
                   <p className="text-xs mt-2 text-muted-foreground">
                     Une eau pure au quotidien pour votre famille
                   </p>
                 </Card>
-                <Card className="p-6">
+                </Reveal>
+                <Reveal delay={0.3} variants={fadeInUp}>
+                  <Card className="p-6">
                   <div className="text-4xl font-bold text-primary mb-2">100%</div>
                   <p className="text-sm text-muted-foreground">satisfaction client</p>
                   <p className="text-xs mt-2 text-muted-foreground">
                     Notre priorité : votre bien-être familial
                   </p>
                 </Card>
-                <Card className="p-6 bg-accent/30">
+                </Reveal>
+                <Reveal delay={0.4} variants={fadeInUp}>
+                  <Card className="p-6 bg-accent/30">
                   <div className="text-4xl font-bold text-primary mb-2">À vie</div>
                   <p className="text-sm text-muted-foreground">garantie incluse</p>
                   <p className="text-xs mt-2 text-muted-foreground">
                     Tranquillité d'esprit garantie
                   </p>
                 </Card>
+                </Reveal>
               </div>
             </div>
           </div>
@@ -110,14 +124,17 @@ export default function Particuliers() {
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
-              <div className="order-2 lg:order-1">
+              <Reveal variants={fadeInUp}>
+                <div className="order-2 lg:order-1">
                 <img 
                   src={waterGlassImage} 
                   alt="Eau pure avec citron" 
                   className="rounded-lg shadow-lg w-full h-auto object-cover"
                 />
-              </div>
-              <div className="order-1 lg:order-2">
+                </div>
+              </Reveal>
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <div className="order-1 lg:order-2">
                 <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
                   Une eau plus saine
                 </p>
@@ -132,11 +149,13 @@ export default function Particuliers() {
                   Une eau douce et pure pour toute la famille, c'est la garantie d'un quotidien plus sain, 
                   d'économies substantielles et d'un confort incomparable.
                 </p>
-              </div>
+                </div>
+              </Reveal>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <Card className="p-8 text-center">
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <Card className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
                   <TrendingDown className="w-8 h-8 text-primary" />
                 </div>
@@ -147,8 +166,10 @@ export default function Particuliers() {
                   à cause du calcaire. L'eau calcaire met plus longtemps à chauffer.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8 text-center">
+              <Reveal delay={0.3} variants={fadeInUp}>
+                <Card className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
                   <Sparkles className="w-8 h-8 text-primary" />
                 </div>
@@ -159,8 +180,10 @@ export default function Particuliers() {
                   de produits ménagers. Avec l'eau douce, vos produits deviennent plus efficaces.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8 text-center">
+              <Reveal delay={0.4} variants={fadeInUp}>
+                <Card className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
                   <Droplets className="w-8 h-8 text-primary" />
                 </div>
@@ -171,8 +194,10 @@ export default function Particuliers() {
                   Pour une famille de 4, ça fait 14 kilos de plastique par an !
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8 text-center bg-primary text-primary-foreground">
+              <Reveal delay={0.5} variants={fadeInUp}>
+                <Card className="p-8 text-center bg-primary text-primary-foreground">
                 <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-6">
                   <Home className="w-8 h-8" />
                 </div>
@@ -183,6 +208,7 @@ export default function Particuliers() {
                   café, ils subissent tous une durée de vie diminuée.
                 </p>
               </Card>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -190,14 +216,17 @@ export default function Particuliers() {
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
-              <div>
+              <Reveal variants={fadeInUp}>
+                <div>
                 <img 
                   src={familyKitchenImage} 
                   alt="Famille utilisant l'eau du robinet" 
                   className="rounded-lg shadow-lg w-full h-auto object-cover"
                 />
-              </div>
-              <div>
+                </div>
+              </Reveal>
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <div>
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
                   Une eau pure pour toute la famille, au quotidien
                 </h2>
@@ -209,20 +238,24 @@ export default function Particuliers() {
                   Avec Purefy, transformez l'eau de votre robinet en une source de bien-être quotidien 
                   pour toute la famille. Plus besoin d'acheter des bouteilles d'eau en plastique !
                 </p>
-              </div>
+                </div>
+              </Reveal>
             </div>
 
-            <div className="text-center mb-16">
+            <Reveal variants={fadeInUp}>
+              <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
                 Les bénéfices d'un adoucisseur Purefy pour votre famille
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
                 Améliorez le quotidien de toute votre famille avec une eau douce et pure
               </p>
-            </div>
+              </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-              <Card className="p-8">
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Heart className="w-7 h-7 text-primary" />
                 </div>
@@ -232,8 +265,10 @@ export default function Particuliers() {
                   profiteront d'une eau douce qui respecte la peau et les cheveux.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Wallet className="w-7 h-7 text-primary" />
                 </div>
@@ -243,8 +278,10 @@ export default function Particuliers() {
                   Un investissement rentable pour votre budget familial.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.3} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Home className="w-7 h-7 text-primary" />
                 </div>
@@ -254,8 +291,10 @@ export default function Particuliers() {
                   Prolongez la durée de vie de votre équipement.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.4} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Sparkles className="w-7 h-7 text-primary" />
                 </div>
@@ -265,8 +304,10 @@ export default function Particuliers() {
                   Utilisez moins de lessive et d'adoucissant.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8">
+              <Reveal delay={0.5} variants={fadeInUp}>
+                <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Users className="w-7 h-7 text-primary" />
                 </div>
@@ -276,8 +317,10 @@ export default function Particuliers() {
                   Un service de proximité pour votre tranquillité d'esprit.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-8 bg-primary text-primary-foreground">
+              <Reveal delay={0.6} variants={fadeInUp}>
+                <Card className="p-8 bg-primary text-primary-foreground">
                 <div className="w-14 h-14 rounded-lg bg-white/20 flex items-center justify-center mb-6">
                   <Shield className="w-7 h-7" />
                 </div>
@@ -287,10 +330,12 @@ export default function Particuliers() {
                   sur tous nos adoucisseurs d'eau. Pour votre famille, pour longtemps.
                 </p>
               </Card>
+              </Reveal>
             </div>
 
             <div className="grid lg:grid-cols-2 gap-8">
-              <div className="relative rounded-lg overflow-hidden shadow-lg h-[400px]">
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <div className="relative rounded-lg overflow-hidden shadow-lg h-[400px]">
                 <img 
                   src={handWashingImage} 
                   alt="Lavage de mains avec eau douce" 
@@ -304,8 +349,10 @@ export default function Particuliers() {
                     </p>
                   </div>
                 </div>
-              </div>
-              <div className="relative rounded-lg overflow-hidden shadow-lg h-[400px]">
+                </div>
+              </Reveal>
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <div className="relative rounded-lg overflow-hidden shadow-lg h-[400px]">
                 <img 
                   src={childFishImage} 
                   alt="Enfant avec eau pure" 
@@ -319,13 +366,15 @@ export default function Particuliers() {
                     </p>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary/5 to-accent/5">
-          <div className="max-w-4xl mx-auto text-center">
+          <Reveal variants={fadeInUp}>
+            <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Prêt à offrir une eau pure à votre famille ?
             </h2>
@@ -339,7 +388,8 @@ export default function Particuliers() {
             <Button size="lg" asChild data-testid="button-final-quote">
               <Link href="/contact">Obtenir mon devis gratuit</Link>
             </Button>
-          </div>
+            </div>
+          </Reveal>
         </section>
       </main>
       <Footer />

@@ -10,6 +10,8 @@ import technicianKitchenImage from "@assets/470001293_1066496768607609_407025310
 import purefyVanImage from "@assets/150935037_182362957020999_7742851986644368259_n_1762780862050.webp";
 import carWashImage from "@assets/pexels-pixabay-372810_1762787255082.webp";
 import officeWaterImage from "@assets/pexels-cottonbro-4098232_1762787255068.webp";
+import Reveal from "@/components/Reveal";
+import { fadeInUp } from "@/lib/animations";
 
 import { Link } from "wouter";
 
@@ -19,7 +21,8 @@ export default function Entreprises() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="relative min-h-[600px] flex items-center overflow-hidden">
+        <Reveal>
+          <div className="relative min-h-[600px] flex items-center overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${technicianSoftenerImage})` }}
@@ -47,12 +50,14 @@ export default function Entreprises() {
               </Button>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <div>
+              <Reveal variants={fadeInUp}>
+                <div>
                 <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
                   Aux petits soins
                 </p>
@@ -74,41 +79,51 @@ export default function Entreprises() {
                   attentes et de mettre en exergue la solution optimale. Le tout, jusqu'à -25% d'économies par 
                   rapport aux concurrents sur le marché, pour la même gamme de produits.
                 </p>
-              </div>
+                </div>
+              </Reveal>
 
               <div className="grid grid-cols-2 gap-6">
-                <Card className="p-6 bg-primary text-primary-foreground">
+                <Reveal delay={0.1} variants={fadeInUp}>
+                  <Card className="p-6 bg-primary text-primary-foreground">
                   <div className="text-4xl font-bold mb-2">300+</div>
                   <p className="text-sm opacity-90">installations</p>
                   <p className="text-xs mt-2 opacity-75">
                     au Luxembourg
                   </p>
                 </Card>
-                <Card className="p-6">
+                </Reveal>
+                <Reveal delay={0.2} variants={fadeInUp}>
+                  <Card className="p-6">
                   <div className="text-4xl font-bold text-primary mb-2">+1.2M</div>
                   <p className="text-sm text-muted-foreground">litres d'eau adoucie</p>
                   <p className="text-xs mt-2 text-muted-foreground">
                     chaque mois
                   </p>
                 </Card>
-                <Card className="p-6">
+                </Reveal>
+                <Reveal delay={0.3} variants={fadeInUp}>
+                  <Card className="p-6">
                   <div className="text-4xl font-bold text-primary mb-2">25%</div>
                   <p className="text-sm text-muted-foreground">d'économies</p>
                   <p className="text-xs mt-2 text-muted-foreground">
                     vs. la concurrence
                   </p>
                 </Card>
-                <Card className="p-6 bg-accent/30">
+                </Reveal>
+                <Reveal delay={0.4} variants={fadeInUp}>
+                  <Card className="p-6 bg-accent/30">
                   <div className="text-4xl font-bold text-primary mb-2">24/7</div>
                   <p className="text-sm text-muted-foreground">support client</p>
                   <p className="text-xs mt-2 text-muted-foreground">
                     Service réactif
                   </p>
                 </Card>
+                </Reveal>
               </div>
             </div>
 
-            <div className="mt-16 p-8 bg-muted/30 rounded-lg">
+            <Reveal delay={0.1} variants={fadeInUp}>
+              <div className="mt-16 p-8 bg-muted/30 rounded-lg">
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
@@ -141,23 +156,27 @@ export default function Entreprises() {
                   </div>
                 </div>
               </div>
-            </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Vos problèmes, nos solutions
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                Des solutions adaptées à chaque secteur d'activité au Luxembourg
-              </p>
-            </div>
+            <Reveal variants={fadeInUp}>
+              <div className="text-center mb-16">
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  Vos problèmes, nos solutions
+                </h2>
+                <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                  Des solutions adaptées à chaque secteur d'activité au Luxembourg
+                </p>
+              </div>
+            </Reveal>
 
             <div className="grid lg:grid-cols-3 gap-8 mb-16">
-              <Card className="p-10 hover-elevate">
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <Card className="p-10 hover-elevate">
                 <div className="mb-6">
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Building2 className="w-8 h-8 text-primary" />
@@ -178,8 +197,10 @@ export default function Entreprises() {
                   peut déplaire à vos clients.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-10 hover-elevate">
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <Card className="p-10 hover-elevate">
                 <div className="mb-6">
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Car className="w-8 h-8 text-primary" />
@@ -199,8 +220,10 @@ export default function Entreprises() {
                   lavage de voiture et du car-washing.
                 </p>
               </Card>
+              </Reveal>
 
-              <Card className="p-10 hover-elevate">
+              <Reveal delay={0.3} variants={fadeInUp}>
+                <Card className="p-10 hover-elevate">
                 <div className="mb-6">
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Briefcase className="w-8 h-8 text-primary" />
@@ -222,49 +245,59 @@ export default function Entreprises() {
                   qualité dans les espaces de travail.
                 </p>
               </Card>
+              </Reveal>
             </div>
 
             <div className="mt-16 grid lg:grid-cols-2 gap-8">
-              <div className="rounded-lg overflow-hidden shadow-lg">
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={carWashImage} 
                   alt="Station de lavage automobile utilisant l'eau adoucie Purefy"
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
-              </div>
-              <div className="rounded-lg overflow-hidden shadow-lg">
+                </div>
+              </Reveal>
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={officeWaterImage} 
                   alt="Espace de travail professionnel avec eau pure Purefy"
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
-              </div>
+                </div>
+              </Reveal>
             </div>
 
-            <div className="mt-8 rounded-lg overflow-hidden shadow-lg">
+            <Reveal delay={0.3} variants={fadeInUp}>
+              <div className="mt-8 rounded-lg overflow-hidden shadow-lg">
               <img 
                 src={technicianKitchenImage} 
                 alt="Technicien Purefy intervenant dans une cuisine professionnelle au Luxembourg"
                 className="w-full h-auto object-cover"
               />
-            </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <div className="rounded-lg overflow-hidden shadow-lg">
+              <Reveal variants={fadeInUp}>
+                <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={purefyVanImage} 
                   alt="Véhicule de service Purefy Luxembourg - intervention rapide"
                   className="w-full h-full object-cover"
                 />
-              </div>
+                </div>
+              </Reveal>
 
-              <div>
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <div>
                 <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
                   Service professionnel
                 </p>
@@ -319,14 +352,16 @@ export default function Entreprises() {
                     </div>
                   </div>
                 </div>
-              </div>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
+            <Reveal variants={fadeInUp}>
+              <div className="text-center mb-16">
               <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
                 Nos références
               </p>
@@ -337,25 +372,34 @@ export default function Entreprises() {
                 Purefy participe au traitement et à l'adoucissement de l'eau de nombreuses entreprises 
                 au Luxembourg
               </p>
-            </div>
+              </div>
+            </Reveal>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <Card className="p-8 text-center">
+              <Reveal delay={0.1} variants={fadeInUp}>
+                <Card className="p-8 text-center">
                 <div className="text-4xl font-bold text-primary mb-2">300+</div>
                 <p className="text-sm text-muted-foreground">installations au Luxembourg</p>
               </Card>
-              <Card className="p-8 text-center">
+              </Reveal>
+              <Reveal delay={0.2} variants={fadeInUp}>
+                <Card className="p-8 text-center">
                 <div className="text-4xl font-bold text-primary mb-2">50+</div>
                 <p className="text-sm text-muted-foreground">restaurants équipés</p>
               </Card>
-              <Card className="p-8 text-center">
+              </Reveal>
+              <Reveal delay={0.3} variants={fadeInUp}>
+                <Card className="p-8 text-center">
                 <div className="text-4xl font-bold text-primary mb-2">30+</div>
                 <p className="text-sm text-muted-foreground">stations de lavage</p>
               </Card>
-              <Card className="p-8 text-center">
+              </Reveal>
+              <Reveal delay={0.4} variants={fadeInUp}>
+                <Card className="p-8 text-center">
                 <div className="text-4xl font-bold text-primary mb-2">100%</div>
                 <p className="text-sm text-muted-foreground">satisfaction client</p>
               </Card>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -366,7 +410,8 @@ export default function Entreprises() {
         />
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
+          <Reveal variants={fadeInUp}>
+            <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Besoin d'une analyse d'eau ou d'un devis personnalisé ?
             </h2>
@@ -378,7 +423,8 @@ export default function Entreprises() {
             <Button size="lg" asChild data-testid="button-cta-quote">
               <Link href="/contact">Obtenir mon devis gratuit</Link>
             </Button>
-          </div>
+            </div>
+          </Reveal>
         </section>
       </main>
       <Footer />
