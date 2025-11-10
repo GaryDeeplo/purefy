@@ -11,6 +11,8 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and Vite for fast builds. Styling is managed with Tailwind CSS and custom design tokens, complemented by Shadcn/ui (based on Radix UI) for accessible UI components. State management is handled by TanStack Query, and forms use React Hook Form with Zod validation. The architecture follows a component-based structure, emphasizes responsive design with a mobile-first approach, and uses strict TypeScript for type checking. All images are optimized to WebP format for performance.
 
+**Animation System:** The site features a comprehensive scroll-triggered animation system using Framer Motion with Intersection Observer API. A reusable `Reveal` component wraps content sections to fade them in as users scroll. The system respects `prefers-reduced-motion` for accessibility, supports configurable delay for stagger effects on card grids, and includes a `ScrollToTop` component that automatically scrolls to the top on route changes. Animation variants (fadeIn, fadeInUp, fadeInDown) are centralized in `client/src/lib/animations.ts` for consistency.
+
 ### Backend Architecture
 The backend uses Node.js with Express.js and TypeScript. It features a modular route registration pattern and currently employs an in-memory storage solution (MemStorage) with an interface-based design for easy future integration with a database. API endpoints exist for creating and retrieving contact messages, with Zod schema validation applied on both client and server sides. Key decisions include a storage abstraction layer and environment-based configuration.
 
@@ -50,5 +52,22 @@ The development environment leverages Vite with HMR for efficient development. T
 - **clsx & tailwind-merge:** Conditional className utilities.
 - **autoprefixer:** CSS vendor prefix automation.
 
+### Animation & Motion
+- **Framer Motion:** Production-ready motion library for React animations.
+- **Intersection Observer API:** Native browser API for viewport detection (used by Reveal component).
+
 ### Date & Time
 - **date-fns:** Lightweight date manipulation library.
+
+## Routing Structure
+All pages use Wouter for client-side routing with the following URL structure:
+- `/` - Homepage
+- `/entreprise` - Company information page
+- `/secteurs/particuliers` - Residential customers page
+- `/secteurs/entreprises` - Business customers page
+- `/secteurs/industries` - Industrial customers page
+- `/blog` - Blog listing page
+- `/blog/:id` - Individual blog article pages
+- `/contact` - Contact form page
+
+Note: Sector pages use the `/secteurs/` prefix by design for better site information architecture.
