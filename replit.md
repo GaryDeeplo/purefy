@@ -36,6 +36,13 @@ The site is built as a modern multi-page application with seven complete pages s
   - Added professional stock images to all 3 blog articles (car washing, tap water, cooking)
   - Updated all article dates to 2025 (October, September, August)
   - All blog posts now have featured images on both listing and detail pages
+- Created reusable PartnersLogos component showcasing 16 prestigious partner brands
+  - Added to Homepage with title "Ils nous font confiance"
+  - Added to Entreprises page with title "Des entreprises de renom nous font confiance"
+  - Added to Industries page with title "Des groupes industriels nous font confiance"
+  - Features logos from Royal Standard, Novotel, Ibis, ING, Dell, Accor, SNCB, Keolis and more
+  - Grayscale effect with color on hover for elegant presentation
+  - Fully responsive grid layout adapting to screen sizes
 - Enhanced Luxembourg local identity throughout the site
   - Hero emphasizes "Entreprise luxembourgeoise" messaging
   - Footer displays complete Luxembourg address: 16 Duarrefstrooss, 9990 Wäisswampech

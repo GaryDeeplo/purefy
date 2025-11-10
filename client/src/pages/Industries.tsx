@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import PartnersLogos from "@/components/PartnersLogos";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Factory, Zap, Settings, BarChart, Clock, Shield } from "lucide-react";
@@ -135,6 +136,11 @@ export default function Industries() {
             </Button>
           </div>
         </section>
+
+        <PartnersLogos 
+          title="Des groupes industriels nous font confiance"
+          subtitle="Purefy équipe de nombreux sites industriels, hôpitaux, casernes et infrastructures majeures"
+        />
       </main>
       <Footer />
     </div>

@@ -4,6 +4,7 @@ import ExpertiseCards from "@/components/ExpertiseCards";
 import ValuesGrid from "@/components/ValuesGrid";
 import FeaturedArticle from "@/components/FeaturedArticle";
 import Testimonial from "@/components/Testimonial";
+import PartnersLogos from "@/components/PartnersLogos";
 import QuoteForm from "@/components/QuoteForm";
 import Footer from "@/components/Footer";
 
@@ -15,6 +16,10 @@ export default function Home() {
         <Hero />
         <ExpertiseCards />
         <ValuesGrid />
+        <PartnersLogos 
+          title="Ils nous font confiance"
+          subtitle="De nombreuses entreprises de renom au Luxembourg et en Belgique font confiance à Purefy pour leur traitement de l'eau"
+        />
         <FeaturedArticle />
         <Testimonial />
         <QuoteForm />

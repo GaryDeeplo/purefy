@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import PartnersLogos from "@/components/PartnersLogos";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -338,6 +339,11 @@ export default function Entreprises() {
             </div>
           </div>
         </section>
+
+        <PartnersLogos 
+          title="Des entreprises de renom nous font confiance"
+          subtitle="Purefy accompagne de nombreuses entreprises prestigieuses au Luxembourg et en Belgique"
+        />
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
