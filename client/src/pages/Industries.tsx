@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Factory, Zap, Settings, BarChart, Clock, Shield } from "lucide-react";
 import industrialImage from "@assets/generated_images/Industrial_water_treatment_eb6ae880.png";
+import medicalWaterImage from "@assets/pexels-shvets-production-8413097_1762787377030.jpg";
 
 export default function Industries() {
   const scrollToQuote = () => {
@@ -118,6 +119,15 @@ export default function Industries() {
                   Un seul partenaire pour tous vos besoins.
                 </p>
               </Card>
+            </div>
+
+            <div className="mt-16 rounded-lg overflow-hidden shadow-lg">
+              <img 
+                src={medicalWaterImage} 
+                alt="Hygiène médicale - Eau pure pour secteur hospitalier et soins de santé"
+                className="w-full h-auto object-cover"
+                loading="lazy"
+              />
             </div>
           </div>
         </section>
