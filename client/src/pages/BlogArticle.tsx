@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Clock, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.png";
+import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.jpg";
+import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.jpg";
 
 const articles: Record<string, {
   title: string;
@@ -50,7 +52,7 @@ L'eau osmosée est un excellent choix pour les passionnés d'automobile qui souh
     category: "Conseils et astuces contre le calcaire",
     author: "Mégane de Purefy",
     readTime: "3 minutes",
-    date: "14 février 2023",
+    date: "14 octobre 2025",
     image: blogImage,
   },
   "comment-ameliorer-le-gout-de-leau-du-robinet": {
@@ -85,7 +87,8 @@ Avec un système d'adoucissement d'eau Purefy, vous profitez d'une eau pure et a
     category: "Conseils et astuces contre le calcaire",
     author: "Mégane de Purefy",
     readTime: "2 minutes",
-    date: "14 février 2023",
+    date: "5 septembre 2025",
+    image: tapWaterImage,
   },
   "peut-on-cuisiner-avec-de-leau-adoucie": {
     title: "Ce qu'il faut savoir avant de cuisiner avec de l'eau adoucie",
@@ -125,7 +128,8 @@ Cuisiner avec de l'eau adoucie est non seulement sûr, mais offre également plu
     category: "Conseils et astuces contre le calcaire",
     author: "Mégane de Purefy",
     readTime: "3 minutes",
-    date: "15 janvier 2023",
+    date: "22 août 2025",
+    image: cookingWaterImage,
   },
 };
 

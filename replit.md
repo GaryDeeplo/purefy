@@ -32,6 +32,10 @@ The site is built as a modern multi-page application with seven complete pages s
   - Kitchen professional image showcasing HoReCa expertise
   - Trust indicators section with Luxembourg-specific stats instead of Belgian partner logos
   - Multiple CTAs throughout the page driving to quote request form
+- Enhanced blog section with complete visual identity
+  - Added professional stock images to all 3 blog articles (car washing, tap water, cooking)
+  - Updated all article dates to 2025 (October, September, August)
+  - All blog posts now have featured images on both listing and detail pages
 - Enhanced Luxembourg local identity throughout the site
   - Hero emphasizes "Entreprise luxembourgeoise" messaging
   - Footer displays complete Luxembourg address: 16 Duarrefstrooss, 9990 Wäisswampech

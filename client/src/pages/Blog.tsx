@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Clock } from "lucide-react";
 import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.png";
+import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.jpg";
+import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.jpg";
 
 const blogPosts = [
   {
@@ -14,7 +16,7 @@ const blogPosts = [
     category: "Conseils et astuces contre le calcaire",
     author: "Mégane de Purefy",
     readTime: "3 minutes",
-    date: "14 février 2023",
+    date: "14 octobre 2025",
     image: blogImage,
   },
   {
@@ -24,7 +26,8 @@ const blogPosts = [
     category: "Conseils et astuces contre le calcaire",
     author: "Mégane de Purefy",
     readTime: "2 minutes",
-    date: "14 février 2023",
+    date: "5 septembre 2025",
+    image: tapWaterImage,
   },
   {
     id: "peut-on-cuisiner-avec-de-leau-adoucie",
@@ -33,7 +36,8 @@ const blogPosts = [
     category: "Conseils et astuces contre le calcaire",
     author: "Mégane de Purefy",
     readTime: "3 minutes",
-    date: "15 janvier 2023",
+    date: "22 août 2025",
+    image: cookingWaterImage,
   },
 ];
 
