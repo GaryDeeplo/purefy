@@ -3,6 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import ScrollToTop from "@/components/ScrollToTop";
 import Home from "@/pages/Home";
 import Entreprise from "@/pages/Entreprise";
 import Particuliers from "@/pages/Particuliers";
@@ -15,17 +16,20 @@ import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/entreprise" component={Entreprise} />
-      <Route path="/secteurs/particuliers" component={Particuliers} />
-      <Route path="/secteurs/entreprises" component={Entreprises} />
-      <Route path="/secteurs/industries" component={Industries} />
-      <Route path="/blog/:id" component={BlogArticle} />
-      <Route path="/blog" component={Blog} />
-      <Route path="/contact" component={Contact} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <ScrollToTop />
+      <Switch>
+        <Route path="/" component={Home} />
+        <Route path="/entreprise" component={Entreprise} />
+        <Route path="/secteurs/particuliers" component={Particuliers} />
+        <Route path="/secteurs/entreprises" component={Entreprises} />
+        <Route path="/secteurs/industries" component={Industries} />
+        <Route path="/blog/:id" component={BlogArticle} />
+        <Route path="/blog" component={Blog} />
+        <Route path="/contact" component={Contact} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 
