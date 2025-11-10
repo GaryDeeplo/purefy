@@ -24,6 +24,14 @@ The site is built as a modern multi-page application with seven complete pages s
   - Team section showcasing organizational structure with professional team photos
   - Company history highlighting 10+ years of expertise
   - Professional images integrated throughout: technician installing softener, technician in professional kitchen, Purefy van
+- Completely rebuilt Entreprises page (B2B sector page) based on Purefy Belgium content with Luxembourg localization
+  - Hero section with technician installing softener as background image
+  - Osmoseur expertise section with localized Luxembourg statistics (300+ installations, +1.2M liters)
+  - Three sector solutions: HoReCa, Car-Wash, Bureaux with Luxembourg-specific context (Kirchberg, Luxembourg-Ville)
+  - Professional service section with Purefy van image highlighting rapid intervention
+  - Kitchen professional image showcasing HoReCa expertise
+  - Trust indicators section with Luxembourg-specific stats instead of Belgian partner logos
+  - Multiple CTAs throughout the page driving to quote request form
 - Enhanced Luxembourg local identity throughout the site
   - Hero emphasizes "Entreprise luxembourgeoise" messaging
   - Footer displays complete Luxembourg address: 16 Duarrefstrooss, 9990 Wäisswampech
