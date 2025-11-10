@@ -341,8 +341,8 @@ export default function Entreprises() {
         </section>
 
         <PartnersLogos 
-          title="Des entreprises de renom nous font confiance"
-          subtitle="Purefy accompagne de nombreuses entreprises prestigieuses au Luxembourg et en Belgique"
+          title="Nos partenaires de confiance"
+          subtitle="Purefy accompagne de nombreuses entreprises au Luxembourg et en Belgique"
         />
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">

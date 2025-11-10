@@ -38,8 +38,9 @@ The site is built as a modern multi-page application with seven complete pages s
   - All blog posts now have featured images on both listing and detail pages
 - Created reusable PartnersLogos component showcasing 16 prestigious partner brands
   - Added to Homepage with title "Ils nous font confiance"
-  - Added to Entreprises page with title "Des entreprises de renom nous font confiance"
-  - Added to Industries page with title "Des groupes industriels nous font confiance"
+  - Added to Entreprises page with title "Nos partenaires de confiance"
+  - Added to Industries page with title "Nos partenaires de confiance"
+  - Both sector pages use consistent subtitle: "Purefy accompagne de nombreuses entreprises au Luxembourg et en Belgique"
   - Features logos from Royal Standard, Novotel, Ibis, ING, Dell, Accor, SNCB, Keolis and more
   - Grayscale effect with color on hover for elegant presentation
   - Fully responsive grid layout adapting to screen sizes

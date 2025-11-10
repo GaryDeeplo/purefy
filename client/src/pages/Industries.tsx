@@ -138,8 +138,8 @@ export default function Industries() {
         </section>
 
         <PartnersLogos 
-          title="Des groupes industriels nous font confiance"
-          subtitle="Purefy équipe de nombreux sites industriels, hôpitaux, casernes et infrastructures majeures"
+          title="Nos partenaires de confiance"
+          subtitle="Purefy accompagne de nombreuses entreprises au Luxembourg et en Belgique"
         />
       </main>
       <Footer />
