@@ -4,7 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Home, Droplets, Heart, Wallet, Shield, TrendingDown, Sparkles, Users } from "lucide-react";
-import familyImage from "@assets/generated_images/Residential_home_showcase_73693dc2.png";
+import happyFamilyImage from "@assets/pexels-mart-production-7415122_1762777364339.jpg";
+import waterGlassImage from "@assets/pexels-mikhail-nilov-6933132_1762777364339.jpg";
+import familyKitchenImage from "@assets/pexels-rdne-5593640_1762777364339.jpg";
+import handWashingImage from "@assets/pexels-ketut-subiyanto-4474058_1762777364340.jpg";
+import childFishImage from "@assets/pexels-mart-production-8434582_1762777364340.jpg";
 
 export default function Particuliers() {
   const scrollToQuote = () => {
@@ -18,7 +22,7 @@ export default function Particuliers() {
         <div className="relative min-h-[600px] flex items-center overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${familyImage})` }}
+            style={{ backgroundImage: `url(${happyFamilyImage})` }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/40" />
           
@@ -35,7 +39,7 @@ export default function Particuliers() {
                 peut également rendre vos cheveux et votre peau rêches et ternes. 
                 Protégez vos appareils ménagers, vos tuyauteries, votre peau... votre foyer au grand complet !
               </p>
-              <Button size="lg" onClick={scrollToQuote}>
+              <Button size="lg" onClick={scrollToQuote} data-testid="button-hero-quote">
                 Demandez votre devis gratuit
               </Button>
             </div>
@@ -65,7 +69,7 @@ export default function Particuliers() {
                   d'une installation professionnelle et d'un service client dédié pour vous aider à 
                   trouver la solution adaptée aux besoins de votre famille.
                 </p>
-                <Button onClick={scrollToQuote}>
+                <Button onClick={scrollToQuote} data-testid="button-care-quote">
                   Demander un devis gratuit
                 </Button>
               </div>
@@ -106,17 +110,30 @@ export default function Particuliers() {
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16">
-              <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
-                Une eau plus saine
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                Faire disparaître le calcaire grâce à un adoucisseur d'eau
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                Au Luxembourg, le calcaire est un problème auquel de nombreuses familles sont confrontées. 
-                Découvrez son impact sur votre quotidien.
-              </p>
+            <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
+              <div className="order-2 lg:order-1">
+                <img 
+                  src={waterGlassImage} 
+                  alt="Eau pure avec citron" 
+                  className="rounded-lg shadow-lg w-full h-auto object-cover"
+                />
+              </div>
+              <div className="order-1 lg:order-2">
+                <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
+                  Une eau plus saine
+                </p>
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  Faire disparaître le calcaire grâce à un adoucisseur d'eau
+                </h2>
+                <p className="text-lg text-muted-foreground mb-6">
+                  Au Luxembourg, le calcaire est un problème auquel de nombreuses familles sont confrontées. 
+                  Découvrez son impact sur votre quotidien et comment Purefy peut vous aider.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Une eau douce et pure pour toute la famille, c'est la garantie d'un quotidien plus sain, 
+                  d'économies substantielles et d'un confort incomparable.
+                </p>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -173,6 +190,29 @@ export default function Particuliers() {
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
+              <div>
+                <img 
+                  src={familyKitchenImage} 
+                  alt="Famille utilisant l'eau du robinet" 
+                  className="rounded-lg shadow-lg w-full h-auto object-cover"
+                />
+              </div>
+              <div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  Une eau pure pour toute la famille, au quotidien
+                </h2>
+                <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+                  De la cuisine à la salle de bain, profitez d'une eau douce et pure dans toute votre maison. 
+                  Vos enfants méritent ce qu'il y a de mieux pour leur santé et leur bien-être.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Avec Purefy, transformez l'eau de votre robinet en une source de bien-être quotidien 
+                  pour toute la famille. Plus besoin d'acheter des bouteilles d'eau en plastique !
+                </p>
+              </div>
+            </div>
+
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
                 Les bénéfices d'un adoucisseur Purefy pour votre famille
@@ -182,7 +222,7 @@ export default function Particuliers() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
               <Card className="p-8">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Heart className="w-7 h-7 text-primary" />
@@ -249,6 +289,39 @@ export default function Particuliers() {
                 </p>
               </Card>
             </div>
+
+            <div className="grid lg:grid-cols-2 gap-8">
+              <div className="relative rounded-lg overflow-hidden shadow-lg h-[400px]">
+                <img 
+                  src={handWashingImage} 
+                  alt="Lavage de mains avec eau douce" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent flex items-end">
+                  <div className="p-8">
+                    <h3 className="text-2xl font-bold mb-3">Hygiène et douceur</h3>
+                    <p className="text-muted-foreground">
+                      Une eau douce pour le bien-être de toute la famille au quotidien
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="relative rounded-lg overflow-hidden shadow-lg h-[400px]">
+                <img 
+                  src={childFishImage} 
+                  alt="Enfant avec eau pure" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent flex items-end">
+                  <div className="p-8">
+                    <h3 className="text-2xl font-bold mb-3">Eau pure et saine</h3>
+                    <p className="text-muted-foreground">
+                      Pour le bonheur et la santé de vos enfants
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -264,7 +337,7 @@ export default function Particuliers() {
               Demandez votre devis personnalisé gratuit et sans engagement. 
               Notre équipe locale vous contactera dans les 24 heures.
             </p>
-            <Button size="lg" onClick={scrollToQuote}>
+            <Button size="lg" onClick={scrollToQuote} data-testid="button-final-quote">
               Obtenir mon devis gratuit
             </Button>
           </div>
