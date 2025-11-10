@@ -1,6 +1,5 @@
 import { Package, Banknote, Shield, DollarSign, Leaf, Heart } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import technicianSoftenerImage from "@assets/image_1762780518812.png";
 
 const values = [
   {
@@ -58,39 +57,29 @@ export default function ValuesGrid() {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {values.map((value) => {
-              const Icon = value.icon;
-              return (
-                <Card 
-                  key={value.id} 
-                  className="p-8 hover-elevate transition-all duration-300"
-                  data-testid={`card-value-${value.id}`}
-                >
-                  <div className="mb-6">
-                    <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <Icon className="w-7 h-7 text-primary" />
-                    </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+          {values.map((value) => {
+            const Icon = value.icon;
+            return (
+              <Card 
+                key={value.id} 
+                className="p-8 hover-elevate transition-all duration-300"
+                data-testid={`card-value-${value.id}`}
+              >
+                <div className="mb-6">
+                  <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <Icon className="w-7 h-7 text-primary" />
                   </div>
-                  <h3 className="text-xl md:text-2xl font-semibold mb-4" data-testid={`text-value-${value.id}-title`}>
-                    {value.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed" data-testid={`text-value-${value.id}-description`}>
-                    {value.description}
-                  </p>
-                </Card>
-              );
-            })}
-          </div>
-
-          <div className="rounded-lg overflow-hidden shadow-lg h-full">
-            <img 
-              src={technicianSoftenerImage} 
-              alt="Technicien Purefy installant un adoucisseur d'eau de qualité supérieure"
-              className="w-full h-full object-cover min-h-[500px]"
-            />
-          </div>
+                </div>
+                <h3 className="text-xl md:text-2xl font-semibold mb-4" data-testid={`text-value-${value.id}-title`}>
+                  {value.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed" data-testid={`text-value-${value.id}-description`}>
+                  {value.description}
+                </p>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>

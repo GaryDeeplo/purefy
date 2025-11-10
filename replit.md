@@ -24,9 +24,6 @@ The site is built as a modern multi-page application with seven complete pages s
   - Team section showcasing organizational structure with professional team photos
   - Company history highlighting 10+ years of expertise
   - Professional images integrated throughout: technician installing softener, technician in professional kitchen, Purefy van
-- Enhanced Homepage with professional visuals
-  - Added technician installation image in ValuesGrid section alongside value propositions
-  - Restructured ValuesGrid to display 6 value cards alongside professional installation photo
 - Enhanced Luxembourg local identity throughout the site
   - Hero emphasizes "Entreprise luxembourgeoise" messaging
   - Footer displays complete Luxembourg address: 16 Duarrefstrooss, 9990 Wäisswampech
