@@ -8,6 +8,8 @@ import { Building2, Car, Briefcase, Droplets, CheckCircle2, Award, TrendingDown,
 import technicianSoftenerImage from "@assets/image_1762780518812.png";
 import technicianKitchenImage from "@assets/470001293_1066496768607609_4070253107100969544_n_1762780861995.jpg";
 import purefyVanImage from "@assets/150935037_182362957020999_7742851986644368259_n_1762780862050.jpg";
+import carWashImage from "@assets/pexels-pixabay-372810_1762787255082.jpg";
+import officeWaterImage from "@assets/pexels-cottonbro-4098232_1762787255068.jpg";
 
 export default function Entreprises() {
   const scrollToQuote = () => {
@@ -223,7 +225,26 @@ export default function Entreprises() {
               </Card>
             </div>
 
-            <div className="rounded-lg overflow-hidden shadow-lg">
+            <div className="mt-16 grid lg:grid-cols-2 gap-8">
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src={carWashImage} 
+                  alt="Station de lavage automobile utilisant l'eau adoucie Purefy"
+                  className="w-full h-[400px] object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src={officeWaterImage} 
+                  alt="Espace de travail professionnel avec eau pure Purefy"
+                  className="w-full h-[400px] object-cover"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div className="mt-8 rounded-lg overflow-hidden shadow-lg">
               <img 
                 src={technicianKitchenImage} 
                 alt="Technicien Purefy intervenant dans une cuisine professionnelle au Luxembourg"

@@ -28,6 +28,7 @@ The site is built as a modern multi-page application with seven complete pages s
   - Hero section with technician installing softener as background image
   - Osmoseur expertise section with localized Luxembourg statistics (300+ installations, +1.2M liters)
   - Three sector solutions: HoReCa, Car-Wash, Bureaux with Luxembourg-specific context (Kirchberg, Luxembourg-Ville)
+  - Visual gallery with professional imagery: car wash station and office workspace photos
   - Professional service section with Purefy van image highlighting rapid intervention
   - Kitchen professional image showcasing HoReCa expertise
   - Trust indicators section with Luxembourg-specific stats instead of Belgian partner logos
