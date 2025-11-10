@@ -1,0 +1,110 @@
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Clock } from "lucide-react";
+import { Link } from "wouter";
+import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.png";
+
+const blogPosts = [
+  {
+    id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
+    title: "Utiliser les bienfaits de l'eau osmosée pour laver sa voiture",
+    excerpt: "Si vous êtes un propriétaire de voiture soucieux de son apparence, vous savez à quel point il est important de la laver régulièrement. Mais avez-vous déjà envisagé d'utiliser de l'eau osmosée pour laver votre voiture ?",
+    category: "Conseils et astuces contre le calcaire",
+    author: "Mégane de Purefy",
+    readTime: "3 minutes",
+    date: "14 février 2023",
+    image: blogImage,
+  },
+  {
+    id: "comment-ameliorer-le-gout-de-leau-du-robinet",
+    title: "Nos astuces pour améliorer le goût de l'eau du robinet",
+    excerpt: "L'eau du robinet peut parfois avoir un goût désagréable qui peut gêner la consommation quotidienne. Découvrez nos solutions pour améliorer la qualité de votre eau.",
+    category: "Conseils et astuces contre le calcaire",
+    author: "Mégane de Purefy",
+    readTime: "2 minutes",
+    date: "14 février 2023",
+  },
+  {
+    id: "peut-on-cuisiner-avec-de-leau-adoucie",
+    title: "Ce qu'il faut savoir avant de cuisiner avec de l'eau adoucie",
+    excerpt: "Beaucoup de gens hésitent à utiliser de l'eau adoucie pour leur cuisine. Mais peut-on vraiment cuisiner avec de l'eau adoucie ? Trouvez la réponse à cette question dans notre article dédié.",
+    category: "Conseils et astuces contre le calcaire",
+    author: "Mégane de Purefy",
+    readTime: "3 minutes",
+    date: "15 janvier 2023",
+  },
+];
+
+export default function Blog() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navigation />
+      <main className="flex-1">
+        <div className="bg-gradient-to-br from-primary/10 to-accent/10 py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              Blog Purefy
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+              Nos meilleurs ressources pour améliorer votre quotidien et tout savoir 
+              sur le traitement de l'eau.
+            </p>
+          </div>
+        </div>
+
+        <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {blogPosts.map((post) => (
+                <Card 
+                  key={post.id} 
+                  className="overflow-hidden hover-elevate transition-all duration-300 group"
+                  data-testid={`card-blog-${post.id}`}
+                >
+                  {post.image && (
+                    <div className="relative h-48 overflow-hidden">
+                      <img 
+                        src={post.image} 
+                        alt={post.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6">
+                    <Badge variant="secondary" className="mb-4">
+                      {post.category}
+                    </Badge>
+                    <p className="text-sm text-muted-foreground mb-2">
+                      {post.date}
+                    </p>
+                    <h3 className="text-xl font-semibold mb-3 line-clamp-2">
+                      {post.title}
+                    </h3>
+                    <p className="text-muted-foreground mb-4 line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-muted-foreground">{post.author}</span>
+                      <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                        <Clock className="w-4 h-4" />
+                        {post.readTime}
+                      </span>
+                    </div>
+                    <Link href={`/blog/${post.id}`}>
+                      <button className="mt-4 text-primary font-semibold hover-elevate px-2 py-1 rounded-md w-full text-left">
+                        Lire l'article →
+                      </button>
+                    </Link>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}

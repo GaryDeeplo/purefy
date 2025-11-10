@@ -1,0 +1,153 @@
+# Purefy Luxembourg - Water Softener Solutions
+
+## Overview
+
+Purefy Luxembourg is a web application for a water treatment company specializing in water softeners (adoucisseurs d'eau). The application serves as a marketing and lead generation platform targeting three customer segments: residential (particuliers), business (entreprises), and industrial (industries) clients in Luxembourg.
+
+The site is built as a modern single-page application showcasing company expertise, values, customer testimonials, and providing a quote request system. The design emphasizes trust, transparency, and conversion optimization with clear calls-to-action and professional service positioning.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+
+**Technology Stack:**
+- **Framework:** React 18 with TypeScript
+- **Routing:** Wouter (lightweight client-side routing)
+- **Build Tool:** Vite with optimized production builds
+- **Styling:** Tailwind CSS with custom design system
+- **UI Components:** Shadcn/ui component library (Radix UI primitives)
+- **State Management:** TanStack Query (React Query) for server state
+- **Forms:** React Hook Form with Zod validation
+
+**Design System:**
+- Custom Tailwind configuration with extended color palette and design tokens
+- Typography system using Inter and DM Sans fonts from Google Fonts
+- Component-based architecture with reusable UI primitives
+- Responsive design with mobile-first approach
+- Design guidelines documented in `design_guidelines.md` specifying spacing, typography hierarchy, and layout systems
+
+**Key Architectural Decisions:**
+- Component-based structure with examples folder for development/testing
+- Path aliases configured (@/, @shared/, @assets/) for clean imports
+- Strict TypeScript configuration with comprehensive type checking
+- CSS custom properties for theming and consistent styling across components
+
+### Backend Architecture
+
+**Technology Stack:**
+- **Runtime:** Node.js with TypeScript
+- **Framework:** Express.js for HTTP server
+- **Development:** tsx for TypeScript execution
+- **Build:** esbuild for fast production builds
+- **Data Layer:** Drizzle ORM configured for PostgreSQL
+
+**Server Structure:**
+- Modular route registration pattern
+- In-memory storage implementation (MemStorage) with interface-based design allowing future database integration
+- Middleware for JSON parsing, request logging, and error handling
+- Custom request logging capturing method, path, status, duration, and response payload
+
+**API Endpoints:**
+- `POST /api/quote-requests` - Create new quote request with validation
+- `GET /api/quote-requests` - Retrieve all quote requests
+
+**Key Architectural Decisions:**
+- Storage abstraction layer (IStorage interface) enables switching from in-memory to database storage without changing business logic
+- Zod schema validation on both client and server sides using shared schema definitions
+- Raw body capture for potential webhook integrations
+- Environment-based configuration for development vs production modes
+
+### Data Storage Solutions
+
+**Current Implementation:**
+- In-memory storage using Map data structure for rapid prototyping
+- UUID-based primary keys for quote requests
+- Automatic timestamp generation on record creation
+
+**Database Schema (Configured but not yet connected):**
+- **Quote Requests Table:**
+  - `id` (varchar, UUID primary key)
+  - `name` (text, required)
+  - `email` (text, required)
+  - `phone` (text, required)
+  - `customer_type` (text, required - particulier/entreprise/industrie)
+  - `message` (text, optional)
+  - `created_at` (timestamp, auto-generated)
+
+**Key Architectural Decisions:**
+- Drizzle ORM chosen for type-safe database operations with PostgreSQL dialect
+- Neon Database serverless driver configured for PostgreSQL connection
+- Schema defined in shared folder for consistency between frontend and backend
+- Drizzle-Zod integration for automatic validation schema generation from database schema
+
+### Development & Deployment
+
+**Development Environment:**
+- Vite dev server with HMR for rapid development
+- Replit-specific plugins for error overlay, cartographer, and dev banner
+- Environment variable validation ensuring DATABASE_URL is configured
+- Strict file system access controls in Vite configuration
+
+**Build Process:**
+- Frontend: Vite builds React app to `dist/public`
+- Backend: esbuild bundles server code to `dist/index.js`
+- ESM module format throughout the stack
+- Production mode strips development-only features
+
+**Key Architectural Decisions:**
+- Monorepo structure with client, server, and shared code directories
+- Type checking separated from build process for faster iterations
+- Asset aliasing for consistent resource references
+- Hot module replacement for efficient development workflow
+
+## External Dependencies
+
+### UI Component Libraries
+- **Radix UI:** Comprehensive set of accessible, unstyled UI primitives including dialogs, dropdowns, navigation menus, forms, and overlays
+- **Lucide React:** Icon library for consistent iconography
+- **cmdk:** Command menu component for enhanced UX
+- **embla-carousel-react:** Carousel/slider functionality
+- **vaul:** Drawer component for mobile-optimized interactions
+
+### Database & ORM
+- **@neondatabase/serverless:** PostgreSQL serverless driver optimized for edge environments
+- **Drizzle ORM:** Type-safe SQL query builder and schema management
+- **drizzle-kit:** CLI tool for database migrations and schema push
+- **drizzle-zod:** Automatic Zod schema generation from Drizzle schemas
+
+### Form Management & Validation
+- **react-hook-form:** Performant form state management
+- **@hookform/resolvers:** Integration layer for validation libraries
+- **zod:** TypeScript-first schema validation
+- **zod-validation-error:** User-friendly validation error formatting
+
+### State Management & Data Fetching
+- **@tanstack/react-query:** Server state management with caching, background updates, and optimistic updates
+
+### Styling & Design
+- **Tailwind CSS:** Utility-first CSS framework
+- **class-variance-authority:** Type-safe variant handling for components
+- **clsx & tailwind-merge:** Conditional className utilities
+- **autoprefixer:** CSS vendor prefix automation
+
+### Date & Time
+- **date-fns:** Lightweight date manipulation library
+
+### Development Tools
+- **@replit/vite-plugin-runtime-error-modal:** Enhanced error display in Replit
+- **@replit/vite-plugin-cartographer:** Development tooling integration
+- **@replit/vite-plugin-dev-banner:** Development mode indicator
+
+### Session Management
+- **connect-pg-simple:** PostgreSQL session store for Express (configured for future use)
+
+**Key Integration Points:**
+- All UI components follow Radix UI accessibility patterns
+- Form validation schemas shared between client and server via Zod
+- React Query handles all server state synchronization
+- Tailwind design tokens defined in configuration for consistent theming
+- Database schema serves as single source of truth for data validation

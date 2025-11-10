@@ -1,13 +1,45 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertQuoteRequestSchema } from "@shared/schema";
+import { fromError } from "zod-validation-error";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  app.post("/api/quote-requests", async (req, res) => {
+    try {
+      const validatedData = insertQuoteRequestSchema.parse(req.body);
+      const quoteRequest = await storage.createQuoteRequest(validatedData);
+      
+      res.status(201).json(quoteRequest);
+    } catch (error: any) {
+      if (error.name === "ZodError") {
+        const validationError = fromError(error);
+        return res.status(400).json({ 
+          error: "Validation failed", 
+          message: validationError.toString() 
+        });
+      }
+      
+      console.error("Error creating quote request:", error);
+      res.status(500).json({ 
+        error: "Internal server error",
+        message: "Failed to create quote request" 
+      });
+    }
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.get("/api/quote-requests", async (_req, res) => {
+    try {
+      const quoteRequests = await storage.getQuoteRequests();
+      res.json(quoteRequests);
+    } catch (error) {
+      console.error("Error fetching quote requests:", error);
+      res.status(500).json({ 
+        error: "Internal server error",
+        message: "Failed to fetch quote requests" 
+      });
+    }
+  });
 
   const httpServer = createServer(app);
 

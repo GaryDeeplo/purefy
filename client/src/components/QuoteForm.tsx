@@ -55,16 +55,36 @@ export default function QuoteForm() {
     setIsSubmitting(true);
     console.log("Quote request submitted:", data);
     
-    // TODO: remove mock functionality
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast({
-      title: "Demande envoyée !",
-      description: "Nous vous contacterons dans les 24 heures.",
-    });
-    
-    form.reset();
-    setIsSubmitting(false);
+    try {
+      const response = await fetch("/api/quote-requests", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Failed to submit quote request");
+      }
+
+      toast({
+        title: "Demande envoyée !",
+        description: "Nous vous contacterons dans les 24 heures.",
+      });
+      
+      form.reset();
+    } catch (error) {
+      console.error("Error submitting quote request:", error);
+      toast({
+        title: "Erreur",
+        description: "Une erreur est survenue. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (

@@ -4,12 +4,25 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Home from "@/pages/Home";
+import Entreprise from "@/pages/Entreprise";
+import Particuliers from "@/pages/Particuliers";
+import Entreprises from "@/pages/Entreprises";
+import Industries from "@/pages/Industries";
+import Blog from "@/pages/Blog";
 import NotFound from "@/pages/not-found";
+
+import BlogArticle from "@/pages/BlogArticle";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/entreprise" component={Entreprise} />
+      <Route path="/secteurs/particuliers" component={Particuliers} />
+      <Route path="/secteurs/entreprises" component={Entreprises} />
+      <Route path="/secteurs/industries" component={Industries} />
+      <Route path="/blog/:id" component={BlogArticle} />
+      <Route path="/blog" component={Blog} />
       <Route component={NotFound} />
     </Switch>
   );

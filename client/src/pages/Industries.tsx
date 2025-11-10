@@ -1,0 +1,142 @@
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Factory, Zap, Settings, BarChart, Clock, Shield } from "lucide-react";
+import industrialImage from "@assets/generated_images/Industrial_water_treatment_eb6ae880.png";
+
+export default function Industries() {
+  const scrollToQuote = () => {
+    window.location.href = "/#devis";
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navigation />
+      <main className="flex-1">
+        <div className="relative min-h-[500px] flex items-center overflow-hidden">
+          <div 
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${industrialImage})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent" />
+          
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div className="max-w-2xl">
+              <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
+                Industries
+              </p>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                Combattez la baisse de production
+              </h1>
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
+                Réduisez les minéraux indésirables qui peuvent entraîner une usure prématurée des équipements. 
+                Contribuez à l'amélioration des performances de votre secteur (hôtellerie, agroalimentaire, intercommunales, ...).
+              </p>
+              <Button size="lg" onClick={scrollToQuote}>
+                Demander une solution industrielle
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                Votre partenaire unique pour vos systèmes d'eau
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                Simplifiez votre gestion en choisissant un seul intermédiaire et sous-traitant pour vos systèmes d'eau.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <Card className="p-8">
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Factory className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-4">Secteurs industriels</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Hôpitaux, casernes militaires, de police et de pompiers, groupes agroalimentaires, 
+                  intercommunales et autres grands sites industriels.
+                </p>
+              </Card>
+
+              <Card className="p-8">
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Zap className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-4">Performance optimale</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Améliorez l'efficacité énergétique de vos installations. 
+                  Réduisez la consommation et les coûts opérationnels.
+                </p>
+              </Card>
+
+              <Card className="p-8">
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Settings className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-4">Maintenance préventive</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Évitez les arrêts de production coûteux grâce à un entretien régulier. 
+                  Prolongez la durée de vie de vos équipements.
+                </p>
+              </Card>
+
+              <Card className="p-8">
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <BarChart className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-4">Suivi et reporting</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Bénéficiez d'un suivi détaillé de vos installations avec rapports réguliers. 
+                  Optimisez vos processus industriels.
+                </p>
+              </Card>
+
+              <Card className="p-8">
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                  <Clock className="w-7 h-7 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-4">Intervention rapide</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Notre équipe technique intervient rapidement en cas de besoin. 
+                  Minimisez les temps d'arrêt de production.
+                </p>
+              </Card>
+
+              <Card className="p-8 bg-primary text-primary-foreground">
+                <div className="w-14 h-14 rounded-lg bg-white/20 flex items-center justify-center mb-6">
+                  <Shield className="w-7 h-7" />
+                </div>
+                <h3 className="text-xl font-semibold mb-4">Partenariat à long terme</h3>
+                <p className="leading-relaxed opacity-90">
+                  Garantie industrielle avec contrat de maintenance sur mesure. 
+                  Un seul partenaire pour tous vos besoins.
+                </p>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              Solutions industrielles sur mesure
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              Contactez nos experts pour une étude complète de vos installations. 
+              Nous proposons des solutions adaptées à votre volume et vos contraintes.
+            </p>
+            <Button size="lg" onClick={scrollToQuote}>
+              Demander une étude technique
+            </Button>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+}
