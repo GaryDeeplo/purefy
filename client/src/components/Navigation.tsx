@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import purefyLogo from "@assets/6278048c6e0ea63e9b326433_Logo Purefy BG_1762775701202.png";
+import purefyLogo from "@assets/6278048c6e0ea63e9b326433_Logo Purefy BG_1762775701202.webp";
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

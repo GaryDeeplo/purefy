@@ -4,9 +4,9 @@ import PartnersLogos from "@/components/PartnersLogos";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Factory, Zap, Settings, BarChart, Clock, Shield } from "lucide-react";
-import industrialImage from "@assets/generated_images/Industrial_water_treatment_eb6ae880.png";
-import medicalWaterImage from "@assets/pexels-shvets-production-8413097_1762787377030.jpg";
-import foodIndustryImage from "@assets/MjAyMzA3ZDkyODY1MjgxMGM2NDNlZDIxMGZlMDg3NGE4OTQwNTc_1762789511735.png";
+import industrialImage from "@assets/generated_images/Industrial_water_treatment_eb6ae880.webp";
+import medicalWaterImage from "@assets/pexels-shvets-production-8413097_1762787377030.webp";
+import foodIndustryImage from "@assets/MjAyMzA3ZDkyODY1MjgxMGM2NDNlZDIxMGZlMDg3NGE4OTQwNTc_1762789511735.webp";
 
 export default function Industries() {
   const scrollToQuote = () => {

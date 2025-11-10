@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import heroImage from "@assets/generated_images/Hero_water_softener_installation_f4277f1d.png";
+import heroImage from "@assets/generated_images/Hero_water_softener_installation_f4277f1d.webp";
 
 export default function Hero() {
   const scrollToQuote = () => {

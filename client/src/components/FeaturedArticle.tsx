@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Clock } from "lucide-react";
 import { Link } from "wouter";
-import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.png";
+import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
 
 export default function FeaturedArticle() {
   return (

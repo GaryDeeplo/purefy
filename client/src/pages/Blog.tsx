@@ -4,9 +4,9 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Clock } from "lucide-react";
 import { Link } from "wouter";
-import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.png";
-import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.jpg";
-import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.jpg";
+import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
+import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.webp";
+import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.webp";
 
 const blogPosts = [
   {

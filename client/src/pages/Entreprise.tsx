@@ -4,10 +4,10 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Shield, Leaf, Eye, Target, Award, Clock, CheckCircle2, Users } from "lucide-react";
-import technicianCarImage from "@assets/image_1762780264799.png";
-import technicianSoftenerImage from "@assets/image_1762780518812.png";
-import technicianKitchenImage from "@assets/470001293_1066496768607609_4070253107100969544_n_1762780861995.jpg";
-import purefyVanImage from "@assets/150935037_182362957020999_7742851986644368259_n_1762780862050.jpg";
+import technicianCarImage from "@assets/image_1762780264799.webp";
+import technicianSoftenerImage from "@assets/image_1762780518812.webp";
+import technicianKitchenImage from "@assets/470001293_1066496768607609_4070253107100969544_n_1762780861995.webp";
+import purefyVanImage from "@assets/150935037_182362957020999_7742851986644368259_n_1762780862050.webp";
 
 export default function Entreprise() {
   const scrollToQuote = () => {

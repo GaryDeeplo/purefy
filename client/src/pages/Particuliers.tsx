@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Home, Droplets, Heart, Wallet, Shield, TrendingDown, Sparkles, Users } from "lucide-react";
-import happyFamilyImage from "@assets/pexels-mart-production-7415122_1762777364339.jpg";
-import waterGlassImage from "@assets/pexels-mikhail-nilov-6933132_1762777364339.jpg";
-import familyKitchenImage from "@assets/pexels-rdne-5593640_1762777364339.jpg";
-import handWashingImage from "@assets/pexels-ketut-subiyanto-4474058_1762777364340.jpg";
-import childFishImage from "@assets/pexels-mart-production-8434582_1762777364340.jpg";
+import happyFamilyImage from "@assets/pexels-mart-production-7415122_1762777364339.webp";
+import waterGlassImage from "@assets/pexels-mikhail-nilov-6933132_1762777364339.webp";
+import familyKitchenImage from "@assets/pexels-rdne-5593640_1762777364339.webp";
+import handWashingImage from "@assets/pexels-ketut-subiyanto-4474058_1762777364340.webp";
+import childFishImage from "@assets/pexels-mart-production-8434582_1762777364340.webp";
 
 export default function Particuliers() {
   const scrollToQuote = () => {

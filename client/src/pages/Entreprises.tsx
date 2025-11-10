@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Building2, Car, Briefcase, Droplets, CheckCircle2, Award, TrendingDown, Clock, Shield } from "lucide-react";
-import technicianSoftenerImage from "@assets/image_1762780518812.png";
-import technicianKitchenImage from "@assets/470001293_1066496768607609_4070253107100969544_n_1762780861995.jpg";
-import purefyVanImage from "@assets/150935037_182362957020999_7742851986644368259_n_1762780862050.jpg";
-import carWashImage from "@assets/pexels-pixabay-372810_1762787255082.jpg";
-import officeWaterImage from "@assets/pexels-cottonbro-4098232_1762787255068.jpg";
+import technicianSoftenerImage from "@assets/image_1762780518812.webp";
+import technicianKitchenImage from "@assets/470001293_1066496768607609_4070253107100969544_n_1762780861995.webp";
+import purefyVanImage from "@assets/150935037_182362957020999_7742851986644368259_n_1762780862050.webp";
+import carWashImage from "@assets/pexels-pixabay-372810_1762787255082.webp";
+import officeWaterImage from "@assets/pexels-cottonbro-4098232_1762787255068.webp";
 
 export default function Entreprises() {
   const scrollToQuote = () => {

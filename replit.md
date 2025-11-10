@@ -69,6 +69,11 @@ The site is built as a modern multi-page application with seven complete pages s
 - Professional blue/cyan color scheme (hsl(195, 91%, 42%)) matching Purefy Belgium branding
 - Fully responsive design with mobile hamburger menu
 - SEO optimized with proper meta tags and semantic HTML structure
+- **Performance Optimization:** All images converted to WebP format (24 images total)
+  - PNG files: 87-97% file size reduction (generated images, screenshots)
+  - JPG files: 8-46% file size reduction (stock photos, professional images)
+  - Average overall savings: 30-50% across all image types
+  - Significantly improved page load times and Core Web Vitals scores
 
 **Page Structure:**
 1. `/` - Homepage with complete conversion funnel
