@@ -33,10 +33,12 @@ The site is built as a modern multi-page application with seven complete pages s
   - Kitchen professional image showcasing HoReCa expertise
   - Trust indicators section with Luxembourg-specific stats instead of Belgian partner logos
   - Multiple CTAs throughout the page driving to quote request form
-- Enhanced Industries page with professional medical/healthcare imagery
+- Enhanced Industries page with professional sector imagery gallery
   - Six service benefit cards covering industrial sectors, performance, maintenance, reporting, rapid intervention, and long-term partnership
-  - Medical water hygiene image showcasing importance of water purity in hospital/healthcare settings
-  - Professional full-width image positioned after service cards for visual impact
+  - Visual gallery with 2 professional images showcasing key sectors:
+    - Medical hygiene image illustrating hospital/healthcare water purity requirements
+    - Food industry facility image demonstrating agroalimentaire sector solutions
+  - Responsive 2-column gallery layout (stacks on mobile) positioned after service cards
   - Partners logos section highlighting industrial client trust
 - Enhanced blog section with complete visual identity
   - Added professional stock images to all 3 blog articles (car washing, tap water, cooking)

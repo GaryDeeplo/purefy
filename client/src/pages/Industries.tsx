@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Factory, Zap, Settings, BarChart, Clock, Shield } from "lucide-react";
 import industrialImage from "@assets/generated_images/Industrial_water_treatment_eb6ae880.png";
 import medicalWaterImage from "@assets/pexels-shvets-production-8413097_1762787377030.jpg";
+import foodIndustryImage from "@assets/MjAyMzA3ZDkyODY1MjgxMGM2NDNlZDIxMGZlMDg3NGE4OTQwNTc_1762789511735.png";
 
 export default function Industries() {
   const scrollToQuote = () => {
@@ -121,13 +122,23 @@ export default function Industries() {
               </Card>
             </div>
 
-            <div className="mt-16 rounded-lg overflow-hidden shadow-lg">
-              <img 
-                src={medicalWaterImage} 
-                alt="Hygiène médicale - Eau pure pour secteur hospitalier et soins de santé"
-                className="w-full h-auto object-cover"
-                loading="lazy"
-              />
+            <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src={medicalWaterImage} 
+                  alt="Hygiène médicale - Eau pure pour secteur hospitalier et soins de santé"
+                  className="w-full h-[400px] object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img 
+                  src={foodIndustryImage} 
+                  alt="Industrie agroalimentaire - Systèmes de traitement d'eau pour production industrielle"
+                  className="w-full h-[400px] object-cover"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </section>
