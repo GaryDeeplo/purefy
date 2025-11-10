@@ -28,7 +28,7 @@ export default function Particuliers() {
                 Particuliers
               </Badge>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                Une eau pure à l'infini pour toute la famille luxembourgeoise
+                Une eau pure à l'infini pour toute la famille
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
                 Au Luxembourg, l'eau dure peut causer divers problèmes dans votre maison et 
