@@ -1,6 +1,8 @@
 import { Card } from "@/components/ui/card";
 import { ArrowRight, Home, Building2, Factory } from "lucide-react";
 import { Link } from "wouter";
+import Reveal from "@/components/Reveal";
+import { staggerContainer, fadeInUp } from "@/lib/animations";
 
 const expertiseItems = [
   {
@@ -37,30 +39,33 @@ const expertiseItems = [
 
 export default function ExpertiseCards() {
   return (
-    <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4" data-testid="text-expertise-eyebrow">
-            Nos domaines d'expertise
-          </p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-expertise-title">
-            Une approche humaine et en fonction de vos besoins
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-expertise-subtitle">
-            Chez Purefy, vous bénéficiez non seulement d'un adoucisseur d'eau fiable et de qualité, 
-            mais également d'une <strong>garantie à vie !</strong>
-          </p>
-        </div>
+    <Reveal>
+      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <div className="text-center mb-16">
+              <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4" data-testid="text-expertise-eyebrow">
+                Nos domaines d'expertise
+              </p>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-expertise-title">
+                Une approche humaine et en fonction de vos besoins
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-expertise-subtitle">
+                Chez Purefy, vous bénéficiez non seulement d'un adoucisseur d'eau fiable et de qualité, 
+                mais également d'une <strong>garantie à vie !</strong>
+              </p>
+            </div>
+          </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {expertiseItems.map((item) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {expertiseItems.map((item, index) => {
             const Icon = item.icon;
             return (
-              <Card
-                key={item.id}
-                className="relative overflow-hidden min-h-[400px] p-8 hover-elevate transition-all duration-300 group"
-                data-testid={`card-expertise-${item.id}`}
-              >
+              <Reveal key={item.id} delay={index * 0.1} variants={fadeInUp}>
+                <Card
+                  className="relative overflow-hidden min-h-[400px] p-8 hover-elevate transition-all duration-300 group"
+                  data-testid={`card-expertise-${item.id}`}
+                >
                 <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${item.waveColor} rounded-bl-full opacity-50`} />
                 
                 <div className="relative z-10 h-full flex flex-col">
@@ -91,11 +96,13 @@ export default function ExpertiseCards() {
                     </button>
                   </Link>
                 </div>
-              </Card>
+                </Card>
+              </Reveal>
             );
           })}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </Reveal>
   );
 }

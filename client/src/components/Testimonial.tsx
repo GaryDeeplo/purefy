@@ -1,6 +1,9 @@
+import Reveal from "@/components/Reveal";
+
 export default function Testimonial() {
   return (
-    <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
+    <Reveal>
+      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12" data-testid="text-testimonial-title">
           La vérité sort de la bouche des clients
@@ -16,6 +19,7 @@ export default function Testimonial() {
           />
         </div>
       </div>
-    </section>
+      </section>
+    </Reveal>
   );
 }

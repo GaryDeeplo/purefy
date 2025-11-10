@@ -3,10 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Clock } from "lucide-react";
 import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
+import Reveal from "@/components/Reveal";
 
 export default function FeaturedArticle() {
   return (
-    <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
+    <Reveal>
+      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4" data-testid="text-featured-eyebrow">
@@ -49,6 +51,7 @@ export default function FeaturedArticle() {
           </div>
         </Card>
       </div>
-    </section>
+      </section>
+    </Reveal>
   );
 }

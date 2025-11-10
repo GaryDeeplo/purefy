@@ -1,5 +1,7 @@
 import { Package, Banknote, Shield, DollarSign, Leaf, Heart } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import Reveal from "@/components/Reveal";
+import { fadeInUp } from "@/lib/animations";
 
 const values = [
   {
@@ -42,30 +44,33 @@ const values = [
 
 export default function ValuesGrid() {
   return (
-    <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4" data-testid="text-values-eyebrow">
-            Nos valeurs
-          </p>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-values-title">
-            Une expertise du traitement de l'eau, à votre service
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-values-subtitle">
-            Nous nous engageons à rendre l'adoucissement de l'eau accessible à tous, 
-            tout en respectant une charte de qualité rigoureuse.
-          </p>
-        </div>
+    <Reveal>
+      <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
+        <div className="max-w-7xl mx-auto">
+          <Reveal>
+            <div className="text-center mb-16">
+              <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4" data-testid="text-values-eyebrow">
+                Nos valeurs
+              </p>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-values-title">
+                Une expertise du traitement de l'eau, à votre service
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-values-subtitle">
+                Nous nous engageons à rendre l'adoucissement de l'eau accessible à tous, 
+                tout en respectant une charte de qualité rigoureuse.
+              </p>
+            </div>
+          </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-          {values.map((value) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+            {values.map((value, index) => {
             const Icon = value.icon;
             return (
-              <Card 
-                key={value.id} 
-                className="p-8 hover-elevate transition-all duration-300"
-                data-testid={`card-value-${value.id}`}
-              >
+              <Reveal key={value.id} delay={index * 0.1} variants={fadeInUp}>
+                <Card 
+                  className="p-8 hover-elevate transition-all duration-300"
+                  data-testid={`card-value-${value.id}`}
+                >
                 <div className="mb-6">
                   <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center">
                     <Icon className="w-7 h-7 text-primary" />
@@ -77,11 +82,13 @@ export default function ValuesGrid() {
                 <p className="text-muted-foreground leading-relaxed" data-testid={`text-value-${value.id}-description`}>
                   {value.description}
                 </p>
-              </Card>
+                </Card>
+              </Reveal>
             );
           })}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </Reveal>
   );
 }
