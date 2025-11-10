@@ -9,9 +9,9 @@ import Particuliers from "@/pages/Particuliers";
 import Entreprises from "@/pages/Entreprises";
 import Industries from "@/pages/Industries";
 import Blog from "@/pages/Blog";
-import NotFound from "@/pages/not-found";
-
 import BlogArticle from "@/pages/BlogArticle";
+import Contact from "@/pages/Contact";
+import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
@@ -23,6 +23,7 @@ function Router() {
       <Route path="/secteurs/industries" component={Industries} />
       <Route path="/blog/:id" component={BlogArticle} />
       <Route path="/blog" component={Blog} />
+      <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -8,10 +8,9 @@ import industrialImage from "@assets/generated_images/Industrial_water_treatment
 import medicalWaterImage from "@assets/pexels-shvets-production-8413097_1762787377030.webp";
 import foodIndustryImage from "@assets/MjAyMzA3ZDkyODY1MjgxMGM2NDNlZDIxMGZlMDg3NGE4OTQwNTc_1762789511735.webp";
 
+import { Link } from "wouter";
+
 export default function Industries() {
-  const scrollToQuote = () => {
-    window.location.href = "/#devis";
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -36,8 +35,8 @@ export default function Industries() {
                 Réduisez les minéraux indésirables qui peuvent entraîner une usure prématurée des équipements. 
                 Contribuez à l'amélioration des performances de votre secteur (hôtellerie, agroalimentaire, intercommunales, ...).
               </p>
-              <Button size="lg" onClick={scrollToQuote}>
-                Demander une solution industrielle
+              <Button size="lg" asChild>
+                <Link href="/contact">Demander une solution industrielle</Link>
               </Button>
             </div>
           </div>
@@ -152,8 +151,8 @@ export default function Industries() {
               Contactez nos experts pour une étude complète de vos installations. 
               Nous proposons des solutions adaptées à votre volume et vos contraintes.
             </p>
-            <Button size="lg" onClick={scrollToQuote}>
-              Demander une étude technique
+            <Button size="lg" asChild>
+              <Link href="/contact">Demander une étude technique</Link>
             </Button>
           </div>
         </section>

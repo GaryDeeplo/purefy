@@ -9,10 +9,9 @@ import technicianSoftenerImage from "@assets/image_1762780518812.webp";
 import technicianKitchenImage from "@assets/470001293_1066496768607609_4070253107100969544_n_1762780861995.webp";
 import purefyVanImage from "@assets/150935037_182362957020999_7742851986644368259_n_1762780862050.webp";
 
+import { Link } from "wouter";
+
 export default function Entreprise() {
-  const scrollToQuote = () => {
-    window.location.href = "/#devis";
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -39,8 +38,8 @@ export default function Entreprise() {
                 et internationale. Nous avons pour mission de rendre l'eau pure et accessible à tous, 
                 en respectant une charte de qualité rigoureuse.
               </p>
-              <Button size="lg" onClick={scrollToQuote} data-testid="button-hero-quote">
-                Découvrez nos adoucisseurs
+              <Button size="lg" asChild data-testid="button-hero-quote">
+                <Link href="/contact">Découvrez nos adoucisseurs</Link>
               </Button>
             </div>
           </div>
@@ -366,8 +365,8 @@ export default function Entreprise() {
                   et un devis personnalisé sans engagement. Notre équipe vous accompagne à chaque 
                   étape de votre projet.
                 </p>
-                <Button size="lg" onClick={scrollToQuote} className="w-full" data-testid="button-cta-quote">
-                  Obtenir mon devis gratuit
+                <Button size="lg" asChild className="w-full" data-testid="button-cta-quote">
+                  <Link href="/contact">Obtenir mon devis gratuit</Link>
                 </Button>
               </Card>
             </div>

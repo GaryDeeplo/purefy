@@ -5,8 +5,10 @@ import ValuesGrid from "@/components/ValuesGrid";
 import FeaturedArticle from "@/components/FeaturedArticle";
 import Testimonial from "@/components/Testimonial";
 import PartnersLogos from "@/components/PartnersLogos";
-import QuoteForm from "@/components/QuoteForm";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
@@ -22,7 +24,24 @@ export default function Home() {
         />
         <FeaturedArticle />
         <Testimonial />
-        <QuoteForm />
+        
+        <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-primary/5 to-accent/5">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              Prêt à améliorer la qualité de votre eau ?
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+              Contactez nos experts Purefy Luxembourg pour une analyse gratuite de votre eau et un devis 
+              personnalisé sans engagement. Notre équipe vous accompagne à chaque étape de votre projet.
+            </p>
+            <Button size="lg" asChild data-testid="button-cta-contact">
+              <Link href="/contact">
+                Obtenir mon devis gratuit
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
+            </Button>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

@@ -1,14 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import heroImage from "@assets/generated_images/Hero_water_softener_installation_f4277f1d.webp";
 
 export default function Hero() {
-  const scrollToQuote = () => {
-    const element = document.getElementById("devis");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   return (
     <div className="relative min-h-[600px] md:min-h-[700px] lg:min-h-[800px] flex items-center overflow-hidden">
@@ -34,11 +29,13 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row gap-4">
             <Button 
               size="lg" 
-              onClick={scrollToQuote}
+              asChild
               data-testid="button-hero-devis"
             >
-              Devis gratuit
-              <ArrowRight className="ml-2 w-5 h-5" />
+              <Link href="/contact">
+                Devis gratuit
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
             </Button>
             <Button 
               size="lg" 

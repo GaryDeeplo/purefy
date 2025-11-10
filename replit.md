@@ -11,6 +11,17 @@ The site is built as a modern multi-page application with seven complete pages s
 **Date:** November 10, 2025
 
 **Latest Updates:**
+- **Dedicated Contact Page Implementation** (replacing homepage quote form)
+  - Created new /contact page with comprehensive company information display
+  - Company details: TVA LU29266634, contact@purefy.eu, +352 20 21 03 36
+  - Full address: 16 Duarrefstrooss, 9990 Wäisswampech, Luxembourg
+  - New contact form with enhanced subject selector (DEVIS GRATUIT or Autre demande)
+  - Backend API endpoint: POST /api/contact-messages with Zod validation
+  - Storage implementation using in-memory MemStorage pattern
+  - All quote buttons site-wide now redirect to /contact page (removed /#devis anchor scrolling)
+  - Replaced homepage QuoteForm component with final CTA section linking to /contact
+  - Updated all navigation buttons (desktop and mobile) to link to /contact
+  - End-to-end tested: form submission, validation, success flow, and navigation from all pages
 - Completely rebuilt Particuliers page with family-focused content and professional photography integration
   - Added 5 high-quality stock photos throughout the page (family imagery, water usage, kitchen scenes)
   - Luxembourg-specific statistics: +2000 families, +3M liters, 100% satisfaction, lifetime guarantee
@@ -60,8 +71,8 @@ The site is built as a modern multi-page application with seven complete pages s
   - All content adapted for Luxembourg market while maintaining Belgian inspiration
 
 **Completed Implementation:**
-- Built complete homepage with hero section, expertise cards, values grid, featured blog article, customer testimonial video, and fully functional quote request form
-- Implemented backend API with POST/GET endpoints for quote requests with Zod validation and in-memory storage
+- Built complete homepage with hero section, expertise cards, values grid, featured blog article, customer testimonial video, and CTA section linking to contact
+- Implemented backend API with POST/GET endpoints for contact messages with Zod validation and in-memory storage
 - Created all sector-specific pages: Particuliers (residential), Entreprises (business), and Industries (industrial solutions)
 - Developed blog section with listing page and dynamic article detail pages
 - All navigation links are functional with no 404 errors - complete routing system using Wouter
@@ -76,13 +87,14 @@ The site is built as a modern multi-page application with seven complete pages s
   - Significantly improved page load times and Core Web Vitals scores
 
 **Page Structure:**
-1. `/` - Homepage with complete conversion funnel
-2. `/entreprise` - About page with company information
-3. `/secteurs/particuliers` - Residential water softener solutions
-4. `/secteurs/entreprises` - Business water treatment solutions
-5. `/secteurs/industries` - Industrial water treatment systems
-6. `/blog` - Blog listing with article cards
-7. `/blog/:id` - Dynamic blog article detail pages
+1. `/` - Homepage with complete conversion funnel and CTA to contact
+2. `/contact` - Dedicated contact page with company info and quote request form
+3. `/entreprise` - About page with company information
+4. `/secteurs/particuliers` - Residential water softener solutions
+5. `/secteurs/entreprises` - Business water treatment solutions
+6. `/secteurs/industries` - Industrial water treatment systems
+7. `/blog` - Blog listing with article cards
+8. `/blog/:id` - Dynamic blog article detail pages
 
 ## User Preferences
 
@@ -130,8 +142,8 @@ Preferred communication style: Simple, everyday language.
 - Custom request logging capturing method, path, status, duration, and response payload
 
 **API Endpoints:**
-- `POST /api/quote-requests` - Create new quote request with validation
-- `GET /api/quote-requests` - Retrieve all quote requests
+- `POST /api/contact-messages` - Create new contact message with validation (includes subject field)
+- `GET /api/contact-messages` - Retrieve all contact messages
 
 **Key Architectural Decisions:**
 - Storage abstraction layer (IStorage interface) enables switching from in-memory to database storage without changing business logic
@@ -147,12 +159,12 @@ Preferred communication style: Simple, everyday language.
 - Automatic timestamp generation on record creation
 
 **Database Schema (Configured but not yet connected):**
-- **Quote Requests Table:**
+- **Contact Messages Table:**
   - `id` (varchar, UUID primary key)
   - `name` (text, required)
   - `email` (text, required)
   - `phone` (text, required)
-  - `customer_type` (text, required - particulier/entreprise/industrie)
+  - `subject` (text, required - "DEVIS GRATUIT" or "Autre demande")
   - `message` (text, optional)
   - `created_at` (timestamp, auto-generated)
 

@@ -10,10 +10,9 @@ import familyKitchenImage from "@assets/pexels-rdne-5593640_1762777364339.webp";
 import handWashingImage from "@assets/pexels-ketut-subiyanto-4474058_1762777364340.webp";
 import childFishImage from "@assets/pexels-mart-production-8434582_1762777364340.webp";
 
+import { Link } from "wouter";
+
 export default function Particuliers() {
-  const scrollToQuote = () => {
-    window.location.href = "/#devis";
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -39,8 +38,8 @@ export default function Particuliers() {
                 peut également rendre vos cheveux et votre peau rêches et ternes. 
                 Protégez vos appareils ménagers, vos tuyauteries, votre peau... votre foyer au grand complet !
               </p>
-              <Button size="lg" onClick={scrollToQuote} data-testid="button-hero-quote">
-                Demandez votre devis gratuit
+              <Button size="lg" asChild data-testid="button-hero-quote">
+                <Link href="/contact">Demandez votre devis gratuit</Link>
               </Button>
             </div>
           </div>
@@ -69,8 +68,8 @@ export default function Particuliers() {
                   d'une installation professionnelle et d'un service client dédié pour vous aider à 
                   trouver la solution adaptée aux besoins de votre famille.
                 </p>
-                <Button onClick={scrollToQuote} data-testid="button-care-quote">
-                  Demander un devis gratuit
+                <Button asChild data-testid="button-care-quote">
+                  <Link href="/contact">Demander un devis gratuit</Link>
                 </Button>
               </div>
 
@@ -337,8 +336,8 @@ export default function Particuliers() {
               Demandez votre devis personnalisé gratuit et sans engagement. 
               Notre équipe locale vous contactera dans les 24 heures.
             </p>
-            <Button size="lg" onClick={scrollToQuote} data-testid="button-final-quote">
-              Obtenir mon devis gratuit
+            <Button size="lg" asChild data-testid="button-final-quote">
+              <Link href="/contact">Obtenir mon devis gratuit</Link>
             </Button>
           </div>
         </section>

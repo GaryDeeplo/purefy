@@ -67,7 +67,7 @@ export default function Navigation() {
             </Link>
 
             <Button asChild data-testid="button-devis-gratuit">
-              <Link href="#devis">Devis gratuit</Link>
+              <Link href="/contact">Devis gratuit</Link>
             </Button>
           </div>
 
@@ -103,7 +103,7 @@ export default function Navigation() {
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Blog</div>
             </Link>
             <Button className="w-full" asChild data-testid="button-mobile-devis">
-              <Link href="#devis">Devis gratuit</Link>
+              <Link href="/contact">Devis gratuit</Link>
             </Button>
           </div>
         </div>

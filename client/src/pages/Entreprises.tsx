@@ -11,10 +11,9 @@ import purefyVanImage from "@assets/150935037_182362957020999_774285198664436825
 import carWashImage from "@assets/pexels-pixabay-372810_1762787255082.webp";
 import officeWaterImage from "@assets/pexels-cottonbro-4098232_1762787255068.webp";
 
+import { Link } from "wouter";
+
 export default function Entreprises() {
-  const scrollToQuote = () => {
-    window.location.href = "/#devis";
-  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -43,8 +42,8 @@ export default function Entreprises() {
               <p className="text-lg text-muted-foreground mb-8">
                 Que l'eau serve à la consommation ou au nettoyage, elle sera pure et sans calcaire.
               </p>
-              <Button size="lg" onClick={scrollToQuote} data-testid="button-hero-quote">
-                Demandez votre devis gratuit
+              <Button size="lg" asChild data-testid="button-hero-quote">
+                <Link href="/contact">Demandez votre devis gratuit</Link>
               </Button>
             </div>
           </div>
@@ -376,8 +375,8 @@ export default function Entreprises() {
               personnalisé sans engagement. Notre équipe vous accompagne à chaque étape de votre projet 
               professionnel.
             </p>
-            <Button size="lg" onClick={scrollToQuote} data-testid="button-cta-quote">
-              Obtenir mon devis gratuit
+            <Button size="lg" asChild data-testid="button-cta-quote">
+              <Link href="/contact">Obtenir mon devis gratuit</Link>
             </Button>
           </div>
         </section>
