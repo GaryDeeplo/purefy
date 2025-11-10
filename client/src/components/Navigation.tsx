@@ -8,6 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import purefyLogo from "@assets/6278048c6e0ea63e9b326433_Logo Purefy BG_1762775701202.png";
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -17,14 +18,12 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" data-testid="link-home">
-            <div className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1 cursor-pointer">
-              <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-                <svg viewBox="0 0 24 24" className="w-6 h-6 text-primary-foreground" fill="currentColor">
-                  <path d="M12 2L4 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-8-5zm0 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
-                  <circle cx="12" cy="14" r="3"/>
-                </svg>
-              </div>
-              <span className="text-xl font-bold">Purefy</span>
+            <div className="hover-elevate rounded-md px-2 py-1 cursor-pointer">
+              <img 
+                src={purefyLogo} 
+                alt="Purefy Water Systems" 
+                className="h-10 w-auto"
+              />
             </div>
           </Link>
 
