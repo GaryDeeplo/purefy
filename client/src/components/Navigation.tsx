@@ -14,6 +14,7 @@ import purefyLogo from "@assets/6278048c6e0ea63e9b326433_Logo Purefy BG_17627757
 const languages: { code: Language; label: string; flag: string }[] = [
   { code: "fr", label: "Français", flag: "FR" },
   { code: "pt", label: "Português", flag: "PT" },
+  { code: "lb", label: "Lëtzebuergesch", flag: "LB" },
 ];
 
 export default function Navigation() {

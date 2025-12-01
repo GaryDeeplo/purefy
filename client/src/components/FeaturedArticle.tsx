@@ -27,6 +27,13 @@ const content: Record<Language, {
     readTime: "3 minutos",
     button: "Ler artigo",
   },
+  lb: {
+    eyebrow: "Haaptartikel",
+    title: "D'Virdeeler vun Osmosewaasser fir Ären Auto ze wäschen",
+    excerpt: "Wann Dir en Autosbesëtzer sidd, deen sech ëm säin Aussoe këmmert, wësst Dir wéi wichteg et ass en regelméisseg ze wäschen. Ma hutt Dir schonn dru geduecht Osmosewaasser ze benotzen fir Ären Auto ze wäschen?",
+    readTime: "3 Minutten",
+    button: "Artikel liesen",
+  },
 };
 
 export default function FeaturedArticle() {

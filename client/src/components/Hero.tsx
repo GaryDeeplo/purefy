@@ -20,6 +20,12 @@ export default function Hero() {
       description: "O seu parceiro luxemburguês para soluções de água adaptadas às necessidades de residências, empresas e indústrias. Diga não ao calcário e escolha a Purefy. A nossa equipa profissional estuda e propõe soluções à medida para garantir uma qualidade de água ótima.",
       chooser: "Qual amaciador escolher?",
     },
+    lb: {
+      eyebrow: "Lëtzebuerger Firma - Experten am Waassertraitement",
+      title: "Waasserenthäerter Purefy Lëtzebuerg",
+      description: "Äre Lëtzebuerger Partner fir Waasserléisungen ugepasst un d'Besoinen vu Privatleit, Betriber an Industrien. Sot Nee zum Kalk a wielt Purefy. Eis professionell Equipe etudéiert a proposéiert maßgeschneidert Léisunge fir eng optimal Waasserqualitéit ze garantéieren.",
+      chooser: "Wéi een Enthäerter wielen?",
+    },
   };
 
   const content = heroContent[language];

@@ -4,6 +4,7 @@ import { useTranslation, type Language } from "@/lib/i18n";
 const content: Record<Language, { title: string }> = {
   fr: { title: "La vérité sort de la bouche des clients" },
   pt: { title: "A verdade vem da boca dos clientes" },
+  lb: { title: "D'Wouerecht kënnt aus dem Mond vun de Clienten" },
 };
 
 export default function Testimonial() {

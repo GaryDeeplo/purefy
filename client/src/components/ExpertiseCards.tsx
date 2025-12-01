@@ -79,20 +79,61 @@ const expertiseItemsData: Record<Language, Array<{
       waveColor: "from-primary/15 to-primary/8",
     },
   ],
+  lb: [
+    {
+      id: "particuliers",
+      icon: Home,
+      title: "Dir sidd Privatpersoun",
+      subtitle: "Onendlech propert Waasser.",
+      description: "Wien huet nach ni Kalkspueren op sengen Hähnen, Haushaltsapparater oder Leitunge gesinn? Haart Waasser kann verschidde Problemer an Ärem Doheem verursaachen an och Är Hoer a Haut réch a dahmlos maachen.",
+      cta: "Schützt Är Haushaltsapparater, Heizungssystemer, Är Leitungen, Är Haut, ... Äert ganzt Doheem!",
+      href: "/secteurs/particuliers",
+      waveColor: "from-primary/10 to-primary/5",
+    },
+    {
+      id: "entreprises",
+      icon: Building2,
+      title: "Dir sidd e Betrib",
+      subtitle: "Erhéicht Är Rentabilitéit.",
+      description: "Betribsmanager? Restaurateur? Car-wash Verantwortlechen? Verbessert d'Rentabilitéit vun Ärem Betrib andeems Dir d'Reparatur- a Ënnerhaltskäschte reduzéiert an d'Qualitéit vun Äre Produkter oder Servicer verbessert.",
+      cta: "Ob d'Waasser fir de Verbrauch oder d'Botzen ass, et wäert reng an ouni Kalk sinn.",
+      href: "/secteurs/entreprises",
+      waveColor: "from-accent/20 to-accent/10",
+    },
+    {
+      id: "industries",
+      icon: Factory,
+      title: "Dir sidd eng Industrie",
+      subtitle: "Kämpft géint de Produktiounsréckgang.",
+      description: "Reduzéiert onerwënscht Mineralien déi zu engem fréizäitege Verschleiss vun den Ausrüstunge féieren. Dréckt zum Leeschtungsverbesserung vun Ärem Secteur bäi (Hotellerie, Liewensmëttel, Interkommunal, ...).",
+      cta: "Vereinfacht Är Gestioun andeems Dir en eenzegen Tëschenhändler a Subunternehmer fir Är Waassersystemer wielt.",
+      href: "/secteurs/industries",
+      waveColor: "from-primary/15 to-primary/8",
+    },
+  ],
 };
 
-const sectionContent: Record<Language, { eyebrow: string; title: string; subtitle: string; learnMore: string }> = {
+const sectionContent: Record<Language, { eyebrow: string; title: string; subtitle: string; learnMore: string; guarantee: string }> = {
   fr: {
     eyebrow: "Nos domaines d'expertise",
     title: "Une approche humaine et en fonction de vos besoins",
     subtitle: "Chez Purefy, vous bénéficiez non seulement d'un adoucisseur d'eau fiable et de qualité, mais également d'une",
     learnMore: "En savoir plus",
+    guarantee: "garantie à vie !",
   },
   pt: {
     eyebrow: "As nossas áreas de especialização",
     title: "Uma abordagem humana adaptada às suas necessidades",
     subtitle: "Na Purefy, beneficia não só de um amaciador de água fiável e de qualidade, mas também de uma",
     learnMore: "Saber mais",
+    guarantee: "garantia vitalícia!",
+  },
+  lb: {
+    eyebrow: "Eis Expertisebereicher",
+    title: "Eng mënschlech Approche ugepasst un Är Besoinen",
+    subtitle: "Bei Purefy profitéiert Dir net nëmme vun engem zouverlässegen an héichqualitativen Enthäerter, mee och vun enger",
+    learnMore: "Méi gewuer ginn",
+    guarantee: "lieewenslanger Garantie!",
   },
 };
 
@@ -114,7 +155,7 @@ export default function ExpertiseCards() {
                 {content.title}
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-expertise-subtitle">
-                {content.subtitle} <strong>{language === 'fr' ? 'garantie à vie !' : 'garantia vitalícia!'}</strong>
+                {content.subtitle} <strong>{content.guarantee}</strong>
               </p>
             </div>
           </Reveal>

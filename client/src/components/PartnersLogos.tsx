@@ -51,6 +51,12 @@ const content: Record<Language, {
     defaultSubtitle: "A Purefy acompanha numerosas empresas de renome na sua gestão da água",
     trustMessage: "Estes parceiros de confiança acompanham-nos na nossa missão de qualidade",
   },
+  lb: {
+    sectionLabel: "Eis Partner",
+    defaultTitle: "Eis Referenzen",
+    defaultSubtitle: "Purefy begleet vill renomméiert Betriber bei hirer Waassergestioun",
+    trustMessage: "Dës vertrauenswürdeg Partner begleeden eis an eiser Qualitéitsmissioun",
+  },
 };
 
 interface PartnersLogosProps {

@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
 
-export type Language = "fr" | "pt";
+export type Language = "fr" | "pt" | "lb";
 
 interface TranslationContextType {
   language: Language;

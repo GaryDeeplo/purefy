@@ -86,6 +86,44 @@ const valuesData: Record<Language, Array<{
       description: "Um duche com água calcária pode danificar a sua pele e cabelo. A sua pele fica irritada, o couro cabeludo fica áspero, ... Beneficie de água límpida para toda a família.",
     },
   ],
+  lb: [
+    {
+      id: "durabilite",
+      icon: Package,
+      title: "Laangfristeg Haltbarkeet",
+      description: "E Purefy Waasserenthäerter schützt Är Leitungen, Är Wäsch, Äert ganzt Doheem. Zousätzlech zu enger Liewensdauer vu bis zu 30 Joer, ass en lieewenslank garantéiert soulaang een vun eisen Experten sech duerëm këmmert.",
+    },
+    {
+      id: "transparence",
+      icon: Banknote,
+      title: "Präistransparenz",
+      description: "Enthäert Waasser huet nëmme Virdeeler. Dir spart op der Energierechnung, de Botzprodukter, den Elektrohaushaltsapparater, ... eng geschat Spueren vu 650€ pro Joer!",
+    },
+    {
+      id: "garantie",
+      icon: Shield,
+      title: "Lieewenslang Garantie",
+      description: "Mat Purefy wësst Dir wat Dir iwwer déi ganz Dauer bezuelt. Keng Iwwerraschunge op der Rechnung, nëmme laangfristeg Spueren.",
+    },
+    {
+      id: "accessibilite",
+      icon: DollarSign,
+      title: "Zougänglechkeet",
+      description: "Souwuel bei de Präisser wéi bei den Deeler, eis Produkter si bezuelbar a liicht z'ënnerhalen. Mir proposéieren verschidden Enthäertermodeller, ugepasst un Är Besoinen an Äre Budget.",
+    },
+    {
+      id: "ecologie",
+      icon: Leaf,
+      title: "Ekologie",
+      description: "All eis Enthäerter eliminéieren de Chlor, Pestiziden, Herbiziden, Medikamentreschter, Sedimenter, Schwermetaller an ... de Kalk. Zousätzlech reduzéiert d'enthäert Waasser de Verbrauch vu Botzprodukter.",
+    },
+    {
+      id: "sante",
+      icon: Heart,
+      title: "Gesondheet",
+      description: "Eng Dusch mat Kalkwaasser kann Är Haut an Är Hoer beschiedegen. Är Haut stécht, d'Kopfhaut gëtt réch, ... Profitéiert vu klorem Waasser fir déi ganz Famill.",
+    },
+  ],
 };
 
 const sectionContent: Record<Language, { eyebrow: string; title: string; subtitle: string }> = {
@@ -98,6 +136,11 @@ const sectionContent: Record<Language, { eyebrow: string; title: string; subtitl
     eyebrow: "Os nossos valores",
     title: "Especialização em tratamento de água, ao seu serviço",
     subtitle: "Comprometemo-nos a tornar o amaciamento de água acessível a todos, respeitando uma rigorosa carta de qualidade.",
+  },
+  lb: {
+    eyebrow: "Eis Wäerter",
+    title: "Expertise am Waassertraitement, zu Ärem Service",
+    subtitle: "Mir engagéieren eis fir Waasserenthäertung fir jiddereen zougänglech ze maachen, andeems mir eng rigoréis Qualitéitscharta respektéieren.",
   },
 };
 
