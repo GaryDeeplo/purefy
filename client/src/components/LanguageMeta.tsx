@@ -16,7 +16,78 @@ const languageToHtmlLang: Record<Language, string> = {
   lb: "lb"
 };
 
-type CreatedElement = HTMLLinkElement | HTMLMetaElement;
+type CreatedElement = HTMLLinkElement | HTMLMetaElement | HTMLScriptElement;
+
+function getStructuredData(language: Language, baseUrl: string): object {
+  const orgNames: Record<Language, string> = {
+    fr: "Purefy Luxembourg",
+    pt: "Purefy Luxemburgo",
+    lb: "Purefy Lëtzebuerg"
+  };
+  
+  const descriptions: Record<Language, string> = {
+    fr: "Expert en traitement de l'eau au Luxembourg. Adoucisseurs d'eau professionnels pour particuliers, entreprises et industries.",
+    pt: "Especialistas em tratamento de água no Luxemburgo. Amaciadores de água profissionais para residências, empresas e indústrias.",
+    lb: "Expert am Waassertraitement zu Lëtzebuerg. Professionell Waasserenthäerter fir Privatpersounen, Entreprisen an Industrien."
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${baseUrl}/#organization`,
+        "name": orgNames[language],
+        "url": baseUrl,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${baseUrl}/logo.png`
+        },
+        "description": descriptions[language],
+        "areaServed": {
+          "@type": "Country",
+          "name": "Luxembourg"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "contact@purefy.lu",
+          "contactType": "customer service",
+          "availableLanguage": ["French", "Portuguese", "Luxembourgish"]
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${baseUrl}/#localbusiness`,
+        "name": orgNames[language],
+        "description": descriptions[language],
+        "url": baseUrl,
+        "email": "contact@purefy.lu",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "LU",
+          "addressLocality": "Luxembourg"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Luxembourg"
+        },
+        "priceRange": "€€",
+        "image": `${baseUrl}/og-image.png`,
+        "sameAs": []
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        "url": baseUrl,
+        "name": orgNames[language],
+        "publisher": {
+          "@id": `${baseUrl}/#organization`
+        },
+        "inLanguage": ["fr-LU", "pt-PT", "lb-LU"]
+      }
+    ]
+  };
+}
 
 export default function LanguageMeta() {
   const { language } = useTranslation();
@@ -40,6 +111,9 @@ export default function LanguageMeta() {
       'meta[name="description"], meta[name="keywords"], meta[property^="og:"], meta[name^="twitter:"]'
     );
     existingMetas.forEach(meta => meta.remove());
+    
+    const existingJsonLd = document.querySelector('script[type="application/ld+json"]');
+    if (existingJsonLd) existingJsonLd.remove();
 
     document.documentElement.lang = languageToHtmlLang[language];
 
@@ -98,6 +172,12 @@ export default function LanguageMeta() {
         createdElementsRef.current.push(meta);
       });
     }
+
+    const jsonLdScript = document.createElement("script");
+    jsonLdScript.type = "application/ld+json";
+    jsonLdScript.textContent = JSON.stringify(getStructuredData(language, baseUrl));
+    document.head.appendChild(jsonLdScript);
+    createdElementsRef.current.push(jsonLdScript);
 
     const languages: Language[] = ["fr", "pt", "lb"];
     languages.forEach(lang => {
