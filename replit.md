@@ -11,6 +11,12 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and Vite for fast builds. Styling is managed with Tailwind CSS and custom design tokens, complemented by Shadcn/ui (based on Radix UI) for accessible UI components. State management is handled by TanStack Query, and forms use React Hook Form with Zod validation. The architecture follows a component-based structure, emphasizes responsive design with a mobile-first approach, and uses strict TypeScript for type checking. All images are optimized to WebP format for performance.
 
+**Mobile Responsiveness:** Progressive typography scaling across all breakpoints ensures optimal readability:
+- Hero titles: `text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl`
+- Hero section heights: `min-h-[500px] sm:min-h-[550px] md:min-h-[600px/650px]`
+- Statistics cards: Responsive padding (`p-4 sm:p-6`), progressive font sizes (`text-2xl sm:text-3xl md:text-4xl`), secondary text hidden on mobile (`hidden sm:block`)
+- Mobile navigation auto-closes when clicking navigation links for better UX
+
 **Animation System:** The site features a comprehensive scroll-triggered animation system using Framer Motion with Intersection Observer API. A reusable `Reveal` component wraps content sections to fade them in as users scroll. The system respects `prefers-reduced-motion` for accessibility, supports configurable delay for stagger effects on card grids, and includes a `ScrollToTop` component that automatically scrolls to the top on route changes. Animation variants (fadeIn, fadeInUp, fadeInDown) are centralized in `client/src/lib/animations.ts` for consistency.
 
 ### Backend Architecture

@@ -311,7 +311,7 @@ export default function Entreprises() {
       <Navigation />
       <main className="flex-1">
         <Reveal>
-          <div className="relative min-h-[600px] flex items-center overflow-hidden">
+          <div className="relative min-h-[500px] sm:min-h-[550px] md:min-h-[600px] flex items-center overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center"
             style={{ backgroundImage: `url(${technicianSoftenerImage})` }}
@@ -323,7 +323,7 @@ export default function Entreprises() {
               <Badge className="mb-4 text-xs uppercase tracking-wide">
                 {c.badge}
               </Badge>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-hero-title">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-hero-title">
                 {c.heroTitle}
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8" data-testid="text-hero-subtitle">
@@ -363,39 +363,39 @@ export default function Entreprises() {
                 </div>
               </Reveal>
 
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6">
                 <Reveal delay={0.1} variants={fadeInUp}>
-                  <Card className="p-6 bg-primary text-primary-foreground">
-                  <div className="text-4xl font-bold mb-2">{c.stat1Value}</div>
-                  <p className="text-sm opacity-90">{c.stat1Label}</p>
-                  <p className="text-xs mt-2 opacity-75">
+                  <Card className="p-4 sm:p-6 bg-primary text-primary-foreground">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">{c.stat1Value}</div>
+                  <p className="text-xs sm:text-sm opacity-90">{c.stat1Label}</p>
+                  <p className="text-xs mt-2 opacity-75 hidden sm:block">
                     {c.stat1Sub}
                   </p>
                 </Card>
                 </Reveal>
                 <Reveal delay={0.2} variants={fadeInUp}>
-                  <Card className="p-6">
-                  <div className="text-4xl font-bold text-primary mb-2">{c.stat2Value}</div>
-                  <p className="text-sm text-muted-foreground">{c.stat2Label}</p>
-                  <p className="text-xs mt-2 text-muted-foreground">
+                  <Card className="p-4 sm:p-6">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{c.stat2Value}</div>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{c.stat2Label}</p>
+                  <p className="text-xs mt-2 text-muted-foreground hidden sm:block">
                     {c.stat2Sub}
                   </p>
                 </Card>
                 </Reveal>
                 <Reveal delay={0.3} variants={fadeInUp}>
-                  <Card className="p-6">
-                  <div className="text-4xl font-bold text-primary mb-2">{c.stat3Value}</div>
-                  <p className="text-sm text-muted-foreground">{c.stat3Label}</p>
-                  <p className="text-xs mt-2 text-muted-foreground">
+                  <Card className="p-4 sm:p-6">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{c.stat3Value}</div>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{c.stat3Label}</p>
+                  <p className="text-xs mt-2 text-muted-foreground hidden sm:block">
                     {c.stat3Sub}
                   </p>
                 </Card>
                 </Reveal>
                 <Reveal delay={0.4} variants={fadeInUp}>
-                  <Card className="p-6 bg-accent/30">
-                  <div className="text-4xl font-bold text-primary mb-2">{c.stat4Value}</div>
-                  <p className="text-sm text-muted-foreground">{c.stat4Label}</p>
-                  <p className="text-xs mt-2 text-muted-foreground">
+                  <Card className="p-4 sm:p-6 bg-accent/30">
+                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{c.stat4Value}</div>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{c.stat4Label}</p>
+                  <p className="text-xs mt-2 text-muted-foreground hidden sm:block">
                     {c.stat4Sub}
                   </p>
                 </Card>

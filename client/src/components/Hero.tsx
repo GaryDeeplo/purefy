@@ -31,7 +31,7 @@ export default function Hero() {
   const content = heroContent[language];
 
   return (
-    <div className="relative min-h-[600px] md:min-h-[700px] lg:min-h-[800px] flex items-center overflow-hidden">
+    <div className="relative min-h-[500px] sm:min-h-[550px] md:min-h-[650px] lg:min-h-[750px] flex items-center overflow-hidden">
       <div 
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})` }}
@@ -43,7 +43,7 @@ export default function Hero() {
           <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4" data-testid="text-hero-eyebrow">
             {content.eyebrow}
           </p>
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6" data-testid="text-hero-title">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6" data-testid="text-hero-title">
             {content.title}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8" data-testid="text-hero-description">

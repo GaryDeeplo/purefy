@@ -116,22 +116,22 @@ export default function Navigation() {
         <div className="md:hidden border-t border-border bg-background" data-testid="mobile-menu">
           <div className="px-4 py-4 space-y-3">
             <Link href="/" data-testid="link-mobile-accueil">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">{t("nav.home")}</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.home")}</div>
             </Link>
             <Link href="/entreprise" data-testid="link-mobile-entreprise">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">{t("nav.company")}</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.company")}</div>
             </Link>
             <Link href="/secteurs/particuliers" data-testid="link-mobile-particuliers">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">{t("nav.residential")}</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.residential")}</div>
             </Link>
             <Link href="/secteurs/entreprises" data-testid="link-mobile-entreprises">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">{t("nav.business")}</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.business")}</div>
             </Link>
             <Link href="/secteurs/industries" data-testid="link-mobile-industries">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">{t("nav.industrial")}</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.industrial")}</div>
             </Link>
             <Link href="/blog" data-testid="link-mobile-blog">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">{t("nav.blog")}</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.blog")}</div>
             </Link>
             
             <div className="flex gap-2 px-3 py-2">
@@ -149,7 +149,7 @@ export default function Navigation() {
               ))}
             </div>
             
-            <Button className="w-full" asChild data-testid="button-mobile-devis">
+            <Button className="w-full" asChild data-testid="button-mobile-devis" onClick={() => setMobileMenuOpen(false)}>
               <Link href="/contact">{t("shared.freeQuote")}</Link>
             </Button>
           </div>
