@@ -1,13 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 import { useTranslation, type Language } from "@/lib/i18n";
 import { buildLocalizedPath, stripLanguagePrefix } from "@/lib/languageRouting";
-
-const languageToHtmlLang: Record<Language, string> = {
-  fr: "fr",
-  pt: "pt",
-  lb: "lb"
-};
 
 const languageToHreflang: Record<Language, string> = {
   fr: "fr-LU",
@@ -18,21 +12,18 @@ const languageToHreflang: Record<Language, string> = {
 export default function LanguageMeta() {
   const { language } = useTranslation();
   const [location] = useLocation();
+  const createdLinksRef = useRef<HTMLLinkElement[]>([]);
 
   useEffect(() => {
-    document.documentElement.lang = languageToHtmlLang[language];
-    
-    const existingHreflangs = document.querySelectorAll('link[rel="alternate"][hreflang]');
-    existingHreflangs.forEach(link => link.remove());
-    
-    const existingCanonical = document.querySelector('link[rel="canonical"]');
-    if (existingCanonical) {
-      existingCanonical.remove();
-    }
+    createdLinksRef.current.forEach(link => {
+      if (link.parentNode) {
+        link.parentNode.removeChild(link);
+      }
+    });
+    createdLinksRef.current = [];
 
     const basePath = stripLanguagePrefix(location);
     const languages: Language[] = ["fr", "pt", "lb"];
-    
     const baseUrl = window.location.origin;
     
     languages.forEach(lang => {
@@ -41,6 +32,7 @@ export default function LanguageMeta() {
       link.hreflang = languageToHreflang[lang];
       link.href = `${baseUrl}${buildLocalizedPath(basePath, lang)}`;
       document.head.appendChild(link);
+      createdLinksRef.current.push(link);
     });
 
     const xDefaultLink = document.createElement("link");
@@ -48,19 +40,21 @@ export default function LanguageMeta() {
     xDefaultLink.hreflang = "x-default";
     xDefaultLink.href = `${baseUrl}${basePath}`;
     document.head.appendChild(xDefaultLink);
+    createdLinksRef.current.push(xDefaultLink);
 
     const canonicalLink = document.createElement("link");
     canonicalLink.rel = "canonical";
     canonicalLink.href = `${baseUrl}${buildLocalizedPath(basePath, language)}`;
     document.head.appendChild(canonicalLink);
+    createdLinksRef.current.push(canonicalLink);
 
     return () => {
-      const hreflangsToRemove = document.querySelectorAll('link[rel="alternate"][hreflang]');
-      hreflangsToRemove.forEach(link => link.remove());
-      const canonicalToRemove = document.querySelector('link[rel="canonical"]');
-      if (canonicalToRemove) {
-        canonicalToRemove.remove();
-      }
+      createdLinksRef.current.forEach(link => {
+        if (link.parentNode) {
+          link.parentNode.removeChild(link);
+        }
+      });
+      createdLinksRef.current = [];
     };
   }, [language, location]);
 

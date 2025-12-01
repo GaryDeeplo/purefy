@@ -63,11 +63,20 @@ The development environment leverages Vite with HMR for efficient development. T
 - **Intersection Observer API:** Native browser API for viewport detection (used by Reveal component).
 
 ### Internationalization (i18n)
-The site supports three languages - French (fr), Portuguese (pt), and Luxembourgish (lb) - with a custom translation system:
+The site supports three languages - French (fr), Portuguese (pt), and Luxembourgish (lb) - with language-specific URLs:
+- **URL-based language detection:** Language is determined from URL first, then localStorage fallback
+- **Language-specific URL prefixes:**
+  - French (default): No prefix (`/`, `/entreprise`, `/contact`)
+  - Portuguese: `/pt` prefix (`/pt`, `/pt/entreprise`, `/pt/contact`)
+  - Luxembourgish: `/lu` prefix (`/lu`, `/lu/entreprise`, `/lu/contact`)
 - **TranslationProvider:** React Context provider wrapping the entire app in `client/src/lib/i18n.tsx`
 - **useTranslation hook:** Provides `{ language, setLanguage, t }` for components
-- **Language persistence:** User preference stored in localStorage under key `purefy-language`
-- **Language switcher:** Dropdown in Navigation component with FR/PT/LB options and flag icons
+- **Language routing utilities:** Centralized in `client/src/lib/languageRouting.ts`:
+  - `detectLanguageFromPath(pathname)`: Detects language from URL prefix
+  - `buildLocalizedPath(path, language)`: Builds language-specific URL
+  - `stripLanguagePrefix(pathname)`: Removes language prefix from path
+- **Language switcher:** Dropdown in Navigation that updates URL prefix when changing language
+- **SEO hreflang tags:** `LanguageMeta` component adds proper hreflang alternate links (fr-LU, pt-PT, lb-LU, x-default) and canonical links
 - **Translation files:** Located in `client/src/locales/` (fr.ts, pt.ts, lb.ts) with organized namespace structure
 - **Translation pattern:** Each component defines a `pageContent` or `content` object with `fr`, `pt`, and `lb` translations
 - **Supported languages:** French (default), Portuguese (European), Luxembourgish (Lëtzebuergesch)
@@ -76,7 +85,9 @@ The site supports three languages - French (fr), Portuguese (pt), and Luxembourg
 - **date-fns:** Lightweight date manipulation library.
 
 ## Routing Structure
-All pages use Wouter for client-side routing with the following URL structure:
+All pages use Wouter for client-side routing with language-specific URL prefixes:
+
+### French Routes (default, no prefix)
 - `/` - Homepage
 - `/entreprise` - Company information page
 - `/secteurs/particuliers` - Residential customers page
@@ -86,4 +97,24 @@ All pages use Wouter for client-side routing with the following URL structure:
 - `/blog/:id` - Individual blog article pages
 - `/contact` - Contact form page
 
-Note: Sector pages use the `/secteurs/` prefix by design for better site information architecture.
+### Portuguese Routes (/pt prefix)
+- `/pt` - Homepage (Portuguese)
+- `/pt/entreprise` - Company information page
+- `/pt/secteurs/particuliers` - Residential customers page
+- `/pt/secteurs/entreprises` - Business customers page
+- `/pt/secteurs/industries` - Industrial customers page
+- `/pt/blog` - Blog listing page
+- `/pt/blog/:id` - Individual blog article pages
+- `/pt/contact` - Contact form page
+
+### Luxembourgish Routes (/lu prefix)
+- `/lu` - Homepage (Luxembourgish)
+- `/lu/entreprise` - Company information page
+- `/lu/secteurs/particuliers` - Residential customers page
+- `/lu/secteurs/entreprises` - Business customers page
+- `/lu/secteurs/industries` - Industrial customers page
+- `/lu/blog` - Blog listing page
+- `/lu/blog/:id` - Individual blog article pages
+- `/lu/contact` - Contact form page
+
+Note: Sector pages use the `/secteurs/` prefix by design for better site information architecture. The internal language code 'lb' maps to 'lu' in URLs.
