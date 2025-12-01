@@ -10,6 +10,7 @@ import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb7
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 const pageContent: Record<Language, {
   title: string;
@@ -200,7 +201,7 @@ export default function Blog() {
                         {post.readTime}
                       </span>
                     </div>
-                    <Link href={`/blog/${post.id}`}>
+                    <Link href={buildLocalizedPath(`/blog/${post.id}`, language)}>
                       <button className="mt-4 text-primary font-semibold hover-elevate px-2 py-1 rounded-md w-full text-left">
                         {c.readArticle}
                       </button>

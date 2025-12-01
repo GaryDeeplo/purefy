@@ -12,6 +12,7 @@ import { Link } from "wouter";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 const pageContent: Record<Language, {
   badge: string;
@@ -311,7 +312,7 @@ export default function Entreprise() {
                   {c.heroDescription}
                 </p>
                 <Button size="lg" asChild data-testid="button-hero-quote">
-                  <Link href="/contact">{c.heroButton}</Link>
+                  <Link href={buildLocalizedPath("/contact", language)}>{c.heroButton}</Link>
                 </Button>
               </div>
             </div>
@@ -667,7 +668,7 @@ export default function Entreprise() {
                   {c.ctaDescription}
                 </p>
                 <Button size="lg" asChild className="w-full" data-testid="button-cta-quote">
-                  <Link href="/contact">{c.ctaButton}</Link>
+                  <Link href={buildLocalizedPath("/contact", language)}>{c.ctaButton}</Link>
                 </Button>
               </Card>
               </Reveal>

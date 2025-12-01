@@ -12,6 +12,7 @@ import childFishImage from "@assets/pexels-mart-production-8434582_1762777364340
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 import { Link } from "wouter";
 
@@ -321,7 +322,7 @@ export default function Particuliers() {
                 {c.heroDescription}
               </p>
               <Button size="lg" asChild data-testid="button-hero-quote">
-                <Link href="/contact">{c.heroButton}</Link>
+                <Link href={buildLocalizedPath("/contact", language)}>{c.heroButton}</Link>
               </Button>
             </div>
           </div>
@@ -349,7 +350,7 @@ export default function Particuliers() {
                   {c.careP3}
                 </p>
                 <Button asChild data-testid="button-care-quote">
-                  <Link href="/contact">{c.careButton}</Link>
+                  <Link href={buildLocalizedPath("/contact", language)}>{c.careButton}</Link>
                 </Button>
                 </div>
               </Reveal>
@@ -646,7 +647,7 @@ export default function Particuliers() {
               {c.ctaP2}
             </p>
             <Button size="lg" asChild data-testid="button-final-quote">
-              <Link href="/contact">{c.ctaButton}</Link>
+              <Link href={buildLocalizedPath("/contact", language)}>{c.ctaButton}</Link>
             </Button>
             </div>
           </Reveal>

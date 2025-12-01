@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { useTranslation } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 import heroImage from "@assets/generated_images/Hero_water_softener_installation_f4277f1d.webp";
 
 export default function Hero() {
@@ -55,7 +56,7 @@ export default function Hero() {
               asChild
               data-testid="button-hero-devis"
             >
-              <Link href="/contact">
+              <Link href={buildLocalizedPath("/contact", language)}>
                 {t("shared.freeQuote")}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>

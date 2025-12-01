@@ -11,6 +11,7 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 const homeContent: Record<Language, {
   partners: { title: string; subtitle: string };
@@ -79,7 +80,7 @@ export default function Home() {
                 {content.cta.description}
               </p>
               <Button size="lg" asChild data-testid="button-cta-contact">
-                <Link href="/contact">
+                <Link href={buildLocalizedPath("/contact", language)}>
                   {content.cta.button}
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>

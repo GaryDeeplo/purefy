@@ -4,7 +4,7 @@ import { useTranslation } from "@/lib/i18n";
 import purefyLogo from "@assets/6278048c6e0ea63e9b326433_Logo Purefy BG_1762775701202.webp";
 
 export default function Footer() {
-  const { t } = useTranslation();
+  const { t, localePath } = useTranslation();
   
   return (
     <footer className="bg-muted/50 border-t border-border">
@@ -27,21 +27,21 @@ export default function Footer() {
             <h3 className="font-semibold mb-4" data-testid="text-footer-services-title">{t("footer.services")}</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/secteurs/particuliers">
+                <Link href={localePath("/secteurs/particuliers")}>
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-particuliers">
                     {t("nav.residential")}
                   </span>
                 </Link>
               </li>
               <li>
-                <Link href="/secteurs/entreprises">
+                <Link href={localePath("/secteurs/entreprises")}>
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-entreprises">
                     {t("nav.business")}
                   </span>
                 </Link>
               </li>
               <li>
-                <Link href="/secteurs/industries">
+                <Link href={localePath("/secteurs/industries")}>
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-industries">
                     {t("nav.industrial")}
                   </span>
@@ -54,21 +54,21 @@ export default function Footer() {
             <h3 className="font-semibold mb-4" data-testid="text-footer-resources-title">{t("footer.resources")}</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/blog">
+                <Link href={localePath("/blog")}>
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-blog">
                     {t("nav.blog")}
                   </span>
                 </Link>
               </li>
               <li>
-                <Link href="/entreprise">
+                <Link href={localePath("/entreprise")}>
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-about">
                     {t("nav.company")}
                   </span>
                 </Link>
               </li>
               <li>
-                <Link href="/contact">
+                <Link href={localePath("/contact")}>
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-contact">
                     {t("nav.contact")}
                   </span>
@@ -117,12 +117,12 @@ export default function Footer() {
             © {new Date().getFullYear()} Purefy Luxembourg. {t("footer.copyright")}
           </p>
           <div className="flex gap-6">
-            <Link href="/mentions-legales">
+            <Link href={localePath("/mentions-legales")}>
               <span className="hover-elevate px-2 py-1 rounded-md cursor-pointer" data-testid="link-footer-legal">
                 {t("footer.legal")}
               </span>
             </Link>
-            <Link href="/politique-confidentialite">
+            <Link href={localePath("/politique-confidentialite")}>
               <span className="hover-elevate px-2 py-1 rounded-md cursor-pointer" data-testid="link-footer-privacy">
                 {t("footer.privacy")}
               </span>

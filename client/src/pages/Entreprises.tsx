@@ -13,6 +13,7 @@ import officeWaterImage from "@assets/pexels-cottonbro-4098232_1762787255068.web
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 import { Link } from "wouter";
 
@@ -333,7 +334,7 @@ export default function Entreprises() {
                 {c.heroP2}
               </p>
               <Button size="lg" asChild data-testid="button-hero-quote">
-                <Link href="/contact">{c.heroButton}</Link>
+                <Link href={buildLocalizedPath("/contact", language)}>{c.heroButton}</Link>
               </Button>
             </div>
           </div>
@@ -682,7 +683,7 @@ export default function Entreprises() {
               {c.ctaDescription}
             </p>
             <Button size="lg" asChild data-testid="button-cta-quote">
-              <Link href="/contact">{c.ctaButton}</Link>
+              <Link href={buildLocalizedPath("/contact", language)}>{c.ctaButton}</Link>
             </Button>
             </div>
           </Reveal>

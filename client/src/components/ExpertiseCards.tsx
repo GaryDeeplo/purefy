@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 const expertiseItemsData: Record<Language, Array<{
   id: string;
@@ -189,7 +190,7 @@ export default function ExpertiseCards() {
                     {item.cta}
                   </p>
                   
-                  <Link href={item.href}>
+                  <Link href={buildLocalizedPath(item.href, language)}>
                     <button 
                       className="flex items-center gap-2 text-primary font-semibold hover-elevate rounded-md px-2 py-1 w-fit"
                       data-testid={`button-${item.id}-learn-more`}

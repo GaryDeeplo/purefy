@@ -10,6 +10,7 @@ import foodIndustryImage from "@assets/MjAyMzA3ZDkyODY1MjgxMGM2NDNlZDIxMGZlMDg3N
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 import { Link } from "wouter";
 
@@ -151,7 +152,7 @@ export default function Industries() {
                 {c.heroDescription}
               </p>
               <Button size="lg" asChild>
-                <Link href="/contact">{c.heroButton}</Link>
+                <Link href={buildLocalizedPath("/contact", language)}>{c.heroButton}</Link>
               </Button>
             </div>
           </div>
@@ -280,7 +281,7 @@ export default function Industries() {
               {c.solutionsDescription}
             </p>
             <Button size="lg" asChild>
-              <Link href="/contact">{c.solutionsButton}</Link>
+              <Link href={buildLocalizedPath("/contact", language)}>{c.solutionsButton}</Link>
             </Button>
             </div>
           </Reveal>

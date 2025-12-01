@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
 import Reveal from "@/components/Reveal";
 import { useTranslation, type Language } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 const content: Record<Language, {
   eyebrow: string;
@@ -75,7 +76,7 @@ export default function FeaturedArticle() {
                 </span>
               </div>
               <Button asChild data-testid="button-featured-article-read">
-                <Link href="/blog/utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture">
+                <Link href={buildLocalizedPath("/blog/utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture", language)}>
                   {c.button}
                 </Link>
               </Button>

@@ -9,6 +9,8 @@ import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.we
 import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.webp";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
+import { useTranslation } from "@/lib/i18n";
+import { buildLocalizedPath } from "@/lib/languageRouting";
 
 const articles: Record<string, {
   title: string;
@@ -136,8 +138,11 @@ Cuisiner avec de l'eau adoucie est non seulement sûr, mais offre également plu
 };
 
 export default function BlogArticle() {
+  const { language } = useTranslation();
   const [, params] = useRoute("/blog/:id");
-  const articleId = params?.id || "";
+  const [, ptParams] = useRoute("/pt/blog/:id");
+  const [, luParams] = useRoute("/lu/blog/:id");
+  const articleId = params?.id || ptParams?.id || luParams?.id || "";
   const article = articles[articleId];
 
   if (!article) {
@@ -150,7 +155,7 @@ export default function BlogArticle() {
             <p className="text-muted-foreground mb-8">
               L'article que vous recherchez n'existe pas ou a été déplacé.
             </p>
-            <Link href="/blog">
+            <Link href={buildLocalizedPath("/blog", language)}>
               <button className="text-primary font-semibold hover-elevate px-4 py-2 rounded-md">
                 ← Retour au blog
               </button>
@@ -169,7 +174,7 @@ export default function BlogArticle() {
         <article className="py-12 md:py-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <Reveal variants={fadeInUp}>
-              <Link href="/blog">
+              <Link href={buildLocalizedPath("/blog", language)}>
               <button className="flex items-center gap-2 text-muted-foreground hover-elevate px-2 py-1 rounded-md mb-8">
                 <ArrowLeft className="w-4 h-4" />
                 Retour au blog
@@ -241,7 +246,7 @@ export default function BlogArticle() {
               <p className="text-muted-foreground mb-6">
                 Découvrez comment Purefy peut améliorer la qualité de votre eau au quotidien.
               </p>
-              <Link href="/#devis">
+              <Link href={buildLocalizedPath("/contact", language)}>
                 <button className="bg-primary text-primary-foreground px-6 py-3 rounded-md font-semibold hover-elevate active-elevate-2">
                   Demander un devis gratuit
                 </button>
