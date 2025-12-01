@@ -16,8 +16,6 @@ import { Mail, Phone, MapPin, Building } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertContactMessageSchema, type InsertContactMessage } from "@shared/schema";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import {
   Form,
@@ -44,29 +42,23 @@ export default function Contact() {
     },
   });
 
-  const mutation = useMutation({
-    mutationFn: async (data: InsertContactMessage) => {
-      return apiRequest("POST", "/api/contact-messages", data);
-    },
-    onSuccess: () => {
-      toast({
-        title: "Message envoyé !",
-        description: "Nous vous contacterons dans les plus brefs délais.",
-      });
-      form.reset();
-    },
-    onError: (error) => {
-      toast({
-        variant: "destructive",
-        title: "Erreur",
-        description: "Une erreur s'est produite lors de l'envoi du message. Veuillez réessayer.",
-      });
-      console.error("Contact form error:", error);
-    },
-  });
-
   const onSubmit = (data: InsertContactMessage) => {
-    mutation.mutate(data);
+    const subject = encodeURIComponent(`[${data.subject}] Message de ${data.name}`);
+    const body = encodeURIComponent(
+      `Nom: ${data.name}\n` +
+      `Email: ${data.email}\n` +
+      `Téléphone: ${data.phone}\n` +
+      `Objet: ${data.subject}\n\n` +
+      `Message:\n${data.message}`
+    );
+    
+    window.location.href = `mailto:contact@purefy.eu?subject=${subject}&body=${body}`;
+    
+    toast({
+      title: "Client email ouvert",
+      description: "Veuillez envoyer le message depuis votre application email.",
+    });
+    form.reset();
   };
 
   return (
@@ -286,10 +278,9 @@ export default function Contact() {
                         type="submit" 
                         size="lg" 
                         className="w-full"
-                        disabled={mutation.isPending}
                         data-testid="button-contact-submit"
                       >
-                        {mutation.isPending ? "Envoi en cours..." : "Envoyer le message"}
+                        Envoyer le message
                       </Button>
                     </form>
                   </Form>

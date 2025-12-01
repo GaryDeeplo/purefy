@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -37,7 +36,6 @@ const quoteFormSchema = z.object({
 type QuoteFormData = z.infer<typeof quoteFormSchema>;
 
 export default function QuoteForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   
   const form = useForm<QuoteFormData>({
@@ -51,40 +49,32 @@ export default function QuoteForm() {
     },
   });
 
-  const onSubmit = async (data: QuoteFormData) => {
-    setIsSubmitting(true);
-    console.log("Quote request submitted:", data);
+  const customerTypeLabels: Record<string, string> = {
+    particulier: "Particulier",
+    entreprise: "Entreprise",
+    industrie: "Industrie",
+  };
+
+  const onSubmit = (data: QuoteFormData) => {
+    const customerLabel = customerTypeLabels[data.customerType] || data.customerType;
+    const subject = encodeURIComponent(`Demande de devis - ${customerLabel} - ${data.name}`);
+    const body = encodeURIComponent(
+      `Demande de devis Purefy\n` +
+      `========================\n\n` +
+      `Nom: ${data.name}\n` +
+      `Email: ${data.email}\n` +
+      `Téléphone: ${data.phone}\n` +
+      `Type de client: ${customerLabel}\n\n` +
+      `Message:\n${data.message || "Aucun message additionnel"}`
+    );
     
-    try {
-      const response = await fetch("/api/quote-requests", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || "Failed to submit quote request");
-      }
-
-      toast({
-        title: "Demande envoyée !",
-        description: "Nous vous contacterons dans les 24 heures.",
-      });
-      
-      form.reset();
-    } catch (error) {
-      console.error("Error submitting quote request:", error);
-      toast({
-        title: "Erreur",
-        description: "Une erreur est survenue. Veuillez réessayer.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    window.location.href = `mailto:contact@purefy.eu?subject=${subject}&body=${body}`;
+    
+    toast({
+      title: "Client email ouvert",
+      description: "Veuillez envoyer le message depuis votre application email.",
+    });
+    form.reset();
   };
 
   return (
@@ -202,10 +192,9 @@ export default function QuoteForm() {
                   type="submit" 
                   size="lg" 
                   className="w-full" 
-                  disabled={isSubmitting}
                   data-testid="button-submit-quote"
                 >
-                  {isSubmitting ? "Envoi en cours..." : "Envoyer ma demande"}
+                  Envoyer ma demande
                 </Button>
               </form>
             </Form>
@@ -256,8 +245,12 @@ export default function QuoteForm() {
                 Notre équipe est disponible pour répondre à toutes vos questions.
               </p>
               <div className="space-y-2 text-sm">
-                <p>📞 +352 43 91 50 45</p>
-                <p>✉️ contact@purefy.lu</p>
+                <a href="tel:+35243915045" className="block hover:opacity-80 transition-opacity">
+                  +352 43 91 50 45
+                </a>
+                <a href="mailto:contact@purefy.eu" className="block hover:opacity-80 transition-opacity">
+                  contact@purefy.eu
+                </a>
               </div>
             </Card>
           </div>

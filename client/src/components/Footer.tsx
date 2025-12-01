@@ -81,11 +81,23 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span data-testid="text-footer-phone">+352 43 91 50 45</span>
+                <a 
+                  href="tel:+352439150 45" 
+                  className="hover:text-primary transition-colors"
+                  data-testid="link-footer-phone"
+                >
+                  +352 43 91 50 45
+                </a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span data-testid="text-footer-email">contact@purefy.lu</span>
+                <a 
+                  href="mailto:contact@purefy.eu" 
+                  className="hover:text-primary transition-colors"
+                  data-testid="link-footer-email"
+                >
+                  contact@purefy.eu
+                </a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
