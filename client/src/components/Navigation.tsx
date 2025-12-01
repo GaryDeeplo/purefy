@@ -29,34 +29,34 @@ export default function Navigation() {
 
           <div className="hidden md:flex items-center gap-6">
             <Link href="/" data-testid="link-nav-accueil">
-              <span className="text-sm font-medium hover-elevate px-3 py-2 rounded-md cursor-pointer">Início</span>
+              <span className="text-sm font-medium hover-elevate px-3 py-2 rounded-md cursor-pointer">Accueil</span>
             </Link>
             
             <Link href="/entreprise" data-testid="link-nav-entreprise">
-              <span className="text-sm font-medium hover-elevate px-3 py-2 rounded-md cursor-pointer">A empresa</span>
+              <span className="text-sm font-medium hover-elevate px-3 py-2 rounded-md cursor-pointer">L'entreprise</span>
             </Link>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center gap-1 text-sm font-medium hover-elevate px-3 py-2 rounded-md" data-testid="button-secteurs-dropdown">
-                  Setores
+                  Secteurs
                   <ChevronDown className="w-4 h-4" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild>
                   <Link href="/secteurs/particuliers" data-testid="link-secteur-particuliers">
-                    Particulares
+                    Particuliers
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/secteurs/entreprises" data-testid="link-secteur-entreprises">
-                    Empresas
+                    Entreprises
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <Link href="/secteurs/industries" data-testid="link-secteur-industries">
-                    Indústrias
+                    Industries
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -67,7 +67,7 @@ export default function Navigation() {
             </Link>
 
             <Button asChild data-testid="button-devis-gratuit">
-              <Link href="/contact">Orçamento grátis</Link>
+              <Link href="/contact">Devis gratuit</Link>
             </Button>
           </div>
 
@@ -85,25 +85,25 @@ export default function Navigation() {
         <div className="md:hidden border-t border-border bg-background" data-testid="mobile-menu">
           <div className="px-4 py-4 space-y-3">
             <Link href="/" data-testid="link-mobile-accueil">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Início</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Accueil</div>
             </Link>
             <Link href="/entreprise" data-testid="link-mobile-entreprise">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">A empresa</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">L'entreprise</div>
             </Link>
             <Link href="/secteurs/particuliers" data-testid="link-mobile-particuliers">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Particulares</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Particuliers</div>
             </Link>
             <Link href="/secteurs/entreprises" data-testid="link-mobile-entreprises">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Empresas</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Entreprises</div>
             </Link>
             <Link href="/secteurs/industries" data-testid="link-mobile-industries">
-              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Indústrias</div>
+              <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Industries</div>
             </Link>
             <Link href="/blog" data-testid="link-mobile-blog">
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate">Blog</div>
             </Link>
             <Button className="w-full" asChild data-testid="button-mobile-devis">
-              <Link href="/contact">Orçamento grátis</Link>
+              <Link href="/contact">Devis gratuit</Link>
             </Button>
           </div>
         </div>
