@@ -2,47 +2,110 @@ import { Package, Banknote, Shield, DollarSign, Leaf, Heart } from "lucide-react
 import { Card } from "@/components/ui/card";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
+import { useTranslation, type Language } from "@/lib/i18n";
 
-const values = [
-  {
-    id: "durabilite",
-    icon: Package,
-    title: "Durabilité long-terme",
-    description: "Un adoucisseur d'eau Purefy protège vos canalisations, votre linge, votre foyer au grand complet. En plus de sa durée de vie jusqu'à 30 ans, il est garanti à vie tant qu'un de nos experts s'en occupe.",
+const valuesData: Record<Language, Array<{
+  id: string;
+  icon: typeof Package | typeof Banknote | typeof Shield | typeof DollarSign | typeof Leaf | typeof Heart;
+  title: string;
+  description: string;
+}>> = {
+  fr: [
+    {
+      id: "durabilite",
+      icon: Package,
+      title: "Durabilité long-terme",
+      description: "Un adoucisseur d'eau Purefy protège vos canalisations, votre linge, votre foyer au grand complet. En plus de sa durée de vie jusqu'à 30 ans, il est garanti à vie tant qu'un de nos experts s'en occupe.",
+    },
+    {
+      id: "transparence",
+      icon: Banknote,
+      title: "Transparence des prix",
+      description: "L'eau adoucie en calcaire n'a que des bénéfices. Vous économisez sur votre facture d'énergie, vos produits nettoyants, vos électroménagers, ... soit une économie estimée de 650€ par an !",
+    },
+    {
+      id: "garantie",
+      icon: Shield,
+      title: "Garantie à vie",
+      description: "Avec Purefy, vous savez ce que vous payez sur toute la durée. Pas de surprise sur la facture, que des économies au long-terme.",
+    },
+    {
+      id: "accessibilite",
+      icon: DollarSign,
+      title: "Accessibilité",
+      description: "Tant dans les prix que dans les pièces, nos produits sont abordables et faciles à entretenir. Nous vous proposons divers modèles d'adoucisseurs, adaptés à vos besoins et à votre budget.",
+    },
+    {
+      id: "ecologie",
+      icon: Leaf,
+      title: "Écologie",
+      description: "Tous nos adoucisseurs éliminent le chlore, les pesticides, les herbicides, les résidus de médicaments, les sédiments, les métaux lourds et ... le calcaire. De plus, l'eau adoucie réduira votre consommation de produits nettoyants.",
+    },
+    {
+      id: "sante",
+      icon: Heart,
+      title: "Santé",
+      description: "Une douche avec de l'eau calcaire peut abimer votre peau et vos cheveux. Votre peau picote, votre cuir chevelu devient rêche, ... Bénéficiez d'une eau limpide pour toute la famille.",
+    },
+  ],
+  pt: [
+    {
+      id: "durabilite",
+      icon: Package,
+      title: "Durabilidade a longo prazo",
+      description: "Um amaciador de água Purefy protege as suas tubagens, a sua roupa, toda a sua casa. Além de uma vida útil de até 30 anos, tem garantia vitalícia desde que um dos nossos especialistas cuide dele.",
+    },
+    {
+      id: "transparence",
+      icon: Banknote,
+      title: "Transparência de preços",
+      description: "A água amaciada só traz benefícios. Poupa na fatura de energia, nos produtos de limpeza, nos eletrodomésticos, ... uma poupança estimada de 650€ por ano!",
+    },
+    {
+      id: "garantie",
+      icon: Shield,
+      title: "Garantia vitalícia",
+      description: "Com a Purefy, sabe o que paga durante toda a duração. Sem surpresas na fatura, só poupanças a longo prazo.",
+    },
+    {
+      id: "accessibilite",
+      icon: DollarSign,
+      title: "Acessibilidade",
+      description: "Tanto nos preços como nas peças, os nossos produtos são acessíveis e fáceis de manter. Oferecemos vários modelos de amaciadores, adaptados às suas necessidades e orçamento.",
+    },
+    {
+      id: "ecologie",
+      icon: Leaf,
+      title: "Ecologia",
+      description: "Todos os nossos amaciadores eliminam o cloro, pesticidas, herbicidas, resíduos de medicamentos, sedimentos, metais pesados e... o calcário. Além disso, a água amaciada reduz o consumo de produtos de limpeza.",
+    },
+    {
+      id: "sante",
+      icon: Heart,
+      title: "Saúde",
+      description: "Um duche com água calcária pode danificar a sua pele e cabelo. A sua pele fica irritada, o couro cabeludo fica áspero, ... Beneficie de água límpida para toda a família.",
+    },
+  ],
+};
+
+const sectionContent: Record<Language, { eyebrow: string; title: string; subtitle: string }> = {
+  fr: {
+    eyebrow: "Nos valeurs",
+    title: "Une expertise du traitement de l'eau, à votre service",
+    subtitle: "Nous nous engageons à rendre l'adoucissement de l'eau accessible à tous, tout en respectant une charte de qualité rigoureuse.",
   },
-  {
-    id: "transparence",
-    icon: Banknote,
-    title: "Transparence des prix",
-    description: "L'eau adoucie en calcaire n'a que des bénéfices. Vous économisez sur votre facture d'énergie, vos produits nettoyants, vos électroménagers, ... soit une économie estimée de 650€ par an !",
+  pt: {
+    eyebrow: "Os nossos valores",
+    title: "Especialização em tratamento de água, ao seu serviço",
+    subtitle: "Comprometemo-nos a tornar o amaciamento de água acessível a todos, respeitando uma rigorosa carta de qualidade.",
   },
-  {
-    id: "garantie",
-    icon: Shield,
-    title: "Garantie à vie",
-    description: "Avec Purefy, vous savez ce que vous payez sur toute la durée. Pas de surprise sur la facture, que des économies au long-terme.",
-  },
-  {
-    id: "accessibilite",
-    icon: DollarSign,
-    title: "Accessibilité",
-    description: "Tant dans les prix que dans les pièces, nos produits sont abordables et faciles à entretenir. Nous vous proposons divers modèles d'adoucisseurs, adaptés à vos besoins et à votre budget.",
-  },
-  {
-    id: "ecologie",
-    icon: Leaf,
-    title: "Écologie",
-    description: "Tous nos adoucisseurs éliminent le chlore, les pesticides, les herbicides, les résidus de médicaments, les sédiments, les métaux lourds et ... le calcaire. De plus, l'eau adoucie réduira votre consommation de produits nettoyants.",
-  },
-  {
-    id: "sante",
-    icon: Heart,
-    title: "Santé",
-    description: "Une douche avec de l'eau calcaire peut abimer votre peau et vos cheveux. Votre peau picote, votre cuir chevelu devient rêche, ... Bénéficiez d'une eau limpide pour toute la famille.",
-  },
-];
+};
 
 export default function ValuesGrid() {
+  const { language } = useTranslation();
+  const values = valuesData[language];
+  const content = sectionContent[language];
+  
   return (
     <Reveal>
       <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
@@ -50,14 +113,13 @@ export default function ValuesGrid() {
           <Reveal>
             <div className="text-center mb-16">
               <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4" data-testid="text-values-eyebrow">
-                Nos valeurs
+                {content.eyebrow}
               </p>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-values-title">
-                Une expertise du traitement de l'eau, à votre service
+                {content.title}
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-values-subtitle">
-                Nous nous engageons à rendre l'adoucissement de l'eau accessible à tous, 
-                tout en respectant une charte de qualité rigoureuse.
+                {content.subtitle}
               </p>
             </div>
           </Reveal>

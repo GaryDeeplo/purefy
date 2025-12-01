@@ -1,9 +1,11 @@
 import { Link } from "wouter";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useTranslation } from "@/lib/i18n";
 import purefyLogo from "@assets/6278048c6e0ea63e9b326433_Logo Purefy BG_1762775701202.webp";
 
 export default function Footer() {
+  const { t } = useTranslation();
+  
   return (
     <footer className="bg-muted/50 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -17,32 +19,31 @@ export default function Footer() {
               />
             </div>
             <p className="text-sm text-muted-foreground mb-4">
-              Experts en traitement de l'eau au Luxembourg. Solutions adaptées pour particuliers, 
-              entreprises et industries.
+              {t("footer.description")}
             </p>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4" data-testid="text-footer-services-title">Services</h3>
+            <h3 className="font-semibold mb-4" data-testid="text-footer-services-title">{t("footer.services")}</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/secteurs/particuliers">
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-particuliers">
-                    Particuliers
+                    {t("nav.residential")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/secteurs/entreprises">
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-entreprises">
-                    Entreprises
+                    {t("nav.business")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/secteurs/industries">
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-industries">
-                    Industries
+                    {t("nav.industrial")}
                   </span>
                 </Link>
               </li>
@@ -50,26 +51,26 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4" data-testid="text-footer-resources-title">Ressources</h3>
+            <h3 className="font-semibold mb-4" data-testid="text-footer-resources-title">{t("footer.resources")}</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/blog">
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-blog">
-                    Blog
+                    {t("nav.blog")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/entreprise">
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-about">
-                    L'entreprise
+                    {t("nav.company")}
                   </span>
                 </Link>
               </li>
               <li>
                 <Link href="/contact">
                   <span className="text-muted-foreground hover-elevate px-2 py-1 rounded-md cursor-pointer inline-block" data-testid="link-footer-contact">
-                    Contact
+                    {t("nav.contact")}
                   </span>
                 </Link>
               </li>
@@ -77,7 +78,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4" data-testid="text-footer-contact-title">Contact</h3>
+            <h3 className="font-semibold mb-4" data-testid="text-footer-contact-title">{t("footer.contact")}</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
                 <Phone className="w-4 h-4 mt-0.5 flex-shrink-0" />
@@ -113,17 +114,17 @@ export default function Footer() {
 
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
           <p data-testid="text-footer-copyright">
-            © {new Date().getFullYear()} Purefy Luxembourg. Tous droits réservés.
+            © {new Date().getFullYear()} Purefy Luxembourg. {t("footer.copyright")}
           </p>
           <div className="flex gap-6">
             <Link href="/mentions-legales">
               <span className="hover-elevate px-2 py-1 rounded-md cursor-pointer" data-testid="link-footer-legal">
-                Mentions légales
+                {t("footer.legal")}
               </span>
             </Link>
             <Link href="/politique-confidentialite">
               <span className="hover-elevate px-2 py-1 rounded-md cursor-pointer" data-testid="link-footer-privacy">
-                Politique de confidentialité
+                {t("footer.privacy")}
               </span>
             </Link>
           </div>

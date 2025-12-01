@@ -9,10 +9,96 @@ import medicalWaterImage from "@assets/pexels-shvets-production-8413097_17627873
 import foodIndustryImage from "@assets/MjAyMzA3ZDkyODY1MjgxMGM2NDNlZDIxMGZlMDg3NGE4OTQwNTc_1762789511735.webp";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
+import { useTranslation, type Language } from "@/lib/i18n";
 
 import { Link } from "wouter";
 
+const pageContent: Record<Language, {
+  heroLabel: string;
+  heroTitle: string;
+  heroDescription: string;
+  heroButton: string;
+  partnerTitle: string;
+  partnerSubtitle: string;
+  sectorsTitle: string;
+  sectorsDescription: string;
+  performanceTitle: string;
+  performanceDescription: string;
+  maintenanceTitle: string;
+  maintenanceDescription: string;
+  trackingTitle: string;
+  trackingDescription: string;
+  interventionTitle: string;
+  interventionDescription: string;
+  partnershipTitle: string;
+  partnershipDescription: string;
+  medicalAlt: string;
+  foodAlt: string;
+  solutionsTitle: string;
+  solutionsDescription: string;
+  solutionsButton: string;
+  partnersTitle: string;
+  partnersSubtitle: string;
+}> = {
+  fr: {
+    heroLabel: "Industries",
+    heroTitle: "Combattez la baisse de production",
+    heroDescription: "Réduisez les minéraux indésirables qui peuvent entraîner une usure prématurée des équipements. Contribuez à l'amélioration des performances de votre secteur (hôtellerie, agroalimentaire, intercommunales, ...).",
+    heroButton: "Demander une solution industrielle",
+    partnerTitle: "Votre partenaire unique pour vos systèmes d'eau",
+    partnerSubtitle: "Simplifiez votre gestion en choisissant un seul intermédiaire et sous-traitant pour vos systèmes d'eau.",
+    sectorsTitle: "Secteurs industriels",
+    sectorsDescription: "Hôpitaux, casernes militaires, de police et de pompiers, groupes agroalimentaires, intercommunales et autres grands sites industriels.",
+    performanceTitle: "Performance optimale",
+    performanceDescription: "Améliorez l'efficacité énergétique de vos installations. Réduisez la consommation et les coûts opérationnels.",
+    maintenanceTitle: "Maintenance préventive",
+    maintenanceDescription: "Évitez les arrêts de production coûteux grâce à un entretien régulier. Prolongez la durée de vie de vos équipements.",
+    trackingTitle: "Suivi et reporting",
+    trackingDescription: "Bénéficiez d'un suivi détaillé de vos installations avec rapports réguliers. Optimisez vos processus industriels.",
+    interventionTitle: "Intervention rapide",
+    interventionDescription: "Notre équipe technique intervient rapidement en cas de besoin. Minimisez les temps d'arrêt de production.",
+    partnershipTitle: "Partenariat à long terme",
+    partnershipDescription: "Garantie industrielle avec contrat de maintenance sur mesure. Un seul partenaire pour tous vos besoins.",
+    medicalAlt: "Hygiène médicale - Eau pure pour secteur hospitalier et soins de santé",
+    foodAlt: "Industrie agroalimentaire - Systèmes de traitement d'eau pour production industrielle",
+    solutionsTitle: "Solutions industrielles sur mesure",
+    solutionsDescription: "Contactez nos experts pour une étude complète de vos installations. Nous proposons des solutions adaptées à votre volume et vos contraintes.",
+    solutionsButton: "Demander une étude technique",
+    partnersTitle: "Nos partenaires de confiance",
+    partnersSubtitle: "Purefy accompagne de nombreuses entreprises au Luxembourg et en Belgique",
+  },
+  pt: {
+    heroLabel: "Indústrias",
+    heroTitle: "Combata a queda de produção",
+    heroDescription: "Reduza os minerais indesejados que podem causar desgaste prematuro do equipamento. Contribua para a melhoria do desempenho do seu setor (hotelaria, agroalimentar, intercomunais, ...).",
+    heroButton: "Pedir uma solução industrial",
+    partnerTitle: "O seu parceiro único para os seus sistemas de água",
+    partnerSubtitle: "Simplifique a sua gestão escolhendo um único intermediário e subcontratado para os seus sistemas de água.",
+    sectorsTitle: "Setores industriais",
+    sectorsDescription: "Hospitais, quartéis militares, de polícia e bombeiros, grupos agroalimentares, intercomunais e outros grandes locais industriais.",
+    performanceTitle: "Desempenho ótimo",
+    performanceDescription: "Melhore a eficiência energética das suas instalações. Reduza o consumo e os custos operacionais.",
+    maintenanceTitle: "Manutenção preventiva",
+    maintenanceDescription: "Evite paragens de produção dispendiosas graças à manutenção regular. Prolongue a vida útil do seu equipamento.",
+    trackingTitle: "Acompanhamento e relatórios",
+    trackingDescription: "Beneficie de um acompanhamento detalhado das suas instalações com relatórios regulares. Otimize os seus processos industriais.",
+    interventionTitle: "Intervenção rápida",
+    interventionDescription: "A nossa equipa técnica intervém rapidamente quando necessário. Minimize os tempos de paragem de produção.",
+    partnershipTitle: "Parceria a longo prazo",
+    partnershipDescription: "Garantia industrial com contrato de manutenção à medida. Um único parceiro para todas as suas necessidades.",
+    medicalAlt: "Higiene médica - Água pura para setor hospitalar e cuidados de saúde",
+    foodAlt: "Indústria agroalimentar - Sistemas de tratamento de água para produção industrial",
+    solutionsTitle: "Soluções industriais à medida",
+    solutionsDescription: "Contacte os nossos especialistas para um estudo completo das suas instalações. Propomos soluções adaptadas ao seu volume e às suas restrições.",
+    solutionsButton: "Pedir um estudo técnico",
+    partnersTitle: "Os nossos parceiros de confiança",
+    partnersSubtitle: "A Purefy acompanha muitas empresas no Luxemburgo e na Bélgica",
+  },
+};
+
 export default function Industries() {
+  const { language } = useTranslation();
+  const c = pageContent[language];
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -29,17 +115,16 @@ export default function Industries() {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
             <div className="max-w-2xl">
               <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
-                Industries
+                {c.heroLabel}
               </p>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                Combattez la baisse de production
+                {c.heroTitle}
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8">
-                Réduisez les minéraux indésirables qui peuvent entraîner une usure prématurée des équipements. 
-                Contribuez à l'amélioration des performances de votre secteur (hôtellerie, agroalimentaire, intercommunales, ...).
+                {c.heroDescription}
               </p>
               <Button size="lg" asChild>
-                <Link href="/contact">Demander une solution industrielle</Link>
+                <Link href="/contact">{c.heroButton}</Link>
               </Button>
             </div>
           </div>
@@ -51,10 +136,10 @@ export default function Industries() {
             <Reveal variants={fadeInUp}>
               <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Votre partenaire unique pour vos systèmes d'eau
+                {c.partnerTitle}
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                Simplifiez votre gestion en choisissant un seul intermédiaire et sous-traitant pour vos systèmes d'eau.
+                {c.partnerSubtitle}
               </p>
               </div>
             </Reveal>
@@ -65,10 +150,9 @@ export default function Industries() {
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Factory className="w-7 h-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Secteurs industriels</h3>
+                <h3 className="text-xl font-semibold mb-4">{c.sectorsTitle}</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Hôpitaux, casernes militaires, de police et de pompiers, groupes agroalimentaires, 
-                  intercommunales et autres grands sites industriels.
+                  {c.sectorsDescription}
                 </p>
               </Card>
               </Reveal>
@@ -78,10 +162,9 @@ export default function Industries() {
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Zap className="w-7 h-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Performance optimale</h3>
+                <h3 className="text-xl font-semibold mb-4">{c.performanceTitle}</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Améliorez l'efficacité énergétique de vos installations. 
-                  Réduisez la consommation et les coûts opérationnels.
+                  {c.performanceDescription}
                 </p>
               </Card>
               </Reveal>
@@ -91,10 +174,9 @@ export default function Industries() {
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Settings className="w-7 h-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Maintenance préventive</h3>
+                <h3 className="text-xl font-semibold mb-4">{c.maintenanceTitle}</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Évitez les arrêts de production coûteux grâce à un entretien régulier. 
-                  Prolongez la durée de vie de vos équipements.
+                  {c.maintenanceDescription}
                 </p>
               </Card>
               </Reveal>
@@ -104,10 +186,9 @@ export default function Industries() {
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <BarChart className="w-7 h-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Suivi et reporting</h3>
+                <h3 className="text-xl font-semibold mb-4">{c.trackingTitle}</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Bénéficiez d'un suivi détaillé de vos installations avec rapports réguliers. 
-                  Optimisez vos processus industriels.
+                  {c.trackingDescription}
                 </p>
               </Card>
               </Reveal>
@@ -117,10 +198,9 @@ export default function Industries() {
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Clock className="w-7 h-7 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Intervention rapide</h3>
+                <h3 className="text-xl font-semibold mb-4">{c.interventionTitle}</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Notre équipe technique intervient rapidement en cas de besoin. 
-                  Minimisez les temps d'arrêt de production.
+                  {c.interventionDescription}
                 </p>
               </Card>
               </Reveal>
@@ -130,10 +210,9 @@ export default function Industries() {
                 <div className="w-14 h-14 rounded-lg bg-white/20 flex items-center justify-center mb-6">
                   <Shield className="w-7 h-7" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Partenariat à long terme</h3>
+                <h3 className="text-xl font-semibold mb-4">{c.partnershipTitle}</h3>
                 <p className="leading-relaxed opacity-90">
-                  Garantie industrielle avec contrat de maintenance sur mesure. 
-                  Un seul partenaire pour tous vos besoins.
+                  {c.partnershipDescription}
                 </p>
               </Card>
               </Reveal>
@@ -144,7 +223,7 @@ export default function Industries() {
                 <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={medicalWaterImage} 
-                  alt="Hygiène médicale - Eau pure pour secteur hospitalier et soins de santé"
+                  alt={c.medicalAlt}
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
@@ -154,7 +233,7 @@ export default function Industries() {
                 <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={foodIndustryImage} 
-                  alt="Industrie agroalimentaire - Systèmes de traitement d'eau pour production industrielle"
+                  alt={c.foodAlt}
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
@@ -168,22 +247,21 @@ export default function Industries() {
           <Reveal variants={fadeInUp}>
             <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Solutions industrielles sur mesure
+              {c.solutionsTitle}
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Contactez nos experts pour une étude complète de vos installations. 
-              Nous proposons des solutions adaptées à votre volume et vos contraintes.
+              {c.solutionsDescription}
             </p>
             <Button size="lg" asChild>
-              <Link href="/contact">Demander une étude technique</Link>
+              <Link href="/contact">{c.solutionsButton}</Link>
             </Button>
             </div>
           </Reveal>
         </section>
 
         <PartnersLogos 
-          title="Nos partenaires de confiance"
-          subtitle="Purefy accompagne de nombreuses entreprises au Luxembourg et en Belgique"
+          title={c.partnersTitle}
+          subtitle={c.partnersSubtitle}
         />
       </main>
       <Footer />

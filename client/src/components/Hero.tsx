@@ -1,9 +1,28 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { useTranslation } from "@/lib/i18n";
 import heroImage from "@assets/generated_images/Hero_water_softener_installation_f4277f1d.webp";
 
 export default function Hero() {
+  const { t, language } = useTranslation();
+  
+  const heroContent = {
+    fr: {
+      eyebrow: "Entreprise luxembourgeoise - Experts en traitement de l'eau",
+      title: "Adoucisseurs d'eau Purefy Luxembourg",
+      description: "Votre partenaire luxembourgeois pour des solutions d'eau adaptées aux besoins de particuliers, entreprises et industries. Dites non au calcaire et optez pour Purefy. Notre équipe professionnelle étudie et propose des solutions sur mesure pour assurer une qualité de l'eau optimale.",
+      chooser: "Quel adoucisseur choisir ?",
+    },
+    pt: {
+      eyebrow: "Empresa luxemburguesa - Especialistas em tratamento de água",
+      title: "Amaciadores de água Purefy Luxemburgo",
+      description: "O seu parceiro luxemburguês para soluções de água adaptadas às necessidades de residências, empresas e indústrias. Diga não ao calcário e escolha a Purefy. A nossa equipa profissional estuda e propõe soluções à medida para garantir uma qualidade de água ótima.",
+      chooser: "Qual amaciador escolher?",
+    },
+  };
+
+  const content = heroContent[language];
 
   return (
     <div className="relative min-h-[600px] md:min-h-[700px] lg:min-h-[800px] flex items-center overflow-hidden">
@@ -16,15 +35,13 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
         <div className="max-w-2xl">
           <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4" data-testid="text-hero-eyebrow">
-            Entreprise luxembourgeoise - Experts en traitement de l'eau
+            {content.eyebrow}
           </p>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6" data-testid="text-hero-title">
-            Adoucisseurs d'eau Purefy Luxembourg
+            {content.title}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8" data-testid="text-hero-description">
-            Votre partenaire luxembourgeois pour des solutions d'eau adaptées aux besoins de particuliers, 
-            entreprises et industries. Dites non au calcaire et optez pour Purefy. Notre équipe professionnelle 
-            étudie et propose des solutions sur mesure pour assurer une qualité de l'eau optimale.
+            {content.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Button 
@@ -33,7 +50,7 @@ export default function Hero() {
               data-testid="button-hero-devis"
             >
               <Link href="/contact">
-                Devis gratuit
+                {t("shared.freeQuote")}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
             </Button>
@@ -44,7 +61,7 @@ export default function Hero() {
               onClick={() => console.log('Quel adoucisseur choisir clicked')}
               data-testid="button-hero-chooser"
             >
-              Quel adoucisseur choisir ?
+              {content.chooser}
             </Button>
           </div>
         </div>

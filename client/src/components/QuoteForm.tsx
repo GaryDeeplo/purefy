@@ -22,21 +22,133 @@ import {
 } from "@/components/ui/select";
 import { CheckCircle2, Clock, Shield } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation, type Language } from "@/lib/i18n";
 
-const quoteFormSchema = z.object({
-  name: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
-  email: z.string().email("Adresse email invalide"),
-  phone: z.string().min(8, "Numéro de téléphone invalide"),
-  customerType: z.enum(["particulier", "entreprise", "industrie"], {
-    required_error: "Veuillez sélectionner un type de client",
-  }),
-  message: z.string().optional(),
-});
-
-type QuoteFormData = z.infer<typeof quoteFormSchema>;
+const content: Record<Language, {
+  title: string;
+  subtitle: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  nameError: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  emailError: string;
+  phoneLabel: string;
+  phonePlaceholder: string;
+  phoneError: string;
+  customerTypeLabel: string;
+  customerTypePlaceholder: string;
+  customerTypeError: string;
+  customerTypes: { particulier: string; entreprise: string; industrie: string };
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitButton: string;
+  toastTitle: string;
+  toastDescription: string;
+  responseTitle: string;
+  responseDescription: string;
+  noCommitmentTitle: string;
+  noCommitmentDescription: string;
+  guaranteeTitle: string;
+  guaranteeDescription: string;
+  helpTitle: string;
+  helpDescription: string;
+  emailBody: { title: string; noMessage: string };
+}> = {
+  fr: {
+    title: "Demandez votre devis personnalisé",
+    subtitle: "Remplissez le formulaire ci-dessous et notre équipe vous contactera rapidement pour discuter de vos besoins en traitement de l'eau.",
+    nameLabel: "Nom complet",
+    namePlaceholder: "Jean Dupont",
+    nameError: "Le nom doit contenir au moins 2 caractères",
+    emailLabel: "Email",
+    emailPlaceholder: "jean.dupont@example.com",
+    emailError: "Adresse email invalide",
+    phoneLabel: "Téléphone",
+    phonePlaceholder: "+352 123 456 789",
+    phoneError: "Numéro de téléphone invalide",
+    customerTypeLabel: "Type de client",
+    customerTypePlaceholder: "Sélectionnez votre profil",
+    customerTypeError: "Veuillez sélectionner un type de client",
+    customerTypes: {
+      particulier: "Particulier",
+      entreprise: "Entreprise",
+      industrie: "Industrie",
+    },
+    messageLabel: "Message (optionnel)",
+    messagePlaceholder: "Décrivez vos besoins ou posez vos questions...",
+    submitButton: "Envoyer ma demande",
+    toastTitle: "Client email ouvert",
+    toastDescription: "Veuillez envoyer le message depuis votre application email.",
+    responseTitle: "Réponse sous 24h",
+    responseDescription: "Notre équipe traite votre demande rapidement et vous recontacte dans les plus brefs délais.",
+    noCommitmentTitle: "Sans engagement",
+    noCommitmentDescription: "Le devis est totalement gratuit et sans obligation d'achat.",
+    guaranteeTitle: "Garantie à vie",
+    guaranteeDescription: "Tous nos adoucisseurs bénéficient d'une garantie à vie avec entretien régulier.",
+    helpTitle: "Besoin d'aide ?",
+    helpDescription: "Notre équipe est disponible pour répondre à toutes vos questions.",
+    emailBody: {
+      title: "Demande de devis Purefy",
+      noMessage: "Aucun message additionnel",
+    },
+  },
+  pt: {
+    title: "Peça o seu orçamento personalizado",
+    subtitle: "Preencha o formulário abaixo e a nossa equipa entrará em contacto rapidamente para discutir as suas necessidades de tratamento de água.",
+    nameLabel: "Nome completo",
+    namePlaceholder: "João Silva",
+    nameError: "O nome deve ter pelo menos 2 caracteres",
+    emailLabel: "Email",
+    emailPlaceholder: "joao.silva@example.com",
+    emailError: "Endereço de email inválido",
+    phoneLabel: "Telefone",
+    phonePlaceholder: "+352 123 456 789",
+    phoneError: "Número de telefone inválido",
+    customerTypeLabel: "Tipo de cliente",
+    customerTypePlaceholder: "Selecione o seu perfil",
+    customerTypeError: "Por favor selecione um tipo de cliente",
+    customerTypes: {
+      particulier: "Particular",
+      entreprise: "Empresa",
+      industrie: "Indústria",
+    },
+    messageLabel: "Mensagem (opcional)",
+    messagePlaceholder: "Descreva as suas necessidades ou faça as suas perguntas...",
+    submitButton: "Enviar o meu pedido",
+    toastTitle: "Cliente de email aberto",
+    toastDescription: "Por favor envie a mensagem através da sua aplicação de email.",
+    responseTitle: "Resposta em 24h",
+    responseDescription: "A nossa equipa trata o seu pedido rapidamente e entra em contacto o mais brevemente possível.",
+    noCommitmentTitle: "Sem compromisso",
+    noCommitmentDescription: "O orçamento é totalmente gratuito e sem obrigação de compra.",
+    guaranteeTitle: "Garantia vitalícia",
+    guaranteeDescription: "Todos os nossos amaciadores beneficiam de uma garantia vitalícia com manutenção regular.",
+    helpTitle: "Precisa de ajuda?",
+    helpDescription: "A nossa equipa está disponível para responder a todas as suas perguntas.",
+    emailBody: {
+      title: "Pedido de orçamento Purefy",
+      noMessage: "Sem mensagem adicional",
+    },
+  },
+};
 
 export default function QuoteForm() {
   const { toast } = useToast();
+  const { language } = useTranslation();
+  const c = content[language];
+  
+  const quoteFormSchema = z.object({
+    name: z.string().min(2, c.nameError),
+    email: z.string().email(c.emailError),
+    phone: z.string().min(8, c.phoneError),
+    customerType: z.enum(["particulier", "entreprise", "industrie"], {
+      required_error: c.customerTypeError,
+    }),
+    message: z.string().optional(),
+  });
+
+  type QuoteFormData = z.infer<typeof quoteFormSchema>;
   
   const form = useForm<QuoteFormData>({
     resolver: zodResolver(quoteFormSchema),
@@ -49,30 +161,24 @@ export default function QuoteForm() {
     },
   });
 
-  const customerTypeLabels: Record<string, string> = {
-    particulier: "Particulier",
-    entreprise: "Entreprise",
-    industrie: "Industrie",
-  };
-
   const onSubmit = (data: QuoteFormData) => {
-    const customerLabel = customerTypeLabels[data.customerType] || data.customerType;
-    const subject = encodeURIComponent(`Demande de devis - ${customerLabel} - ${data.name}`);
+    const customerLabel = c.customerTypes[data.customerType] || data.customerType;
+    const subject = encodeURIComponent(`${c.emailBody.title} - ${customerLabel} - ${data.name}`);
     const body = encodeURIComponent(
-      `Demande de devis Purefy\n` +
+      `${c.emailBody.title}\n` +
       `========================\n\n` +
-      `Nom: ${data.name}\n` +
+      `${c.nameLabel}: ${data.name}\n` +
       `Email: ${data.email}\n` +
-      `Téléphone: ${data.phone}\n` +
-      `Type de client: ${customerLabel}\n\n` +
-      `Message:\n${data.message || "Aucun message additionnel"}`
+      `${c.phoneLabel}: ${data.phone}\n` +
+      `${c.customerTypeLabel}: ${customerLabel}\n\n` +
+      `${c.messageLabel}:\n${data.message || c.emailBody.noMessage}`
     );
     
     window.location.href = `mailto:contact@purefy.lu?subject=${subject}&body=${body}`;
     
     toast({
-      title: "Client email ouvert",
-      description: "Veuillez envoyer le message depuis votre application email.",
+      title: c.toastTitle,
+      description: c.toastDescription,
     });
     form.reset();
   };
@@ -82,11 +188,10 @@ export default function QuoteForm() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-quote-title">
-            Demandez votre devis personnalisé
+            {c.title}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-quote-subtitle">
-            Remplissez le formulaire ci-dessous et notre équipe vous contactera rapidement 
-            pour discuter de vos besoins en traitement de l'eau.
+            {c.subtitle}
           </p>
         </div>
 
@@ -99,9 +204,9 @@ export default function QuoteForm() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nom complet *</FormLabel>
+                      <FormLabel>{c.nameLabel} *</FormLabel>
                       <FormControl>
-                        <Input placeholder="Jean Dupont" {...field} data-testid="input-name" />
+                        <Input placeholder={c.namePlaceholder} {...field} data-testid="input-name" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -113,11 +218,11 @@ export default function QuoteForm() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email *</FormLabel>
+                      <FormLabel>{c.emailLabel} *</FormLabel>
                       <FormControl>
                         <Input 
                           type="email" 
-                          placeholder="jean.dupont@example.com" 
+                          placeholder={c.emailPlaceholder}
                           {...field} 
                           data-testid="input-email"
                         />
@@ -132,11 +237,11 @@ export default function QuoteForm() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Téléphone *</FormLabel>
+                      <FormLabel>{c.phoneLabel} *</FormLabel>
                       <FormControl>
                         <Input 
                           type="tel" 
-                          placeholder="+352 123 456 789" 
+                          placeholder={c.phonePlaceholder}
                           {...field} 
                           data-testid="input-phone"
                         />
@@ -151,17 +256,17 @@ export default function QuoteForm() {
                   name="customerType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Type de client *</FormLabel>
+                      <FormLabel>{c.customerTypeLabel} *</FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger data-testid="select-customer-type">
-                            <SelectValue placeholder="Sélectionnez votre profil" />
+                            <SelectValue placeholder={c.customerTypePlaceholder} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="particulier">Particulier</SelectItem>
-                          <SelectItem value="entreprise">Entreprise</SelectItem>
-                          <SelectItem value="industrie">Industrie</SelectItem>
+                          <SelectItem value="particulier">{c.customerTypes.particulier}</SelectItem>
+                          <SelectItem value="entreprise">{c.customerTypes.entreprise}</SelectItem>
+                          <SelectItem value="industrie">{c.customerTypes.industrie}</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -174,10 +279,10 @@ export default function QuoteForm() {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Message (optionnel)</FormLabel>
+                      <FormLabel>{c.messageLabel}</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Décrivez vos besoins ou posez vos questions..."
+                          placeholder={c.messagePlaceholder}
                           className="min-h-[120px]"
                           {...field}
                           data-testid="textarea-message"
@@ -194,7 +299,7 @@ export default function QuoteForm() {
                   className="w-full" 
                   data-testid="button-submit-quote"
                 >
-                  Envoyer ma demande
+                  {c.submitButton}
                 </Button>
               </form>
             </Form>
@@ -207,9 +312,9 @@ export default function QuoteForm() {
                   <Clock className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-2">Réponse sous 24h</h3>
+                  <h3 className="font-semibold mb-2">{c.responseTitle}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Notre équipe traite votre demande rapidement et vous recontacte dans les plus brefs délais.
+                    {c.responseDescription}
                   </p>
                 </div>
               </div>
@@ -219,9 +324,9 @@ export default function QuoteForm() {
                   <Shield className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-2">Sans engagement</h3>
+                  <h3 className="font-semibold mb-2">{c.noCommitmentTitle}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Le devis est totalement gratuit et sans obligation d'achat.
+                    {c.noCommitmentDescription}
                   </p>
                 </div>
               </div>
@@ -231,18 +336,18 @@ export default function QuoteForm() {
                   <CheckCircle2 className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-2">Garantie à vie</h3>
+                  <h3 className="font-semibold mb-2">{c.guaranteeTitle}</h3>
                   <p className="text-sm text-muted-foreground">
-                    Tous nos adoucisseurs bénéficient d'une garantie à vie avec entretien régulier.
+                    {c.guaranteeDescription}
                   </p>
                 </div>
               </div>
             </Card>
 
             <Card className="p-6 bg-primary text-primary-foreground" data-testid="card-contact-info">
-              <h3 className="font-semibold mb-4">Besoin d'aide ?</h3>
+              <h3 className="font-semibold mb-4">{c.helpTitle}</h3>
               <p className="text-sm mb-4 opacity-90">
-                Notre équipe est disponible pour répondre à toutes vos questions.
+                {c.helpDescription}
               </p>
               <div className="space-y-2 text-sm">
                 <a href="tel:+35243915045" className="block hover:opacity-80 transition-opacity">

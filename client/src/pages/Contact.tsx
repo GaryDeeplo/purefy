@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -27,9 +26,92 @@ import {
 } from "@/components/ui/form";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
+import { useTranslation, type Language } from "@/lib/i18n";
+
+const pageContent: Record<Language, {
+  title: string;
+  subtitle: string;
+  coordinates: string;
+  email: string;
+  phone: string;
+  address: string;
+  legalInfo: string;
+  vatNumber: string;
+  formTitle: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  phoneLabel: string;
+  phonePlaceholder: string;
+  subjectLabel: string;
+  subjectPlaceholder: string;
+  subjectQuote: string;
+  subjectOther: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitButton: string;
+  toastTitle: string;
+  toastDescription: string;
+}> = {
+  fr: {
+    title: "Contactez-nous",
+    subtitle: "Notre équipe est à votre disposition pour répondre à toutes vos questions",
+    coordinates: "Nos coordonnées",
+    email: "Email",
+    phone: "Téléphone",
+    address: "Adresse",
+    legalInfo: "Informations légales",
+    vatNumber: "Numéro de TVA",
+    formTitle: "Envoyez-nous un message",
+    nameLabel: "Nom complet",
+    namePlaceholder: "Votre nom",
+    emailLabel: "Email",
+    emailPlaceholder: "votre@email.com",
+    phoneLabel: "Téléphone",
+    phonePlaceholder: "+352 XX XX XX XX",
+    subjectLabel: "Objet",
+    subjectPlaceholder: "Sélectionnez un objet",
+    subjectQuote: "DEVIS GRATUIT",
+    subjectOther: "Autre demande",
+    messageLabel: "Message",
+    messagePlaceholder: "Décrivez votre demande...",
+    submitButton: "Envoyer le message",
+    toastTitle: "Client email ouvert",
+    toastDescription: "Veuillez envoyer le message depuis votre application email.",
+  },
+  pt: {
+    title: "Contacte-nos",
+    subtitle: "A nossa equipa está à sua disposição para responder a todas as suas questões",
+    coordinates: "Os nossos contactos",
+    email: "Email",
+    phone: "Telefone",
+    address: "Morada",
+    legalInfo: "Informações legais",
+    vatNumber: "Número de IVA",
+    formTitle: "Envie-nos uma mensagem",
+    nameLabel: "Nome completo",
+    namePlaceholder: "O seu nome",
+    emailLabel: "Email",
+    emailPlaceholder: "seu@email.com",
+    phoneLabel: "Telefone",
+    phonePlaceholder: "+352 XX XX XX XX",
+    subjectLabel: "Assunto",
+    subjectPlaceholder: "Selecione um assunto",
+    subjectQuote: "ORÇAMENTO GRATUITO",
+    subjectOther: "Outro pedido",
+    messageLabel: "Mensagem",
+    messagePlaceholder: "Descreva o seu pedido...",
+    submitButton: "Enviar mensagem",
+    toastTitle: "Cliente de email aberto",
+    toastDescription: "Por favor envie a mensagem através da sua aplicação de email.",
+  },
+};
 
 export default function Contact() {
   const { toast } = useToast();
+  const { language } = useTranslation();
+  const c = pageContent[language];
 
   const form = useForm<InsertContactMessage>({
     resolver: zodResolver(insertContactMessageSchema),
@@ -55,8 +137,8 @@ export default function Contact() {
     window.location.href = `mailto:contact@purefy.lu?subject=${subject}&body=${body}`;
     
     toast({
-      title: "Client email ouvert",
-      description: "Veuillez envoyer le message depuis votre application email.",
+      title: c.toastTitle,
+      description: c.toastDescription,
     });
     form.reset();
   };
@@ -69,10 +151,10 @@ export default function Contact() {
           <div className="bg-primary/5 py-16 md:py-24">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-contact-title">
-                Contactez-nous
+                {c.title}
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Notre équipe est à votre disposition pour répondre à toutes vos questions
+                {c.subtitle}
               </p>
             </div>
           </div>
@@ -83,7 +165,7 @@ export default function Contact() {
             <div className="grid md:grid-cols-2 gap-12">
               <div>
                 <Reveal variants={fadeInUp}>
-                  <h2 className="text-2xl font-bold mb-6">Nos coordonnées</h2>
+                  <h2 className="text-2xl font-bold mb-6">{c.coordinates}</h2>
                 </Reveal>
                 
                 <div className="space-y-6">
@@ -94,7 +176,7 @@ export default function Contact() {
                           <Mail className="w-6 h-6 text-primary" />
                         </div>
                         <div>
-                          <h3 className="font-semibold mb-1">Email</h3>
+                          <h3 className="font-semibold mb-1">{c.email}</h3>
                           <a 
                             href="mailto:contact@purefy.lu" 
                             className="text-muted-foreground hover:text-primary transition-colors"
@@ -114,7 +196,7 @@ export default function Contact() {
                           <Phone className="w-6 h-6 text-primary" />
                         </div>
                         <div>
-                          <h3 className="font-semibold mb-1">Téléphone</h3>
+                          <h3 className="font-semibold mb-1">{c.phone}</h3>
                           <a 
                             href="tel:+352202103 36" 
                             className="text-muted-foreground hover:text-primary transition-colors"
@@ -134,7 +216,7 @@ export default function Contact() {
                           <MapPin className="w-6 h-6 text-primary" />
                         </div>
                         <div>
-                          <h3 className="font-semibold mb-1">Adresse</h3>
+                          <h3 className="font-semibold mb-1">{c.address}</h3>
                           <p className="text-muted-foreground">
                             16 Duarrefstrooss<br />
                             9990 Wäisswampech<br />
@@ -152,9 +234,9 @@ export default function Contact() {
                           <Building className="w-6 h-6 text-primary" />
                         </div>
                         <div>
-                          <h3 className="font-semibold mb-1">Informations légales</h3>
+                          <h3 className="font-semibold mb-1">{c.legalInfo}</h3>
                           <p className="text-muted-foreground">
-                            Numéro de TVA : LU29266634
+                            {c.vatNumber} : LU29266634
                           </p>
                         </div>
                       </div>
@@ -166,7 +248,7 @@ export default function Contact() {
               <div>
                 <Reveal delay={0.1} variants={fadeInUp}>
                   <Card className="p-8">
-                    <h2 className="text-2xl font-bold mb-6">Envoyez-nous un message</h2>
+                    <h2 className="text-2xl font-bold mb-6">{c.formTitle}</h2>
                   
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -175,10 +257,10 @@ export default function Contact() {
                         name="name"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Nom complet *</FormLabel>
+                            <FormLabel>{c.nameLabel} *</FormLabel>
                             <FormControl>
                               <Input 
-                                placeholder="Votre nom" 
+                                placeholder={c.namePlaceholder}
                                 {...field} 
                                 data-testid="input-contact-name"
                               />
@@ -193,11 +275,11 @@ export default function Contact() {
                         name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Email *</FormLabel>
+                            <FormLabel>{c.emailLabel} *</FormLabel>
                             <FormControl>
                               <Input 
                                 type="email" 
-                                placeholder="votre@email.com" 
+                                placeholder={c.emailPlaceholder}
                                 {...field}
                                 data-testid="input-contact-email"
                               />
@@ -212,11 +294,11 @@ export default function Contact() {
                         name="phone"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Téléphone *</FormLabel>
+                            <FormLabel>{c.phoneLabel} *</FormLabel>
                             <FormControl>
                               <Input 
                                 type="tel" 
-                                placeholder="+352 XX XX XX XX" 
+                                placeholder={c.phonePlaceholder}
                                 {...field}
                                 data-testid="input-contact-phone"
                               />
@@ -231,22 +313,22 @@ export default function Contact() {
                         name="subject"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Objet *</FormLabel>
+                            <FormLabel>{c.subjectLabel} *</FormLabel>
                             <Select 
                               onValueChange={field.onChange} 
                               defaultValue={field.value}
                             >
                               <FormControl>
                                 <SelectTrigger data-testid="select-contact-subject">
-                                  <SelectValue placeholder="Sélectionnez un objet" />
+                                  <SelectValue placeholder={c.subjectPlaceholder} />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="DEVIS GRATUIT" data-testid="option-devis">
-                                  DEVIS GRATUIT
+                                <SelectItem value={c.subjectQuote} data-testid="option-devis">
+                                  {c.subjectQuote}
                                 </SelectItem>
-                                <SelectItem value="Autre demande" data-testid="option-autre">
-                                  Autre demande
+                                <SelectItem value={c.subjectOther} data-testid="option-autre">
+                                  {c.subjectOther}
                                 </SelectItem>
                               </SelectContent>
                             </Select>
@@ -260,10 +342,10 @@ export default function Contact() {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Message *</FormLabel>
+                            <FormLabel>{c.messageLabel} *</FormLabel>
                             <FormControl>
                               <Textarea 
-                                placeholder="Décrivez votre demande..." 
+                                placeholder={c.messagePlaceholder}
                                 className="min-h-[150px]"
                                 {...field}
                                 data-testid="textarea-contact-message"
@@ -280,7 +362,7 @@ export default function Contact() {
                         className="w-full"
                         data-testid="button-contact-submit"
                       >
-                        Envoyer le message
+                        {c.submitButton}
                       </Button>
                     </form>
                   </Form>

@@ -2,42 +2,105 @@ import { Card } from "@/components/ui/card";
 import { ArrowRight, Home, Building2, Factory } from "lucide-react";
 import { Link } from "wouter";
 import Reveal from "@/components/Reveal";
-import { staggerContainer, fadeInUp } from "@/lib/animations";
+import { fadeInUp } from "@/lib/animations";
+import { useTranslation, type Language } from "@/lib/i18n";
 
-const expertiseItems = [
-  {
-    id: "particuliers",
-    icon: Home,
-    title: "Vous êtes un particulier",
-    subtitle: "Une eau propre à l'infini.",
-    description: "Qui n'a jamais remarqué des traces de calcaire sur ses robinets, appareils ménagers ou tuyaux ? L'eau dure peut causer divers problèmes dans votre maison et peut également rendre vos cheveux et votre peau rêches et ternes.",
-    cta: "Protégez vos appareils ménagers, systèmes de chauffage, vos tuyauteries, votre peau, ... votre domicile au grand complet !",
-    href: "/secteurs/particuliers",
-    waveColor: "from-primary/10 to-primary/5",
+const expertiseItemsData: Record<Language, Array<{
+  id: string;
+  icon: typeof Home | typeof Building2 | typeof Factory;
+  title: string;
+  subtitle: string;
+  description: string;
+  cta: string;
+  href: string;
+  waveColor: string;
+}>> = {
+  fr: [
+    {
+      id: "particuliers",
+      icon: Home,
+      title: "Vous êtes un particulier",
+      subtitle: "Une eau propre à l'infini.",
+      description: "Qui n'a jamais remarqué des traces de calcaire sur ses robinets, appareils ménagers ou tuyaux ? L'eau dure peut causer divers problèmes dans votre maison et peut également rendre vos cheveux et votre peau rêches et ternes.",
+      cta: "Protégez vos appareils ménagers, systèmes de chauffage, vos tuyauteries, votre peau, ... votre domicile au grand complet !",
+      href: "/secteurs/particuliers",
+      waveColor: "from-primary/10 to-primary/5",
+    },
+    {
+      id: "entreprises",
+      icon: Building2,
+      title: "Vous êtes une entreprise",
+      subtitle: "Augmentez votre rentabilité.",
+      description: "Gérant d'entreprise ? Restaurateur ? Responsable de car-wash ? Améliorez la rentabilité de votre entreprise en réduisant les coûts de réparation et de maintenance tout en améliorant la qualité de vos produits ou services.",
+      cta: "Que l'eau serve à la consommation ou au nettoyage, elle sera pure et sans calcaire.",
+      href: "/secteurs/entreprises",
+      waveColor: "from-accent/20 to-accent/10",
+    },
+    {
+      id: "industries",
+      icon: Factory,
+      title: "Vous êtes une industrie",
+      subtitle: "Combattez la baisse de production.",
+      description: "Réduisez les minéraux indésirables qui peuvent entraîner une usure prématurée des équipements. Contribuez à l'amélioration des performances de votre secteur (hôtellerie, agroalimentaire, intercommunales, ...).",
+      cta: "Simplifiez votre gestion en choisissant un seul intermédiaire et sous-traitant pour vos systèmes d'eau.",
+      href: "/secteurs/industries",
+      waveColor: "from-primary/15 to-primary/8",
+    },
+  ],
+  pt: [
+    {
+      id: "particuliers",
+      icon: Home,
+      title: "É um particular",
+      subtitle: "Água limpa infinitamente.",
+      description: "Quem nunca reparou em manchas de calcário nas torneiras, eletrodomésticos ou tubagens? A água dura pode causar vários problemas na sua casa e também pode deixar o seu cabelo e pele ásperos e baços.",
+      cta: "Proteja os seus eletrodomésticos, sistemas de aquecimento, as suas tubagens, a sua pele, ... toda a sua casa!",
+      href: "/secteurs/particuliers",
+      waveColor: "from-primary/10 to-primary/5",
+    },
+    {
+      id: "entreprises",
+      icon: Building2,
+      title: "É uma empresa",
+      subtitle: "Aumente a sua rentabilidade.",
+      description: "Gestor de empresa? Restaurador? Responsável de lavagem de carros? Melhore a rentabilidade da sua empresa reduzindo os custos de reparação e manutenção, melhorando a qualidade dos seus produtos ou serviços.",
+      cta: "Quer a água seja para consumo ou limpeza, será pura e sem calcário.",
+      href: "/secteurs/entreprises",
+      waveColor: "from-accent/20 to-accent/10",
+    },
+    {
+      id: "industries",
+      icon: Factory,
+      title: "É uma indústria",
+      subtitle: "Combata a queda de produção.",
+      description: "Reduza os minerais indesejados que podem causar desgaste prematuro dos equipamentos. Contribua para a melhoria do desempenho do seu setor (hotelaria, agroalimentar, intercomunais, ...).",
+      cta: "Simplifique a sua gestão escolhendo um único intermediário e subcontratante para os seus sistemas de água.",
+      href: "/secteurs/industries",
+      waveColor: "from-primary/15 to-primary/8",
+    },
+  ],
+};
+
+const sectionContent: Record<Language, { eyebrow: string; title: string; subtitle: string; learnMore: string }> = {
+  fr: {
+    eyebrow: "Nos domaines d'expertise",
+    title: "Une approche humaine et en fonction de vos besoins",
+    subtitle: "Chez Purefy, vous bénéficiez non seulement d'un adoucisseur d'eau fiable et de qualité, mais également d'une",
+    learnMore: "En savoir plus",
   },
-  {
-    id: "entreprises",
-    icon: Building2,
-    title: "Vous êtes une entreprise",
-    subtitle: "Augmentez votre rentabilité.",
-    description: "Gérant d'entreprise ? Restaurateur ? Responsable de car-wash ? Améliorez la rentabilité de votre entreprise en réduisant les coûts de réparation et de maintenance tout en améliorant la qualité de vos produits ou services.",
-    cta: "Que l'eau serve à la consommation ou au nettoyage, elle sera pure et sans calcaire.",
-    href: "/secteurs/entreprises",
-    waveColor: "from-accent/20 to-accent/10",
+  pt: {
+    eyebrow: "As nossas áreas de especialização",
+    title: "Uma abordagem humana adaptada às suas necessidades",
+    subtitle: "Na Purefy, beneficia não só de um amaciador de água fiável e de qualidade, mas também de uma",
+    learnMore: "Saber mais",
   },
-  {
-    id: "industries",
-    icon: Factory,
-    title: "Vous êtes une industrie",
-    subtitle: "Combattez la baisse de production.",
-    description: "Réduisez les minéraux indésirables qui peuvent entraîner une usure prématurée des équipements. Contribuez à l'amélioration des performances de votre secteur (hôtellerie, agroalimentaire, intercommunales, ...).",
-    cta: "Simplifiez votre gestion en choisissant un seul intermédiaire et sous-traitant pour vos systèmes d'eau.",
-    href: "/secteurs/industries",
-    waveColor: "from-primary/15 to-primary/8",
-  },
-];
+};
 
 export default function ExpertiseCards() {
+  const { language } = useTranslation();
+  const expertiseItems = expertiseItemsData[language];
+  const content = sectionContent[language];
+  
   return (
     <Reveal>
       <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
@@ -45,14 +108,13 @@ export default function ExpertiseCards() {
           <Reveal>
             <div className="text-center mb-16">
               <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-4" data-testid="text-expertise-eyebrow">
-                Nos domaines d'expertise
+                {content.eyebrow}
               </p>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-expertise-title">
-                Une approche humaine et en fonction de vos besoins
+                {content.title}
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-expertise-subtitle">
-                Chez Purefy, vous bénéficiez non seulement d'un adoucisseur d'eau fiable et de qualité, 
-                mais également d'une <strong>garantie à vie !</strong>
+                {content.subtitle} <strong>{language === 'fr' ? 'garantie à vie !' : 'garantia vitalícia!'}</strong>
               </p>
             </div>
           </Reveal>
@@ -91,7 +153,7 @@ export default function ExpertiseCards() {
                       className="flex items-center gap-2 text-primary font-semibold hover-elevate rounded-md px-2 py-1 w-fit"
                       data-testid={`button-${item.id}-learn-more`}
                     >
-                      En savoir plus
+                      {content.learnMore}
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
                   </Link>

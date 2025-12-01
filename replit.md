@@ -56,6 +56,14 @@ The development environment leverages Vite with HMR for efficient development. T
 - **Framer Motion:** Production-ready motion library for React animations.
 - **Intersection Observer API:** Native browser API for viewport detection (used by Reveal component).
 
+### Internationalization (i18n)
+The site supports both French (fr) and Portuguese (pt) languages with a custom translation system:
+- **TranslationProvider:** React Context provider wrapping the entire app in `client/src/lib/i18n.tsx`
+- **useTranslation hook:** Provides `{ language, setLanguage, t }` for components
+- **Language persistence:** User preference stored in localStorage under key `purefy-language`
+- **Language switcher:** Dropdown in Navigation component with FR/PT options and flag icons
+- **Translation pattern:** Each component defines a `pageContent` object with `fr` and `pt` translations
+
 ### Date & Time
 - **date-fns:** Lightweight date manipulation library.
 

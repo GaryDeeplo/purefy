@@ -12,10 +12,228 @@ import carWashImage from "@assets/pexels-pixabay-372810_1762787255082.webp";
 import officeWaterImage from "@assets/pexels-cottonbro-4098232_1762787255068.webp";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
+import { useTranslation, type Language } from "@/lib/i18n";
 
 import { Link } from "wouter";
 
+const pageContent: Record<Language, {
+  badge: string;
+  heroTitle: string;
+  heroP1: string;
+  heroP2: string;
+  heroButton: string;
+  careLabel: string;
+  careTitle: string;
+  careP1: string;
+  careP2: string;
+  careP3: string;
+  stat1Value: string;
+  stat1Label: string;
+  stat1Sub: string;
+  stat2Value: string;
+  stat2Label: string;
+  stat2Sub: string;
+  stat3Value: string;
+  stat3Label: string;
+  stat3Sub: string;
+  stat4Value: string;
+  stat4Label: string;
+  stat4Sub: string;
+  protectionTitle: string;
+  protectionDescription: string;
+  savingsTitle: string;
+  savingsDescription: string;
+  solutionsTitle: string;
+  solutionsSubtitle: string;
+  horecaTitle: string;
+  horecaP1: string;
+  horecaP2: string;
+  horecaP3: string;
+  carwashTitle: string;
+  carwashP1: string;
+  carwashP2: string;
+  carwashP3: string;
+  officesTitle: string;
+  officesP1: string;
+  officesP2: string;
+  officesP3: string;
+  carWashAlt: string;
+  officeAlt: string;
+  kitchenAlt: string;
+  vanAlt: string;
+  serviceLabel: string;
+  serviceTitle: string;
+  serviceDescription: string;
+  interventionTitle: string;
+  interventionDescription: string;
+  installationTitle: string;
+  installationDescription: string;
+  guaranteeTitle: string;
+  guaranteeDescription: string;
+  referencesLabel: string;
+  referencesTitle: string;
+  referencesSubtitle: string;
+  refStat1Value: string;
+  refStat1Label: string;
+  refStat2Value: string;
+  refStat2Label: string;
+  refStat3Value: string;
+  refStat3Label: string;
+  refStat4Value: string;
+  refStat4Label: string;
+  partnersTitle: string;
+  partnersSubtitle: string;
+  ctaTitle: string;
+  ctaDescription: string;
+  ctaButton: string;
+}> = {
+  fr: {
+    badge: "Entreprises",
+    heroTitle: "Adoucisseurs d'eau pour entreprises",
+    heroP1: "Gérant d'entreprise ? Restaurateur ? Responsable de car-wash ? Améliorez la rentabilité de votre entreprise en réduisant les coûts de réparation et de maintenance tout en améliorant la qualité de vos produits ou services avec nos solutions sur mesure.",
+    heroP2: "Que l'eau serve à la consommation ou au nettoyage, elle sera pure et sans calcaire.",
+    heroButton: "Demandez votre devis gratuit",
+    careLabel: "Aux petits soins",
+    careTitle: "Un osmoseur pour une eau plus pure",
+    careP1: "Un osmoseur vous fournira une meilleure qualité d'eau. Avec une eau plus pure et au meilleur goût, c'est toute votre entreprise qui bénéficiera d'une solution écologique et économique. Que l'eau serve à la consommation ou au nettoyage, elle sera pure et sans calcaire.",
+    careP2: "L'osmoseur de Purefy est fabriqué en interne. Nous centralisons toute la chaîne : de la production à la mise en service en passant par la livraison et l'installation, mais également l'entretien de la machine.",
+    careP3: "Nous proposons aux clients des alternatives et possibilités afin de répondre au mieux à leurs attentes et de mettre en exergue la solution optimale. Le tout, jusqu'à -25% d'économies par rapport aux concurrents sur le marché, pour la même gamme de produits.",
+    stat1Value: "300+",
+    stat1Label: "installations",
+    stat1Sub: "au Luxembourg",
+    stat2Value: "+1.2M",
+    stat2Label: "litres d'eau adoucie",
+    stat2Sub: "chaque mois",
+    stat3Value: "25%",
+    stat3Label: "d'économies",
+    stat3Sub: "vs. la concurrence",
+    stat4Value: "24/7",
+    stat4Label: "support client",
+    stat4Sub: "Service réactif",
+    protectionTitle: "Protection de vos équipements",
+    protectionDescription: "Si vous êtes propriétaire d'un hôtel, d'un restaurant, d'un bureau, d'un magasin ou d'un centre de lavage de voitures, il est important de veiller à ce que votre entreprise dispose de l'adoucisseur d'eau qu'elle mérite.",
+    savingsTitle: "Économies à long terme",
+    savingsDescription: "Saviez-vous que les problèmes d'eau dure peuvent également affecter vos chaudières, machines à laver et même votre piscine ? Nos solutions innovantes protègent vos équipements contre le dépôt de calcaire.",
+    solutionsTitle: "Vos problèmes, nos solutions",
+    solutionsSubtitle: "Des solutions adaptées à chaque secteur d'activité au Luxembourg",
+    horecaTitle: "HoReCa",
+    horecaP1: "Dans le secteur de l'HORECA au Luxembourg, l'eau dure peut causer de nombreux problèmes qui peuvent avoir un impact sur la qualité de votre service et la satisfaction de vos clients.",
+    horecaP2: "Les taches difficiles à enlever sur la vaisselle et les verres peuvent être un véritable problème pour votre image de marque, tandis que les appareils ménagers endommagés peuvent entraîner des coûts de réparation importants et une perte de productivité.",
+    horecaP3: "De plus, l'eau dure peut affecter la qualité de vos boissons et de vos aliments, ce qui peut déplaire à vos clients.",
+    carwashTitle: "Car-Wash",
+    carwashP1: "Les centres de lavage de voitures utilisent de l'eau osmosée traitée pour éliminer les résidus de calcaire et de minéraux avant de laver les voitures.",
+    carwashP2: "Les taches difficiles à enlever, les appareils ménagers endommagés et les problèmes de peau et de cheveux peuvent tous causer des problèmes dans votre activité.",
+    carwashP3: "Purefy propose une solution \"zéro traces\", spécifiquement adaptée au secteur du lavage de voiture et du car-washing.",
+    officesTitle: "Bureaux",
+    officesP1: "Que vous soyez team café, thé, ou eau minérale, votre espace de travail à Luxembourg-Ville, Kirchberg ou ailleurs au Grand-Duché doit disposer d'une eau pure, claire, et limpide pour vous et vos employés.",
+    officesP2: "En plus de prolonger la durée de vie des appareils utilisant de l'eau dans votre bureau, un adoucisseur d'eau peut également vous faire économiser du temps et de l'argent en facilitant le nettoyage.",
+    officesP3: "Chez Purefy, nous comprenons plus que quiconque l'importance de disposer d'une eau de qualité dans les espaces de travail.",
+    carWashAlt: "Station de lavage automobile utilisant l'eau adoucie Purefy",
+    officeAlt: "Espace de travail professionnel avec eau pure Purefy",
+    kitchenAlt: "Technicien Purefy intervenant dans une cuisine professionnelle au Luxembourg",
+    vanAlt: "Véhicule de service Purefy Luxembourg - intervention rapide",
+    serviceLabel: "Service professionnel",
+    serviceTitle: "Une équipe dédiée à votre service au Luxembourg",
+    serviceDescription: "Notre équipe technique intervient rapidement partout au Grand-Duché pour installer, maintenir et entretenir vos systèmes d'adoucissement et d'osmose inverse.",
+    interventionTitle: "Intervention rapide",
+    interventionDescription: "Support technique disponible et intervention sous 24h au Luxembourg",
+    installationTitle: "Installation professionnelle",
+    installationDescription: "Techniciens certifiés avec expertise dans tous types d'installations commerciales",
+    guaranteeTitle: "Garantie à vie",
+    guaranteeDescription: "Contrat de maintenance avec garantie à vie sur tous nos équipements professionnels",
+    referencesLabel: "Nos références",
+    referencesTitle: "La confiance des entreprises luxembourgeoises",
+    referencesSubtitle: "Purefy participe au traitement et à l'adoucissement de l'eau de nombreuses entreprises au Luxembourg",
+    refStat1Value: "300+",
+    refStat1Label: "installations au Luxembourg",
+    refStat2Value: "50+",
+    refStat2Label: "restaurants équipés",
+    refStat3Value: "30+",
+    refStat3Label: "stations de lavage",
+    refStat4Value: "100%",
+    refStat4Label: "satisfaction client",
+    partnersTitle: "Nos partenaires de confiance",
+    partnersSubtitle: "Purefy accompagne de nombreuses entreprises au Luxembourg et en Belgique",
+    ctaTitle: "Besoin d'une analyse d'eau ou d'un devis personnalisé ?",
+    ctaDescription: "Contactez nos experts Purefy Luxembourg pour une analyse gratuite de votre eau et un devis personnalisé sans engagement. Notre équipe vous accompagne à chaque étape de votre projet professionnel.",
+    ctaButton: "Obtenir mon devis gratuit",
+  },
+  pt: {
+    badge: "Empresas",
+    heroTitle: "Amaciadores de água para empresas",
+    heroP1: "Gerente de empresa? Restaurador? Responsável de car-wash? Melhore a rentabilidade da sua empresa reduzindo custos de reparação e manutenção enquanto melhora a qualidade dos seus produtos ou serviços com as nossas soluções à medida.",
+    heroP2: "Quer a água seja para consumo ou limpeza, será pura e sem calcário.",
+    heroButton: "Peça o seu orçamento gratuito",
+    careLabel: "Cuidado dedicado",
+    careTitle: "Um osmótico para água mais pura",
+    careP1: "Um osmótico fornecerá melhor qualidade de água. Com água mais pura e de melhor sabor, toda a sua empresa beneficiará de uma solução ecológica e económica. Quer a água seja para consumo ou limpeza, será pura e sem calcário.",
+    careP2: "O osmótico da Purefy é fabricado internamente. Centralizamos toda a cadeia: da produção à colocação em serviço, passando pela entrega e instalação, bem como a manutenção da máquina.",
+    careP3: "Oferecemos aos clientes alternativas e possibilidades para melhor responder às suas expectativas e destacar a solução ideal. Tudo isto, com até -25% de poupança comparado aos concorrentes no mercado, para a mesma gama de produtos.",
+    stat1Value: "300+",
+    stat1Label: "instalações",
+    stat1Sub: "no Luxemburgo",
+    stat2Value: "+1.2M",
+    stat2Label: "litros de água amaciada",
+    stat2Sub: "todos os meses",
+    stat3Value: "25%",
+    stat3Label: "de poupanças",
+    stat3Sub: "vs. a concorrência",
+    stat4Value: "24/7",
+    stat4Label: "apoio ao cliente",
+    stat4Sub: "Serviço reativo",
+    protectionTitle: "Proteção do seu equipamento",
+    protectionDescription: "Se é proprietário de um hotel, restaurante, escritório, loja ou centro de lavagem de automóveis, é importante garantir que a sua empresa tem o amaciador de água que merece.",
+    savingsTitle: "Poupanças a longo prazo",
+    savingsDescription: "Sabia que os problemas de água dura também podem afetar as suas caldeiras, máquinas de lavar e até a sua piscina? As nossas soluções inovadoras protegem o seu equipamento contra depósitos de calcário.",
+    solutionsTitle: "Os seus problemas, as nossas soluções",
+    solutionsSubtitle: "Soluções adaptadas a cada setor de atividade no Luxemburgo",
+    horecaTitle: "HoReCa",
+    horecaP1: "No setor HORECA no Luxemburgo, a água dura pode causar muitos problemas que podem ter impacto na qualidade do seu serviço e na satisfação dos seus clientes.",
+    horecaP2: "As manchas difíceis de remover na loiça e copos podem ser um verdadeiro problema para a sua imagem de marca, enquanto os eletrodomésticos danificados podem levar a custos de reparação significativos e perda de produtividade.",
+    horecaP3: "Além disso, a água dura pode afetar a qualidade das suas bebidas e alimentos, o que pode desagradar aos seus clientes.",
+    carwashTitle: "Car-Wash",
+    carwashP1: "Os centros de lavagem de automóveis utilizam água osmótica tratada para eliminar resíduos de calcário e minerais antes de lavar os carros.",
+    carwashP2: "Manchas difíceis de remover, eletrodomésticos danificados e problemas de pele e cabelo podem todos causar problemas no seu negócio.",
+    carwashP3: "A Purefy oferece uma solução \"zero marcas\", especificamente adaptada ao setor de lavagem de automóveis e car-washing.",
+    officesTitle: "Escritórios",
+    officesP1: "Quer seja da equipa do café, chá ou água mineral, o seu espaço de trabalho na Cidade do Luxemburgo, Kirchberg ou noutro local do Grão-Ducado deve ter água pura, clara e límpida para si e os seus funcionários.",
+    officesP2: "Além de prolongar a vida útil dos aparelhos que utilizam água no seu escritório, um amaciador de água também pode poupar tempo e dinheiro facilitando a limpeza.",
+    officesP3: "Na Purefy, compreendemos melhor que ninguém a importância de ter água de qualidade nos espaços de trabalho.",
+    carWashAlt: "Estação de lavagem automóvel a utilizar água amaciada Purefy",
+    officeAlt: "Espaço de trabalho profissional com água pura Purefy",
+    kitchenAlt: "Técnico Purefy a intervir numa cozinha profissional no Luxemburgo",
+    vanAlt: "Veículo de serviço Purefy Luxemburgo - intervenção rápida",
+    serviceLabel: "Serviço profissional",
+    serviceTitle: "Uma equipa dedicada ao seu serviço no Luxemburgo",
+    serviceDescription: "A nossa equipa técnica intervém rapidamente em todo o Grão-Ducado para instalar, manter e fazer a manutenção dos seus sistemas de amaciamento e osmose inversa.",
+    interventionTitle: "Intervenção rápida",
+    interventionDescription: "Apoio técnico disponível e intervenção em 24h no Luxemburgo",
+    installationTitle: "Instalação profissional",
+    installationDescription: "Técnicos certificados com especialização em todos os tipos de instalações comerciais",
+    guaranteeTitle: "Garantia vitalícia",
+    guaranteeDescription: "Contrato de manutenção com garantia vitalícia em todo o nosso equipamento profissional",
+    referencesLabel: "As nossas referências",
+    referencesTitle: "A confiança das empresas luxemburguesas",
+    referencesSubtitle: "A Purefy participa no tratamento e amaciamento da água de muitas empresas no Luxemburgo",
+    refStat1Value: "300+",
+    refStat1Label: "instalações no Luxemburgo",
+    refStat2Value: "50+",
+    refStat2Label: "restaurantes equipados",
+    refStat3Value: "30+",
+    refStat3Label: "estações de lavagem",
+    refStat4Value: "100%",
+    refStat4Label: "satisfação do cliente",
+    partnersTitle: "Os nossos parceiros de confiança",
+    partnersSubtitle: "A Purefy acompanha muitas empresas no Luxemburgo e na Bélgica",
+    ctaTitle: "Precisa de uma análise de água ou orçamento personalizado?",
+    ctaDescription: "Contacte os nossos especialistas Purefy Luxemburgo para uma análise gratuita da sua água e um orçamento personalizado sem compromisso. A nossa equipa acompanha-o em cada etapa do seu projeto profissional.",
+    ctaButton: "Obter o meu orçamento gratuito",
+  },
+};
+
 export default function Entreprises() {
+  const { language } = useTranslation();
+  const c = pageContent[language];
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -32,21 +250,19 @@ export default function Entreprises() {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
             <div className="max-w-2xl">
               <Badge className="mb-4 text-xs uppercase tracking-wide">
-                Entreprises
+                {c.badge}
               </Badge>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6" data-testid="text-hero-title">
-                Adoucisseurs d'eau pour entreprises
+                {c.heroTitle}
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8" data-testid="text-hero-subtitle">
-                Gérant d'entreprise ? Restaurateur ? Responsable de car-wash ? Améliorez la rentabilité de 
-                votre entreprise en réduisant les coûts de réparation et de maintenance tout en améliorant 
-                la qualité de vos produits ou services avec nos solutions sur mesure.
+                {c.heroP1}
               </p>
               <p className="text-lg text-muted-foreground mb-8">
-                Que l'eau serve à la consommation ou au nettoyage, elle sera pure et sans calcaire.
+                {c.heroP2}
               </p>
               <Button size="lg" asChild data-testid="button-hero-quote">
-                <Link href="/contact">Demandez votre devis gratuit</Link>
+                <Link href="/contact">{c.heroButton}</Link>
               </Button>
             </div>
           </div>
@@ -59,25 +275,19 @@ export default function Entreprises() {
               <Reveal variants={fadeInUp}>
                 <div>
                 <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
-                  Aux petits soins
+                  {c.careLabel}
                 </p>
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                  Un osmoseur pour une eau plus pure
+                  {c.careTitle}
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Un osmoseur vous fournira une meilleure qualité d'eau. Avec une eau plus pure et au meilleur goût, 
-                  c'est toute votre entreprise qui bénéficiera d'une solution écologique et économique. Que l'eau 
-                  serve à la consommation ou au nettoyage, elle sera pure et sans calcaire.
+                  {c.careP1}
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  L'osmoseur de Purefy est fabriqué en interne. Nous centralisons toute la chaîne : de la production 
-                  à la mise en service en passant par la livraison et l'installation, mais également l'entretien de 
-                  la machine.
+                  {c.careP2}
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Nous proposons aux clients des alternatives et possibilités afin de répondre au mieux à leurs 
-                  attentes et de mettre en exergue la solution optimale. Le tout, jusqu'à -25% d'économies par 
-                  rapport aux concurrents sur le marché, pour la même gamme de produits.
+                  {c.careP3}
                 </p>
                 </div>
               </Reveal>
@@ -85,37 +295,37 @@ export default function Entreprises() {
               <div className="grid grid-cols-2 gap-6">
                 <Reveal delay={0.1} variants={fadeInUp}>
                   <Card className="p-6 bg-primary text-primary-foreground">
-                  <div className="text-4xl font-bold mb-2">300+</div>
-                  <p className="text-sm opacity-90">installations</p>
+                  <div className="text-4xl font-bold mb-2">{c.stat1Value}</div>
+                  <p className="text-sm opacity-90">{c.stat1Label}</p>
                   <p className="text-xs mt-2 opacity-75">
-                    au Luxembourg
+                    {c.stat1Sub}
                   </p>
                 </Card>
                 </Reveal>
                 <Reveal delay={0.2} variants={fadeInUp}>
                   <Card className="p-6">
-                  <div className="text-4xl font-bold text-primary mb-2">+1.2M</div>
-                  <p className="text-sm text-muted-foreground">litres d'eau adoucie</p>
+                  <div className="text-4xl font-bold text-primary mb-2">{c.stat2Value}</div>
+                  <p className="text-sm text-muted-foreground">{c.stat2Label}</p>
                   <p className="text-xs mt-2 text-muted-foreground">
-                    chaque mois
+                    {c.stat2Sub}
                   </p>
                 </Card>
                 </Reveal>
                 <Reveal delay={0.3} variants={fadeInUp}>
                   <Card className="p-6">
-                  <div className="text-4xl font-bold text-primary mb-2">25%</div>
-                  <p className="text-sm text-muted-foreground">d'économies</p>
+                  <div className="text-4xl font-bold text-primary mb-2">{c.stat3Value}</div>
+                  <p className="text-sm text-muted-foreground">{c.stat3Label}</p>
                   <p className="text-xs mt-2 text-muted-foreground">
-                    vs. la concurrence
+                    {c.stat3Sub}
                   </p>
                 </Card>
                 </Reveal>
                 <Reveal delay={0.4} variants={fadeInUp}>
                   <Card className="p-6 bg-accent/30">
-                  <div className="text-4xl font-bold text-primary mb-2">24/7</div>
-                  <p className="text-sm text-muted-foreground">support client</p>
+                  <div className="text-4xl font-bold text-primary mb-2">{c.stat4Value}</div>
+                  <p className="text-sm text-muted-foreground">{c.stat4Label}</p>
                   <p className="text-xs mt-2 text-muted-foreground">
-                    Service réactif
+                    {c.stat4Sub}
                   </p>
                 </Card>
                 </Reveal>
@@ -132,11 +342,9 @@ export default function Entreprises() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">Protection de vos équipements</h3>
+                    <h3 className="font-semibold mb-2">{c.protectionTitle}</h3>
                     <p className="text-sm text-muted-foreground">
-                      Si vous êtes propriétaire d'un hôtel, d'un restaurant, d'un bureau, d'un magasin ou d'un 
-                      centre de lavage de voitures, il est important de veiller à ce que votre entreprise dispose 
-                      de l'adoucisseur d'eau qu'elle mérite.
+                      {c.protectionDescription}
                     </p>
                   </div>
                 </div>
@@ -147,11 +355,9 @@ export default function Entreprises() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold mb-2">Économies à long terme</h3>
+                    <h3 className="font-semibold mb-2">{c.savingsTitle}</h3>
                     <p className="text-sm text-muted-foreground">
-                      Saviez-vous que les problèmes d'eau dure peuvent également affecter vos chaudières, 
-                      machines à laver et même votre piscine ? Nos solutions innovantes protègent vos équipements 
-                      contre le dépôt de calcaire.
+                      {c.savingsDescription}
                     </p>
                   </div>
                 </div>
@@ -166,10 +372,10 @@ export default function Entreprises() {
             <Reveal variants={fadeInUp}>
               <div className="text-center mb-16">
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                  Vos problèmes, nos solutions
+                  {c.solutionsTitle}
                 </h2>
                 <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                  Des solutions adaptées à chaque secteur d'activité au Luxembourg
+                  {c.solutionsSubtitle}
                 </p>
               </div>
             </Reveal>
@@ -181,20 +387,16 @@ export default function Entreprises() {
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Building2 className="w-8 h-8 text-primary" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">HoReCa</h3>
+                  <h3 className="text-2xl font-bold mb-4">{c.horecaTitle}</h3>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Dans le secteur de l'HORECA au Luxembourg, l'eau dure peut causer de nombreux problèmes 
-                  qui peuvent avoir un impact sur la qualité de votre service et la satisfaction de vos clients.
+                  {c.horecaP1}
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Les taches difficiles à enlever sur la vaisselle et les verres peuvent être un véritable 
-                  problème pour votre image de marque, tandis que les appareils ménagers endommagés peuvent 
-                  entraîner des coûts de réparation importants et une perte de productivité.
+                  {c.horecaP2}
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  De plus, l'eau dure peut affecter la qualité de vos boissons et de vos aliments, ce qui 
-                  peut déplaire à vos clients.
+                  {c.horecaP3}
                 </p>
               </Card>
               </Reveal>
@@ -205,19 +407,16 @@ export default function Entreprises() {
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Car className="w-8 h-8 text-primary" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">Car-Wash</h3>
+                  <h3 className="text-2xl font-bold mb-4">{c.carwashTitle}</h3>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Les centres de lavage de voitures utilisent de l'eau osmosée traitée pour éliminer 
-                  les résidus de calcaire et de minéraux avant de laver les voitures.
+                  {c.carwashP1}
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Les taches difficiles à enlever, les appareils ménagers endommagés et les problèmes 
-                  de peau et de cheveux peuvent tous causer des problèmes dans votre activité. 
+                  {c.carwashP2}
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Purefy propose une solution "zéro traces", spécifiquement adaptée au secteur du 
-                  lavage de voiture et du car-washing.
+                  {c.carwashP3}
                 </p>
               </Card>
               </Reveal>
@@ -228,21 +427,16 @@ export default function Entreprises() {
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Briefcase className="w-8 h-8 text-primary" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">Bureaux</h3>
+                  <h3 className="text-2xl font-bold mb-4">{c.officesTitle}</h3>
                 </div>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  Que vous soyez team café, thé, ou eau minérale, votre espace de travail à Luxembourg-Ville, 
-                  Kirchberg ou ailleurs au Grand-Duché doit disposer d'une eau pure, claire, et limpide pour 
-                  vous et vos employés.
+                  {c.officesP1}
                 </p>
                 <p className="text-muted-foreground leading-relaxed mb-6">
-                  En plus de prolonger la durée de vie des appareils utilisant de l'eau dans votre bureau, 
-                  un adoucisseur d'eau peut également vous faire économiser du temps et de l'argent en 
-                  facilitant le nettoyage.
+                  {c.officesP2}
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Chez Purefy, nous comprenons plus que quiconque l'importance de disposer d'une eau de 
-                  qualité dans les espaces de travail.
+                  {c.officesP3}
                 </p>
               </Card>
               </Reveal>
@@ -253,7 +447,7 @@ export default function Entreprises() {
                 <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={carWashImage} 
-                  alt="Station de lavage automobile utilisant l'eau adoucie Purefy"
+                  alt={c.carWashAlt}
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
@@ -263,7 +457,7 @@ export default function Entreprises() {
                 <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={officeWaterImage} 
-                  alt="Espace de travail professionnel avec eau pure Purefy"
+                  alt={c.officeAlt}
                   className="w-full h-[400px] object-cover"
                   loading="lazy"
                 />
@@ -275,7 +469,7 @@ export default function Entreprises() {
               <div className="mt-8 rounded-lg overflow-hidden shadow-lg">
               <img 
                 src={technicianKitchenImage} 
-                alt="Technicien Purefy intervenant dans une cuisine professionnelle au Luxembourg"
+                alt={c.kitchenAlt}
                 className="w-full h-auto object-cover"
               />
               </div>
@@ -290,7 +484,7 @@ export default function Entreprises() {
                 <div className="rounded-lg overflow-hidden shadow-lg">
                 <img 
                   src={purefyVanImage} 
-                  alt="Véhicule de service Purefy Luxembourg - intervention rapide"
+                  alt={c.vanAlt}
                   className="w-full h-full object-cover"
                 />
                 </div>
@@ -299,14 +493,13 @@ export default function Entreprises() {
               <Reveal delay={0.1} variants={fadeInUp}>
                 <div>
                 <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
-                  Service professionnel
+                  {c.serviceLabel}
                 </p>
                 <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                  Une équipe dédiée à votre service au Luxembourg
+                  {c.serviceTitle}
                 </h2>
                 <p className="text-muted-foreground leading-relaxed mb-8">
-                  Notre équipe technique intervient rapidement partout au Grand-Duché pour installer, 
-                  maintenir et entretenir vos systèmes d'adoucissement et d'osmose inverse.
+                  {c.serviceDescription}
                 </p>
 
                 <div className="space-y-6">
@@ -317,9 +510,9 @@ export default function Entreprises() {
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-semibold mb-2">Intervention rapide</h3>
+                      <h3 className="font-semibold mb-2">{c.interventionTitle}</h3>
                       <p className="text-muted-foreground">
-                        Support technique disponible et intervention sous 24h au Luxembourg
+                        {c.interventionDescription}
                       </p>
                     </div>
                   </div>
@@ -331,9 +524,9 @@ export default function Entreprises() {
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-semibold mb-2">Installation professionnelle</h3>
+                      <h3 className="font-semibold mb-2">{c.installationTitle}</h3>
                       <p className="text-muted-foreground">
-                        Techniciens certifiés avec expertise dans tous types d'installations commerciales
+                        {c.installationDescription}
                       </p>
                     </div>
                   </div>
@@ -345,9 +538,9 @@ export default function Entreprises() {
                       </div>
                     </div>
                     <div>
-                      <h3 className="font-semibold mb-2">Garantie à vie</h3>
+                      <h3 className="font-semibold mb-2">{c.guaranteeTitle}</h3>
                       <p className="text-muted-foreground">
-                        Contrat de maintenance avec garantie à vie sur tous nos équipements professionnels
+                        {c.guaranteeDescription}
                       </p>
                     </div>
                   </div>
@@ -363,14 +556,13 @@ export default function Entreprises() {
             <Reveal variants={fadeInUp}>
               <div className="text-center mb-16">
               <p className="text-primary text-sm font-semibold uppercase tracking-wide mb-4">
-                Nos références
+                {c.referencesLabel}
               </p>
               <h2 className="text-3xl md:text-4xl font-bold mb-6">
-                La confiance des entreprises luxembourgeoises
+                {c.referencesTitle}
               </h2>
               <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                Purefy participe au traitement et à l'adoucissement de l'eau de nombreuses entreprises 
-                au Luxembourg
+                {c.referencesSubtitle}
               </p>
               </div>
             </Reveal>
@@ -378,26 +570,26 @@ export default function Entreprises() {
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               <Reveal delay={0.1} variants={fadeInUp}>
                 <Card className="p-8 text-center">
-                <div className="text-4xl font-bold text-primary mb-2">300+</div>
-                <p className="text-sm text-muted-foreground">installations au Luxembourg</p>
+                <div className="text-4xl font-bold text-primary mb-2">{c.refStat1Value}</div>
+                <p className="text-sm text-muted-foreground">{c.refStat1Label}</p>
               </Card>
               </Reveal>
               <Reveal delay={0.2} variants={fadeInUp}>
                 <Card className="p-8 text-center">
-                <div className="text-4xl font-bold text-primary mb-2">50+</div>
-                <p className="text-sm text-muted-foreground">restaurants équipés</p>
+                <div className="text-4xl font-bold text-primary mb-2">{c.refStat2Value}</div>
+                <p className="text-sm text-muted-foreground">{c.refStat2Label}</p>
               </Card>
               </Reveal>
               <Reveal delay={0.3} variants={fadeInUp}>
                 <Card className="p-8 text-center">
-                <div className="text-4xl font-bold text-primary mb-2">30+</div>
-                <p className="text-sm text-muted-foreground">stations de lavage</p>
+                <div className="text-4xl font-bold text-primary mb-2">{c.refStat3Value}</div>
+                <p className="text-sm text-muted-foreground">{c.refStat3Label}</p>
               </Card>
               </Reveal>
               <Reveal delay={0.4} variants={fadeInUp}>
                 <Card className="p-8 text-center">
-                <div className="text-4xl font-bold text-primary mb-2">100%</div>
-                <p className="text-sm text-muted-foreground">satisfaction client</p>
+                <div className="text-4xl font-bold text-primary mb-2">{c.refStat4Value}</div>
+                <p className="text-sm text-muted-foreground">{c.refStat4Label}</p>
               </Card>
               </Reveal>
             </div>
@@ -405,23 +597,21 @@ export default function Entreprises() {
         </section>
 
         <PartnersLogos 
-          title="Nos partenaires de confiance"
-          subtitle="Purefy accompagne de nombreuses entreprises au Luxembourg et en Belgique"
+          title={c.partnersTitle}
+          subtitle={c.partnersSubtitle}
         />
 
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <Reveal variants={fadeInUp}>
             <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Besoin d'une analyse d'eau ou d'un devis personnalisé ?
+              {c.ctaTitle}
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Contactez nos experts Purefy Luxembourg pour une analyse gratuite de votre eau et un devis 
-              personnalisé sans engagement. Notre équipe vous accompagne à chaque étape de votre projet 
-              professionnel.
+              {c.ctaDescription}
             </p>
             <Button size="lg" asChild data-testid="button-cta-quote">
-              <Link href="/contact">Obtenir mon devis gratuit</Link>
+              <Link href="/contact">{c.ctaButton}</Link>
             </Button>
             </div>
           </Reveal>

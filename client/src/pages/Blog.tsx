@@ -9,41 +9,105 @@ import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.we
 import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.webp";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
+import { useTranslation, type Language } from "@/lib/i18n";
 
-const blogPosts = [
-  {
-    id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
-    title: "Utiliser les bienfaits de l'eau osmosée pour laver sa voiture",
-    excerpt: "Si vous êtes un propriétaire de voiture soucieux de son apparence, vous savez à quel point il est important de la laver régulièrement. Mais avez-vous déjà envisagé d'utiliser de l'eau osmosée pour laver votre voiture ?",
+const pageContent: Record<Language, {
+  title: string;
+  subtitle: string;
+  readArticle: string;
+  category: string;
+  minutes: string;
+}> = {
+  fr: {
+    title: "Blog Purefy",
+    subtitle: "Nos meilleures ressources pour améliorer votre quotidien et tout savoir sur le traitement de l'eau.",
+    readArticle: "Lire l'article →",
     category: "Conseils et astuces contre le calcaire",
-    author: "Mégane de Purefy",
-    readTime: "3 minutes",
-    date: "14 octobre 2025",
-    image: blogImage,
+    minutes: "minutes",
   },
-  {
-    id: "comment-ameliorer-le-gout-de-leau-du-robinet",
-    title: "Nos astuces pour améliorer le goût de l'eau du robinet",
-    excerpt: "L'eau du robinet peut parfois avoir un goût désagréable qui peut gêner la consommation quotidienne. Découvrez nos solutions pour améliorer la qualité de votre eau.",
-    category: "Conseils et astuces contre le calcaire",
-    author: "Mégane de Purefy",
-    readTime: "2 minutes",
-    date: "5 septembre 2025",
-    image: tapWaterImage,
+  pt: {
+    title: "Blog Purefy",
+    subtitle: "Os nossos melhores recursos para melhorar o seu dia a dia e saber tudo sobre o tratamento de água.",
+    readArticle: "Ler artigo →",
+    category: "Dicas e truques contra o calcário",
+    minutes: "minutos",
   },
-  {
-    id: "peut-on-cuisiner-avec-de-leau-adoucie",
-    title: "Ce qu'il faut savoir avant de cuisiner avec de l'eau adoucie",
-    excerpt: "Beaucoup de gens hésitent à utiliser de l'eau adoucie pour leur cuisine. Mais peut-on vraiment cuisiner avec de l'eau adoucie ? Trouvez la réponse à cette question dans notre article dédié.",
-    category: "Conseils et astuces contre le calcaire",
-    author: "Mégane de Purefy",
-    readTime: "3 minutes",
-    date: "22 août 2025",
-    image: cookingWaterImage,
-  },
-];
+};
+
+const blogPosts: Record<Language, Array<{
+  id: string;
+  title: string;
+  excerpt: string;
+  author: string;
+  readTime: string;
+  date: string;
+  image: string;
+}>> = {
+  fr: [
+    {
+      id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
+      title: "Utiliser les bienfaits de l'eau osmosée pour laver sa voiture",
+      excerpt: "Si vous êtes un propriétaire de voiture soucieux de son apparence, vous savez à quel point il est important de la laver régulièrement. Mais avez-vous déjà envisagé d'utiliser de l'eau osmosée pour laver votre voiture ?",
+      author: "Mégane de Purefy",
+      readTime: "3 minutes",
+      date: "14 octobre 2025",
+      image: blogImage,
+    },
+    {
+      id: "comment-ameliorer-le-gout-de-leau-du-robinet",
+      title: "Nos astuces pour améliorer le goût de l'eau du robinet",
+      excerpt: "L'eau du robinet peut parfois avoir un goût désagréable qui peut gêner la consommation quotidienne. Découvrez nos solutions pour améliorer la qualité de votre eau.",
+      author: "Mégane de Purefy",
+      readTime: "2 minutes",
+      date: "5 septembre 2025",
+      image: tapWaterImage,
+    },
+    {
+      id: "peut-on-cuisiner-avec-de-leau-adoucie",
+      title: "Ce qu'il faut savoir avant de cuisiner avec de l'eau adoucie",
+      excerpt: "Beaucoup de gens hésitent à utiliser de l'eau adoucie pour leur cuisine. Mais peut-on vraiment cuisiner avec de l'eau adoucie ? Trouvez la réponse à cette question dans notre article dédié.",
+      author: "Mégane de Purefy",
+      readTime: "3 minutes",
+      date: "22 août 2025",
+      image: cookingWaterImage,
+    },
+  ],
+  pt: [
+    {
+      id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
+      title: "Utilizar os benefícios da água osmótica para lavar o carro",
+      excerpt: "Se é proprietário de um carro e se preocupa com a sua aparência, sabe o quão importante é lavá-lo regularmente. Mas já considerou utilizar água osmótica para lavar o seu carro?",
+      author: "Mégane de Purefy",
+      readTime: "3 minutos",
+      date: "14 outubro 2025",
+      image: blogImage,
+    },
+    {
+      id: "comment-ameliorer-le-gout-de-leau-du-robinet",
+      title: "As nossas dicas para melhorar o sabor da água da torneira",
+      excerpt: "A água da torneira pode por vezes ter um sabor desagradável que dificulta o consumo diário. Descubra as nossas soluções para melhorar a qualidade da sua água.",
+      author: "Mégane de Purefy",
+      readTime: "2 minutos",
+      date: "5 setembro 2025",
+      image: tapWaterImage,
+    },
+    {
+      id: "peut-on-cuisiner-avec-de-leau-adoucie",
+      title: "O que saber antes de cozinhar com água amaciada",
+      excerpt: "Muitas pessoas hesitam em utilizar água amaciada na cozinha. Mas pode-se realmente cozinhar com água amaciada? Encontre a resposta a esta pergunta no nosso artigo dedicado.",
+      author: "Mégane de Purefy",
+      readTime: "3 minutos",
+      date: "22 agosto 2025",
+      image: cookingWaterImage,
+    },
+  ],
+};
 
 export default function Blog() {
+  const { language } = useTranslation();
+  const c = pageContent[language];
+  const posts = blogPosts[language];
+  
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
@@ -52,11 +116,10 @@ export default function Blog() {
           <div className="bg-gradient-to-br from-primary/10 to-accent/10 py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Blog Purefy
+              {c.title}
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Nos meilleurs ressources pour améliorer votre quotidien et tout savoir 
-              sur le traitement de l'eau.
+              {c.subtitle}
             </p>
           </div>
           </div>
@@ -65,7 +128,7 @@ export default function Blog() {
         <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {blogPosts.map((post, index) => (
+              {posts.map((post, index) => (
                 <Reveal key={post.id} delay={index * 0.1} variants={fadeInUp}>
                   <Card 
                   key={post.id} 
@@ -83,7 +146,7 @@ export default function Blog() {
                   )}
                   <div className="p-6">
                     <Badge variant="secondary" className="mb-4">
-                      {post.category}
+                      {c.category}
                     </Badge>
                     <p className="text-sm text-muted-foreground mb-2">
                       {post.date}
@@ -103,7 +166,7 @@ export default function Blog() {
                     </div>
                     <Link href={`/blog/${post.id}`}>
                       <button className="mt-4 text-primary font-semibold hover-elevate px-2 py-1 rounded-md w-full text-left">
-                        Lire l'article →
+                        {c.readArticle}
                       </button>
                     </Link>
                   </div>

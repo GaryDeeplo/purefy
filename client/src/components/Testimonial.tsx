@@ -1,12 +1,21 @@
 import Reveal from "@/components/Reveal";
+import { useTranslation, type Language } from "@/lib/i18n";
+
+const content: Record<Language, { title: string }> = {
+  fr: { title: "La vérité sort de la bouche des clients" },
+  pt: { title: "A verdade vem da boca dos clientes" },
+};
 
 export default function Testimonial() {
+  const { language } = useTranslation();
+  const c = content[language];
+  
   return (
     <Reveal>
       <section className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12" data-testid="text-testimonial-title">
-          La vérité sort de la bouche des clients
+          {c.title}
         </h2>
         
         <div className="relative rounded-xl overflow-hidden shadow-lg" style={{ paddingBottom: "56.25%" }} data-testid="video-testimonial">
