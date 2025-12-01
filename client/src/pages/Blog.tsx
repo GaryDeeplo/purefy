@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
 import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.webp";
 import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.webp";
+import waterHardnessImage from "@assets/stock_images/water_hardness_testi_4a5f2f87.jpg";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
@@ -53,6 +54,15 @@ const blogPosts: Record<Language, Array<{
 }>> = {
   fr: [
     {
+      id: "etat-des-lieux-durete-eau-luxembourg",
+      title: "État des lieux de la dureté de l'eau au Luxembourg",
+      excerpt: "Découvrez la situation actuelle de la dureté de l'eau dans les différentes régions du Luxembourg. Analyse complète des niveaux de calcaire, impacts sur votre quotidien et solutions efficaces pour protéger votre maison.",
+      author: "Mégane de Purefy",
+      readTime: "8 minutes",
+      date: "28 novembre 2025",
+      image: waterHardnessImage,
+    },
+    {
       id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
       title: "Utiliser les bienfaits de l'eau osmosée pour laver sa voiture",
       excerpt: "Si vous êtes un propriétaire de voiture soucieux de son apparence, vous savez à quel point il est important de la laver régulièrement. Mais avez-vous déjà envisagé d'utiliser de l'eau osmosée pour laver votre voiture ?",
@@ -82,6 +92,15 @@ const blogPosts: Record<Language, Array<{
   ],
   pt: [
     {
+      id: "etat-des-lieux-durete-eau-luxembourg",
+      title: "Situação da dureza da água no Luxemburgo",
+      excerpt: "Descubra a situação atual da dureza da água nas diferentes regiões do Luxemburgo. Análise completa dos níveis de calcário, impactos no seu dia a dia e soluções eficazes para proteger a sua casa.",
+      author: "Mégane de Purefy",
+      readTime: "8 minutos",
+      date: "28 novembro 2025",
+      image: waterHardnessImage,
+    },
+    {
       id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
       title: "Utilizar os benefícios da água osmótica para lavar o carro",
       excerpt: "Se é proprietário de um carro e se preocupa com a sua aparência, sabe o quão importante é lavá-lo regularmente. Mas já considerou utilizar água osmótica para lavar o seu carro?",
@@ -110,6 +129,15 @@ const blogPosts: Record<Language, Array<{
     },
   ],
   lb: [
+    {
+      id: "etat-des-lieux-durete-eau-luxembourg",
+      title: "Standbild vun der Waasserhäert zu Lëtzebuerg",
+      excerpt: "Entdeckt déi aktuell Situatioun vun der Waasserhäert an de verschiddene Regioune vu Lëtzebuerg. Komplett Analyse vun de Kalkniveauen, Auswierkungen op Ären Alldag a wierksam Léisunge fir Äert Doheem ze schützen.",
+      author: "Mégane vun Purefy",
+      readTime: "8 Minutten",
+      date: "28. November 2025",
+      image: waterHardnessImage,
+    },
     {
       id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
       title: "D'Virdeeler vum Osmosewaasser fir Ären Auto ze wäschen",

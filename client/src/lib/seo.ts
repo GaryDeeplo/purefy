@@ -148,6 +148,23 @@ export const pageSEO: SEOData = {
 };
 
 export const blogArticleSEO: Record<string, Record<Language, PageSEO>> = {
+  "etat-des-lieux-durete-eau-luxembourg": {
+    fr: {
+      title: "État des lieux de la dureté de l'eau au Luxembourg | Analyse complète | Blog Purefy",
+      description: "Découvrez la situation actuelle de la dureté de l'eau au Luxembourg par région. Analyse des niveaux de calcaire, impacts sur votre quotidien et solutions efficaces. Guide complet Purefy.",
+      keywords: "dureté eau Luxembourg, calcaire Luxembourg, eau dure, carte dureté eau, problèmes calcaire, adoucisseur Luxembourg, SEBES, qualité eau",
+    },
+    pt: {
+      title: "Situação da dureza da água no Luxemburgo | Análise completa | Blog Purefy",
+      description: "Descubra a situação atual da dureza da água no Luxemburgo por região. Análise dos níveis de calcário, impactos no seu dia a dia e soluções eficazes. Guia completo Purefy.",
+      keywords: "dureza água Luxemburgo, calcário Luxemburgo, água dura, mapa dureza água, problemas calcário, amaciador Luxemburgo, SEBES, qualidade água",
+    },
+    lb: {
+      title: "Standbild vun der Waasserhäert zu Lëtzebuerg | Komplett Analyse | Purefy Blog",
+      description: "Entdeckt déi aktuell Situatioun vun der Waasserhäert zu Lëtzebuerg no Regioun. Analyse vun de Kalkniveauen, Auswierkungen op Ären Alldag a wierksam Léisungen. Komplett Purefy Guide.",
+      keywords: "Waasserhäert Lëtzebuerg, Kalk Lëtzebuerg, haardt Waasser, Kaart Waasserhäert, Kalkproblemer, Enthäerter Lëtzebuerg, SEBES, Waasserqualitéit",
+    },
+  },
   "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture": {
     fr: {
       title: "Laver sa voiture à l'eau osmosée : avantages et conseils | Blog Purefy",

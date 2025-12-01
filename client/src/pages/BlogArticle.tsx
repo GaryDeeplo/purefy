@@ -7,6 +7,7 @@ import { Link } from "wouter";
 import blogImage from "@assets/generated_images/Car_washing_blog_article_3e23ba62.webp";
 import tapWaterImage from "@assets/stock_images/clean_glass_of_fresh_3b693c0d.webp";
 import cookingWaterImage from "@assets/stock_images/cooking_with_water_i_a6c0cb79.webp";
+import waterHardnessImage from "@assets/stock_images/water_hardness_testi_4a5f2f87.jpg";
 import Reveal from "@/components/Reveal";
 import { fadeInUp } from "@/lib/animations";
 import { useTranslation, type Language } from "@/lib/i18n";
@@ -22,10 +23,112 @@ type ArticleData = {
   image?: string;
 };
 
-type ArticleId = "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture" | "comment-ameliorer-le-gout-de-leau-du-robinet" | "peut-on-cuisiner-avec-de-leau-adoucie";
+type ArticleId = "etat-des-lieux-durete-eau-luxembourg" | "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture" | "comment-ameliorer-le-gout-de-leau-du-robinet" | "peut-on-cuisiner-avec-de-leau-adoucie";
 
 const articles: Record<Language, Record<ArticleId, ArticleData>> = {
   fr: {
+    "etat-des-lieux-durete-eau-luxembourg": {
+      title: "État des lieux de la dureté de l'eau au Luxembourg",
+      content: `Le Luxembourg, petit pays au cœur de l'Europe, fait face à un défi que connaissent la majorité de ses habitants : une eau particulièrement calcaire. Cet article vous propose un état des lieux complet de la situation de la dureté de l'eau dans notre pays, ses origines géologiques, ses impacts sur votre quotidien, et les solutions efficaces pour y remédier.
+
+## Qu'est-ce que la dureté de l'eau ?
+
+La dureté de l'eau est une mesure de sa concentration en minéraux, principalement le calcium et le magnésium. Elle s'exprime généralement en degrés français (°fH) ou en degrés allemands (°dH). Une eau est considérée comme douce en dessous de 15°fH, moyennement dure entre 15 et 30°fH, et dure au-delà de 30°fH.
+
+Au Luxembourg, la dureté moyenne de l'eau se situe entre 20 et 35°fH selon les régions, ce qui classe notre eau dans la catégorie "dure à très dure". Cette caractéristique n'est pas sans conséquence pour les ménages et les entreprises du pays.
+
+## La situation géographique au Luxembourg
+
+### Les régions les plus touchées
+
+La dureté de l'eau varie considérablement d'une commune à l'autre au Luxembourg. Voici un aperçu des principales zones :
+
+**Luxembourg-Ville et ses environs** : La capitale présente une eau particulièrement calcaire, avec des valeurs oscillant entre 25 et 32°fH. Les quartiers de Bonnevoie, Gasperich et Kirchberg sont particulièrement concernés.
+
+**Le Sud du pays (Minette)** : Les communes de Esch-sur-Alzette, Dudelange, Differdange et Bettembourg affichent des niveaux élevés de calcaire, souvent supérieurs à 28°fH. Cette situation s'explique par la nature géologique du sol, riche en formations calcaires.
+
+**Le Centre** : Strassen, Bertrange, Hesperange et Sandweiler présentent également une eau dure, avec des valeurs moyennes de 25 à 30°fH.
+
+**Le Nord (Éislek)** : Paradoxalement, le nord du pays bénéficie généralement d'une eau légèrement plus douce, avec des valeurs comprises entre 18 et 25°fH, grâce à des formations géologiques différentes.
+
+### Origine géologique de la dureté
+
+Le Luxembourg repose principalement sur des formations géologiques datant du Trias et du Jurassique. Les couches de calcaire et de dolomie présentes dans le sous-sol dissolvent naturellement le calcium et le magnésium dans l'eau souterraine. C'est ce phénomène naturel qui explique la dureté particulière de notre eau.
+
+Les nappes phréatiques qui alimentent une grande partie de notre réseau d'eau potable traversent ces formations calcaires, s'enrichissant au passage en minéraux. Si ce processus est entièrement naturel et ne présente aucun danger pour la santé, il pose des problèmes pratiques considérables.
+
+## Les impacts concrets sur votre quotidien
+
+### Sur vos appareils électroménagers
+
+Le calcaire est l'ennemi numéro un de vos appareils électroménagers. Les dépôts de tartre s'accumulent progressivement dans :
+
+- **Les chauffe-eau** : Le calcaire forme une couche isolante qui réduit l'efficacité de chauffe et augmente votre consommation d'énergie de 15 à 25%.
+- **Les machines à laver** : Les résistances s'entartrent, réduisant la durée de vie de l'appareil de plusieurs années.
+- **Les lave-vaisselle** : Les bras de lavage se bouchent, les verres ressortent tachés et opaques.
+- **Les bouilloires et cafetières** : Ces appareils accumulent rapidement des dépôts blancs qui affectent le goût des boissons.
+
+On estime qu'un ménage luxembourgeois perd en moyenne 400 à 650 euros par an à cause du calcaire, entre surconsommation énergétique, produits détartrants et remplacement prématuré d'appareils.
+
+### Sur la plomberie et les canalisations
+
+Les canalisations d'eau chaude sont particulièrement vulnérables. Au fil du temps, le diamètre intérieur des tuyaux se réduit à cause des dépôts calcaires, diminuant le débit d'eau et augmentant la pression nécessaire. Dans les cas extrêmes, des tuyaux peuvent se boucher complètement, nécessitant des travaux coûteux.
+
+Les robinets et pommeaux de douche perdent également en efficacité. Les petits orifices se bouchent, créant des jets irréguliers et peu agréables.
+
+### Sur votre confort personnel
+
+L'eau calcaire n'épargne pas non plus votre corps :
+
+- **La peau** : L'eau dure assèche la peau et peut aggraver les problèmes dermatologiques comme l'eczéma ou le psoriasis.
+- **Les cheveux** : Ils deviennent ternes, cassants et difficiles à coiffer.
+- **Le linge** : Les vêtements lavés à l'eau dure perdent leur souplesse et leurs couleurs s'estompent plus rapidement.
+
+### Sur l'entretien ménager
+
+Le nettoyage devient plus laborieux avec une eau calcaire. Les traces blanches sur les parois de douche, les robinets et la vaisselle nécessitent l'utilisation de produits détartrants agressifs et un effort supplémentaire. Les salles de bain et cuisines demandent un entretien plus fréquent.
+
+## La réglementation et les analyses officielles
+
+Le syndicat des eaux SEBES et les différentes communes luxembourgeoises effectuent régulièrement des analyses de la qualité de l'eau. Ces rapports, accessibles au public, confirment année après année les niveaux élevés de calcaire dans notre eau.
+
+Il est important de noter que la dureté de l'eau n'est pas réglementée en tant que paramètre de qualité pour la santé. L'eau calcaire reste parfaitement potable et sans danger. Cependant, ses effets néfastes sur les installations et le confort quotidien sont bien réels.
+
+## Les solutions efficaces contre le calcaire
+
+### L'adoucisseur d'eau : la solution complète
+
+L'installation d'un adoucisseur d'eau représente la solution la plus efficace et la plus durable pour traiter le problème du calcaire. Ces appareils fonctionnent par échange d'ions : les ions calcium et magnésium responsables de la dureté sont remplacés par des ions sodium.
+
+Les avantages d'un adoucisseur sont nombreux :
+- Protection totale de toutes vos installations
+- Économies substantielles sur le long terme
+- Confort amélioré pour la peau et les cheveux
+- Linge plus doux et plus coloré
+- Nettoyage facilité
+
+### Pourquoi choisir Purefy ?
+
+Chez Purefy, nous sommes spécialistes du traitement de l'eau au Luxembourg depuis de nombreuses années. Nous proposons des adoucisseurs adaptés à toutes les tailles de foyers et à tous les besoins, des particuliers aux entreprises et industries.
+
+Notre approche inclut :
+- Une analyse gratuite de la qualité de votre eau
+- Un dimensionnement précis selon votre consommation
+- Une installation professionnelle par nos techniciens certifiés
+- Une garantie à vie sur nos équipements
+- Un service de maintenance préventive
+
+## Conclusion : agir maintenant pour votre confort
+
+La dureté de l'eau au Luxembourg est une réalité avec laquelle nous devons composer. Mais loin d'être une fatalité, ce problème dispose aujourd'hui de solutions éprouvées et accessibles. Investir dans un système d'adoucissement d'eau, c'est protéger votre habitation, réaliser des économies durables et améliorer significativement votre qualité de vie au quotidien.
+
+N'attendez pas que le calcaire endommage vos appareils ou votre plomberie. [Contactez-nous dès aujourd'hui](mailto:contact@purefy.lu) pour une évaluation gratuite de votre situation et découvrez comment Purefy peut transformer la qualité de votre eau.`,
+      category: "Conseils et astuces contre le calcaire",
+      author: "Mégane de Purefy",
+      readTime: "8 minutes",
+      date: "28 novembre 2025",
+      image: waterHardnessImage,
+    },
     "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture": {
       title: "Utiliser les bienfaits de l'eau osmosée pour laver sa voiture",
       content: `Si vous êtes un propriétaire de voiture soucieux de son apparence, vous savez à quel point il est important de la laver régulièrement. Mais avez-vous déjà envisagé d'utiliser de l'eau osmosée pour laver votre voiture ?
@@ -142,6 +245,108 @@ Cuisiner avec de l'eau adoucie est non seulement sûr, mais offre également plu
     },
   },
   pt: {
+    "etat-des-lieux-durete-eau-luxembourg": {
+      title: "Situação da dureza da água no Luxemburgo",
+      content: `O Luxemburgo, pequeno país no coração da Europa, enfrenta um desafio que a maioria dos seus habitantes conhece: uma água particularmente calcária. Este artigo propõe-lhe um panorama completo da situação da dureza da água no nosso país, as suas origens geológicas, os seus impactos no seu dia a dia e as soluções eficazes para remediar a situação.
+
+## O que é a dureza da água?
+
+A dureza da água é uma medida da sua concentração em minerais, principalmente cálcio e magnésio. Expressa-se geralmente em graus franceses (°fH) ou em graus alemães (°dH). Uma água é considerada macia abaixo de 15°fH, moderadamente dura entre 15 e 30°fH, e dura acima de 30°fH.
+
+No Luxemburgo, a dureza média da água situa-se entre 20 e 35°fH conforme as regiões, o que classifica a nossa água na categoria "dura a muito dura". Esta característica não é sem consequências para os lares e empresas do país.
+
+## A situação geográfica no Luxemburgo
+
+### As regiões mais afetadas
+
+A dureza da água varia consideravelmente de uma comuna para outra no Luxemburgo. Eis uma visão geral das principais zonas:
+
+**Cidade do Luxemburgo e arredores**: A capital apresenta uma água particularmente calcária, com valores oscilando entre 25 e 32°fH. Os bairros de Bonnevoie, Gasperich e Kirchberg são particularmente afetados.
+
+**O Sul do país (Minette)**: As comunas de Esch-sur-Alzette, Dudelange, Differdange e Bettembourg apresentam níveis elevados de calcário, frequentemente superiores a 28°fH. Esta situação explica-se pela natureza geológica do solo, rico em formações calcárias.
+
+**O Centro**: Strassen, Bertrange, Hesperange e Sandweiler apresentam igualmente uma água dura, com valores médios de 25 a 30°fH.
+
+**O Norte (Éislek)**: Paradoxalmente, o norte do país beneficia geralmente de uma água ligeiramente mais macia, com valores compreendidos entre 18 e 25°fH, graças a formações geológicas diferentes.
+
+### Origem geológica da dureza
+
+O Luxemburgo assenta principalmente sobre formações geológicas datando do Triássico e do Jurássico. As camadas de calcário e dolomite presentes no subsolo dissolvem naturalmente o cálcio e o magnésio na água subterrânea. É este fenómeno natural que explica a dureza particular da nossa água.
+
+Os lençóis freáticos que alimentam grande parte da nossa rede de água potável atravessam estas formações calcárias, enriquecendo-se com minerais. Se este processo é inteiramente natural e não apresenta nenhum perigo para a saúde, coloca problemas práticos consideráveis.
+
+## Os impactos concretos no seu dia a dia
+
+### Nos seus eletrodomésticos
+
+O calcário é o inimigo número um dos seus eletrodomésticos. Os depósitos de calcário acumulam-se progressivamente em:
+
+- **Os esquentadores**: O calcário forma uma camada isolante que reduz a eficiência de aquecimento e aumenta o seu consumo de energia de 15 a 25%.
+- **As máquinas de lavar**: As resistências calcificam-se, reduzindo a vida útil do aparelho em vários anos.
+- **As máquinas de lavar loiça**: Os braços de lavagem entopem, os copos saem manchados e opacos.
+- **As chaleiras e máquinas de café**: Estes aparelhos acumulam rapidamente depósitos brancos que afetam o sabor das bebidas.
+
+Estima-se que um lar luxemburguês perde em média 400 a 650 euros por ano devido ao calcário, entre consumo excessivo de energia, produtos descalcificantes e substituição prematura de aparelhos.
+
+### Na canalização
+
+As canalizações de água quente são particularmente vulneráveis. Com o tempo, o diâmetro interior dos tubos reduz-se devido aos depósitos calcários, diminuindo o caudal de água e aumentando a pressão necessária. Em casos extremos, tubos podem entupir completamente, necessitando de obras dispendiosas.
+
+As torneiras e chuveiros também perdem eficiência. Os pequenos orifícios entopem, criando jatos irregulares e desagradáveis.
+
+### No seu conforto pessoal
+
+A água calcária também não poupa o seu corpo:
+
+- **A pele**: A água dura seca a pele e pode agravar problemas dermatológicos como eczema ou psoríase.
+- **O cabelo**: Torna-se baço, quebradiço e difícil de pentear.
+- **A roupa**: As roupas lavadas em água dura perdem a sua maciez e as cores desbotam mais rapidamente.
+
+### Na manutenção doméstica
+
+A limpeza torna-se mais trabalhosa com água calcária. As marcas brancas nas paredes do duche, torneiras e loiça exigem a utilização de produtos descalcificantes agressivos e um esforço adicional. As casas de banho e cozinhas requerem uma manutenção mais frequente.
+
+## A regulamentação e as análises oficiais
+
+O sindicato das águas SEBES e as diferentes comunas luxemburguesas efetuam regularmente análises da qualidade da água. Estes relatórios, acessíveis ao público, confirmam ano após ano os níveis elevados de calcário na nossa água.
+
+É importante notar que a dureza da água não é regulamentada como parâmetro de qualidade para a saúde. A água calcária permanece perfeitamente potável e sem perigo. No entanto, os seus efeitos nefastos nas instalações e no conforto diário são bem reais.
+
+## As soluções eficazes contra o calcário
+
+### O amaciador de água: a solução completa
+
+A instalação de um amaciador de água representa a solução mais eficaz e mais duradoura para tratar o problema do calcário. Estes aparelhos funcionam por troca iónica: os iões cálcio e magnésio responsáveis pela dureza são substituídos por iões sódio.
+
+As vantagens de um amaciador são numerosas:
+- Proteção total de todas as suas instalações
+- Poupanças substanciais a longo prazo
+- Conforto melhorado para a pele e o cabelo
+- Roupa mais macia e mais colorida
+- Limpeza facilitada
+
+### Porquê escolher a Purefy?
+
+Na Purefy, somos especialistas no tratamento de água no Luxemburgo há muitos anos. Propomos amaciadores adaptados a todos os tamanhos de lares e a todas as necessidades, dos particulares às empresas e indústrias.
+
+A nossa abordagem inclui:
+- Uma análise gratuita da qualidade da sua água
+- Um dimensionamento preciso segundo o seu consumo
+- Uma instalação profissional pelos nossos técnicos certificados
+- Uma garantia vitalícia nos nossos equipamentos
+- Um serviço de manutenção preventiva
+
+## Conclusão: agir agora para o seu conforto
+
+A dureza da água no Luxemburgo é uma realidade com a qual devemos conviver. Mas longe de ser uma fatalidade, este problema dispõe hoje de soluções comprovadas e acessíveis. Investir num sistema de amaciamento de água é proteger a sua habitação, realizar poupanças duradouras e melhorar significativamente a sua qualidade de vida no dia a dia.
+
+Não espere que o calcário danifique os seus aparelhos ou a sua canalização. [Contacte-nos hoje](mailto:contact@purefy.lu) para uma avaliação gratuita da sua situação e descubra como a Purefy pode transformar a qualidade da sua água.`,
+      category: "Dicas e truques contra o calcário",
+      author: "Mégane de Purefy",
+      readTime: "8 minutos",
+      date: "28 novembro 2025",
+      image: waterHardnessImage,
+    },
     "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture": {
       title: "Utilizar os benefícios da água osmótica para lavar o carro",
       content: `Se é proprietário de um carro e se preocupa com a sua aparência, sabe o quão importante é lavá-lo regularmente. Mas já considerou utilizar água osmótica para lavar o seu carro?
@@ -258,6 +463,108 @@ Cozinhar com água amaciada não só é seguro, como também oferece várias van
     },
   },
   lb: {
+    "etat-des-lieux-durete-eau-luxembourg": {
+      title: "Standbild vun der Waasserhäert zu Lëtzebuerg",
+      content: `Lëtzebuerg, e klengt Land am Häerz vun Europa, steet virun enger Erausfuerderung déi déi meescht Awunner kennen: e besonnesch kalkhaltegt Waasser. Dësen Artikel bitt Iech e komplett Iwwerbléck iwwer d'Situatioun vun der Waasserhäert an eisem Land, hir geologesch Originen, hir Auswierkungen op Ären Alldag, a wierksam Léisunge fir d'Situatioun ze verbesseren.
+
+## Wat ass Waasserhäert?
+
+D'Waasserhäert ass eng Mooss vun der Konzentration vu Mineraler, haaptsächlech Kalzium a Magnesium. Si gëtt normalerweis a franséischen Graden (°fH) oder däitschen Graden (°dH) ausgedréckt. E Waasser gëtt als weech ugesinn ënner 15°fH, mëttel haart tëschent 15 an 30°fH, an haart iwwer 30°fH.
+
+Zu Lëtzebuerg läit d'Duerchschnëtts-Waasserhäert tëschent 20 an 35°fH jee no Regioun, wat eist Waasser an d'Kategorie "haart bis ganz haart" klasséiert. Dës Charakteristik ass net ouni Konsequenzen fir d'Stéit an d'Betriber am Land.
+
+## D'geografesch Situatioun zu Lëtzebuerg
+
+### Déi meescht betraffe Regioune
+
+D'Waasserhäert variéiert beträchtlech vun enger Gemeng zur anerer zu Lëtzebuerg. Hei ass en Iwwerbléck vun den Haaptzonnen:
+
+**Stad Lëtzebuerg an Ëmgéigend**: D'Haaptstad huet e besonnesch kalkhaltegt Waasser, mat Wäerter déi tëschent 25 an 32°fH schwanken. D'Quartieren Bouneweg, Gaasperech a Kierchbierg si besonnesch betraff.
+
+**De Süden vum Land (Minette)**: D'Gemengen Esch-Uelzecht, Diddeleng, Déifferdeng a Beetebuerg weisen héich Kalkniveauen op, dacks iwwer 28°fH. Dës Situatioun erkläert sech duerch d'geologesch Natur vum Buedem, räich un Kalkformatiounen.
+
+**D'Mëtt**: Stroossen, Bartréng, Hesper a Sandweiler hunn och e haardt Waasser, mat Duerchschnëttswäerter vun 25 bis 30°fH.
+
+**Den Norden (Éislek)**: Paradoxerweis profitéiert den Norden vum Land normalerweis vun engem liicht méi weechem Waasser, mat Wäerter tëschent 18 an 25°fH, dank verschiddene geologesche Formatiounen.
+
+### Geologesch Urspronk vun der Häert
+
+Lëtzebuerg läit haaptsächlech op geologesche Formatioune vum Trias an dem Jura. D'Kalk- an Dolomitschichten am Ënnergrond léisen de Kalzium an de Magnesium natierlech am Grondwaasser op. Et ass dësen natierleche Phänomen deen déi besonnesch Häert vun eisem Waasser erkläert.
+
+D'Grondwaasserschichten déi e groussen Deel vun eisem Drénkwaassernetz belieferen, duerchquéieren dës Kalkformatiounen a beräicheren sech dobäi mat Mineraler. Wann dëse Prozess ganz natierlech ass a keng Gefor fir d'Gesondheet duerstellt, stellt en awer beträchtlech praktesch Problemer.
+
+## Déi konkret Auswierkungen op Ären Alldag
+
+### Op Är Haushaltsapparater
+
+De Kalk ass de Feind Nummer eent vun Ären Haushaltsapparater. D'Kalkoflaagerungen sammele sech progressiv:
+
+- **D'Waasserwärmer**: De Kalk formt eng isoléierend Schicht déi d'Hëtzt-Effizienz reduzéiert an Äre Stroumverbrauch ëm 15 bis 25% erhéicht.
+- **D'Wäschmaschinn**: D'Resistenzen verkalleken, wat d'Liewensdauer vum Apparat ëm verschidde Joeren reduzéiert.
+- **D'Ofwäschmaschinn**: D'Wäscharm verstopfen, d'Glieser kommen gefleckt an onduerchsichteg eraus.
+- **D'Téikachen a Kaffimaschinn**: Dës Apparater sammelen séier wäiss Oflaagerungen déi de Goût vun den Gedrénks beaflossen.
+
+Et gëtt geschat datt e Lëtzebuerger Stot am Duerchschnëtt 400 bis 650 Euro am Joer wéinst dem Kalk verléiert, tëschent Iwwerverbrauch vun Energie, Entkalkungsprodukter an fréizäiteger Ersatz vun Apparater.
+
+### Op d'Sanitärinstallatiounen
+
+D'Waarmaasserleitunge si besonnesch vulnerabel. Mat der Zäit reduzéiert sech den Duerchschnëtt vun de Réier duerch Kalkoflaagerungen, wat de Waasserfloss vermindert an den néidege Drock erhéicht. An extreme Fäll kënne Réier komplett verstoppt ginn, wat deier Aarbechte brauch.
+
+D'Krunn an d'Duschkäpp verléieren och hir Effizienz. Déi kleng Lächer verstopfen a kreéieren onregelméisseg an onangenehm Stréim.
+
+### Op Äre perséinleche Komfort
+
+Dat kalkhaltegt Waasser schount och Äre Kierper net:
+
+- **D'Haut**: Dat haardt Waasser dréckt d'Haut aus a kann dermatologesch Problemer wéi Ekzem oder Psoriasis verschlechtert.
+- **D'Hoer**: Si ginn trëb, brëcheg a schwéier ze kämen.
+- **D'Wäsch**: Kleedungsstécker déi an haardem Waasser gewäsch ginn, verléieren hir Wächheet an d'Faarwe verschwannen méi séier.
+
+### Op d'Haushaltsënnerhalt
+
+D'Botze gëtt méi schwéier mat kalkhaltegem Waasser. Déi wäiss Spueren op de Duschwänn, Krunn an Geschir erfuerderen d'Benotzung vun aggressive Entkalkungsprodukter an zousätzlech Effort. D'Buedzëmmeren a Kiche brauchen eng méi dacks Ënnerhalt.
+
+## D'Regelung an déi offiziell Analysen
+
+De Waassersyndikat SEBES an déi verschidde Lëtzebuerger Gemengen maachen regelméisseg Analysen vun der Waasserqualitéit. Dës Rapporten, déi fir de Public zougänglech sinn, bestätegen Joer fir Joer déi héich Kalkniveauen an eisem Waasser.
+
+Et ass wichteg ze notéieren datt d'Waasserhäert net als Qualitéitsparameter fir d'Gesondheet reglementéiert ass. Dat kalkhaltegt Waasser bleift perfekt drénkbar a geféierlech. Awer seng negativ Effekter op d'Installatiounen an den deegleche Komfort si ganz real.
+
+## Déi effektiv Léisunge géint de Kalk
+
+### De Waasserenthäerter: déi komplett Léisung
+
+D'Installatioun vun engem Waasserenthäerter stellt déi effektivst a laangliewegst Léisung duer fir de Kalkproblem ze behandelen. Dës Apparater funktionéieren duerch Ionebewiesslung: d'Kalzium- an Magnesium-Ionen déi verantwortlech fir d'Häert sinn, gi duerch Natrium-Ionen ersat.
+
+D'Virdeeler vun engem Enthäerter si vill:
+- Total Schutz vun all Ären Installatiounen
+- Beträchtlech Erspuernisser op laang Siicht
+- Verbesserte Komfort fir d'Haut an d'Hoer
+- Méi weech a méi faarweg Wäsch
+- Méi einfach Botzen
+
+### Firwat Purefy wielen?
+
+Bei Purefy si mir Spezialisten am Waassertraitement zu Lëtzebuerg zënter ville Joeren. Mir bidden Enthäerter un déi fir all Gréisste vu Stéit a fir all Bedürfnisser ugepasst sinn, vu Privatpersounen bis zu Entreprisen an Industrien.
+
+Eis Approche beinhalt:
+- Eng gratis Analyse vun der Qualitéit vun Ärem Waasser
+- Eng prezis Dimensionéierung no Ärem Verbrauch
+- Eng professionell Installatioun duerch eis zertifiéiert Techniker
+- Eng lieweg Garantie op all eis Equipementer
+- E preventive Ënnerhalt-Service
+
+## Conclusioun: elo handelen fir Äre Komfort
+
+D'Waasserhäert zu Lëtzebuerg ass eng Realitéit mat där mir mussen eens ginn. Awer wäit dervun eng Fatalitéit ze sinn, huet dëse Problem haut bewiert an zougänglech Léisungen. An e Waasserenthäertungssystem investéieren, heescht Är Wunneng ze schützen, dauerhaft Erspuernisser ze maachen an Är Liewensqualitéit am Alldag bedeitend ze verbesseren.
+
+Waart net bis de Kalk Är Apparater oder Är Sanitärinstallatioun beschiedegt. [Kontaktéiert eis haut](mailto:contact@purefy.lu) fir eng gratis Evaluatioun vun Ärer Situatioun an entdeckt wéi Purefy d'Qualitéit vun Ärem Waasser kann transforméieren.`,
+      category: "Tipps an Tricken géint de Kalk",
+      author: "Mégane vun Purefy",
+      readTime: "8 Minutten",
+      date: "28. November 2025",
+      image: waterHardnessImage,
+    },
     "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture": {
       title: "D'Virdeeler vum Osmosewaasser fir Ären Auto ze wäschen",
       content: `Wann Dir en Autobesëtzer sidd, deem säin Ausgesinn wichteg ass, wësst Dir wéi wichteg et ass, en regelméisseg ze wäschen. Awer hutt Dir scho mol drun geduecht, Osmosewaasser fir Ären Auto ze benotzen?
@@ -496,16 +803,28 @@ export default function BlogArticle() {
                 __html: article.content
                   .split('\n\n')
                   .map(paragraph => {
+                    const parseMarkdownLinks = (text: string) => {
+                      return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary hover:underline font-semibold" data-testid="link-cta-contact">$1</a>');
+                    };
+                    const parseBold = (text: string) => {
+                      return text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+                    };
+                    const parseMarkdown = (text: string) => parseBold(parseMarkdownLinks(text));
+                    
                     if (paragraph.startsWith('## ')) {
-                      return `<h2 class="text-2xl font-bold mt-12 mb-4">${paragraph.replace('## ', '')}</h2>`;
+                      return `<h2 class="text-2xl font-bold mt-12 mb-4">${parseMarkdown(paragraph.replace('## ', ''))}</h2>`;
                     }
                     if (paragraph.startsWith('### ')) {
-                      return `<h3 class="text-xl font-semibold mt-8 mb-3">${paragraph.replace('### ', '')}</h3>`;
+                      return `<h3 class="text-xl font-semibold mt-8 mb-3">${parseMarkdown(paragraph.replace('### ', ''))}</h3>`;
+                    }
+                    if (paragraph.startsWith('- ')) {
+                      const items = paragraph.split('\n').filter(line => line.startsWith('- '));
+                      return `<ul class="list-disc list-inside text-muted-foreground leading-relaxed mb-6 space-y-2">${items.map(item => `<li>${parseMarkdown(item.replace('- ', ''))}</li>`).join('')}</ul>`;
                     }
                     if (paragraph.match(/^\d+\./)) {
-                      return `<p class="text-muted-foreground leading-relaxed mb-4">${paragraph}</p>`;
+                      return `<p class="text-muted-foreground leading-relaxed mb-4">${parseMarkdown(paragraph)}</p>`;
                     }
-                    return `<p class="text-muted-foreground leading-relaxed mb-6">${paragraph}</p>`;
+                    return `<p class="text-muted-foreground leading-relaxed mb-6">${parseMarkdown(paragraph)}</p>`;
                   })
                   .join('')
               }}
