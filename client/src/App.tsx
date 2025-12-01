@@ -21,6 +21,7 @@ function Router() {
     <>
       <ScrollToTop />
       <Switch>
+        {/* French routes (default, no prefix) */}
         <Route path="/" component={Home} />
         <Route path="/entreprise" component={Entreprise} />
         <Route path="/secteurs/particuliers" component={Particuliers} />
@@ -29,6 +30,27 @@ function Router() {
         <Route path="/blog/:id" component={BlogArticle} />
         <Route path="/blog" component={Blog} />
         <Route path="/contact" component={Contact} />
+
+        {/* Portuguese routes (/pt prefix) */}
+        <Route path="/pt" component={Home} />
+        <Route path="/pt/entreprise" component={Entreprise} />
+        <Route path="/pt/secteurs/particuliers" component={Particuliers} />
+        <Route path="/pt/secteurs/entreprises" component={Entreprises} />
+        <Route path="/pt/secteurs/industries" component={Industries} />
+        <Route path="/pt/blog/:id" component={BlogArticle} />
+        <Route path="/pt/blog" component={Blog} />
+        <Route path="/pt/contact" component={Contact} />
+
+        {/* Luxembourgish routes (/lu prefix) */}
+        <Route path="/lu" component={Home} />
+        <Route path="/lu/entreprise" component={Entreprise} />
+        <Route path="/lu/secteurs/particuliers" component={Particuliers} />
+        <Route path="/lu/secteurs/entreprises" component={Entreprises} />
+        <Route path="/lu/secteurs/industries" component={Industries} />
+        <Route path="/lu/blog/:id" component={BlogArticle} />
+        <Route path="/lu/blog" component={Blog} />
+        <Route path="/lu/contact" component={Contact} />
+
         <Route component={NotFound} />
       </Switch>
     </>

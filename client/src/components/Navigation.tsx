@@ -19,13 +19,13 @@ const languages: { code: Language; label: string; flag: string }[] = [
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { t, language, setLanguage } = useTranslation();
+  const { t, language, setLanguage, localePath } = useTranslation();
 
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" data-testid="link-home">
+          <Link href={localePath("/")} data-testid="link-home">
             <div className="hover-elevate rounded-md px-2 py-1 cursor-pointer">
               <img 
                 src={purefyLogo} 
@@ -36,11 +36,11 @@ export default function Navigation() {
           </Link>
 
           <div className="hidden md:flex items-center gap-6">
-            <Link href="/" data-testid="link-nav-accueil">
+            <Link href={localePath("/")} data-testid="link-nav-accueil">
               <span className="text-sm font-medium hover-elevate px-3 py-2 rounded-md cursor-pointer">{t("nav.home")}</span>
             </Link>
             
-            <Link href="/entreprise" data-testid="link-nav-entreprise">
+            <Link href={localePath("/entreprise")} data-testid="link-nav-entreprise">
               <span className="text-sm font-medium hover-elevate px-3 py-2 rounded-md cursor-pointer">{t("nav.company")}</span>
             </Link>
 
@@ -53,24 +53,24 @@ export default function Navigation() {
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem asChild>
-                  <Link href="/secteurs/particuliers" data-testid="link-secteur-particuliers">
+                  <Link href={localePath("/secteurs/particuliers")} data-testid="link-secteur-particuliers">
                     {t("nav.residential")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/secteurs/entreprises" data-testid="link-secteur-entreprises">
+                  <Link href={localePath("/secteurs/entreprises")} data-testid="link-secteur-entreprises">
                     {t("nav.business")}
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/secteurs/industries" data-testid="link-secteur-industries">
+                  <Link href={localePath("/secteurs/industries")} data-testid="link-secteur-industries">
                     {t("nav.industrial")}
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link href="/blog" data-testid="link-nav-blog">
+            <Link href={localePath("/blog")} data-testid="link-nav-blog">
               <span className="text-sm font-medium hover-elevate px-3 py-2 rounded-md cursor-pointer">{t("nav.blog")}</span>
             </Link>
 
@@ -98,7 +98,7 @@ export default function Navigation() {
             </DropdownMenu>
 
             <Button asChild data-testid="button-devis-gratuit">
-              <Link href="/contact">{t("shared.freeQuote")}</Link>
+              <Link href={localePath("/contact")}>{t("shared.freeQuote")}</Link>
             </Button>
           </div>
 
@@ -115,22 +115,22 @@ export default function Navigation() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border bg-background" data-testid="mobile-menu">
           <div className="px-4 py-4 space-y-3">
-            <Link href="/" data-testid="link-mobile-accueil">
+            <Link href={localePath("/")} data-testid="link-mobile-accueil">
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.home")}</div>
             </Link>
-            <Link href="/entreprise" data-testid="link-mobile-entreprise">
+            <Link href={localePath("/entreprise")} data-testid="link-mobile-entreprise">
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.company")}</div>
             </Link>
-            <Link href="/secteurs/particuliers" data-testid="link-mobile-particuliers">
+            <Link href={localePath("/secteurs/particuliers")} data-testid="link-mobile-particuliers">
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.residential")}</div>
             </Link>
-            <Link href="/secteurs/entreprises" data-testid="link-mobile-entreprises">
+            <Link href={localePath("/secteurs/entreprises")} data-testid="link-mobile-entreprises">
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.business")}</div>
             </Link>
-            <Link href="/secteurs/industries" data-testid="link-mobile-industries">
+            <Link href={localePath("/secteurs/industries")} data-testid="link-mobile-industries">
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.industrial")}</div>
             </Link>
-            <Link href="/blog" data-testid="link-mobile-blog">
+            <Link href={localePath("/blog")} data-testid="link-mobile-blog">
               <div className="block px-3 py-2 rounded-md text-base font-medium hover-elevate" onClick={() => setMobileMenuOpen(false)}>{t("nav.blog")}</div>
             </Link>
             
@@ -138,7 +138,10 @@ export default function Navigation() {
               {languages.map((lang) => (
                 <button
                   key={lang.code}
-                  onClick={() => setLanguage(lang.code)}
+                  onClick={() => {
+                    setLanguage(lang.code);
+                    setMobileMenuOpen(false);
+                  }}
                   className={`flex items-center gap-1 px-3 py-1 rounded-md text-sm font-medium ${
                     language === lang.code ? "bg-primary text-primary-foreground" : "bg-muted hover-elevate"
                   }`}
@@ -150,7 +153,7 @@ export default function Navigation() {
             </div>
             
             <Button className="w-full" asChild data-testid="button-mobile-devis" onClick={() => setMobileMenuOpen(false)}>
-              <Link href="/contact">{t("shared.freeQuote")}</Link>
+              <Link href={localePath("/contact")}>{t("shared.freeQuote")}</Link>
             </Button>
           </div>
         </div>
