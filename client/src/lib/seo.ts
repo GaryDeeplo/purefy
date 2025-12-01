@@ -201,11 +201,33 @@ export const blogArticleSEO: Record<string, Record<Language, PageSEO>> = {
   },
 };
 
+const defaultSEO: Record<Language, PageSEO> = {
+  fr: {
+    title: "Purefy Luxembourg - Adoucisseurs d'eau professionnels",
+    description: "Purefy Luxembourg, expert en traitement de l'eau au Luxembourg. Adoucisseurs d'eau professionnels pour particuliers, entreprises et industries. Garantie à vie, économies jusqu'à 650€/an.",
+    keywords: "adoucisseur eau Luxembourg, traitement eau, anti-calcaire, eau douce, Purefy",
+  },
+  pt: {
+    title: "Purefy Luxemburgo - Amaciadores de água profissionais",
+    description: "Purefy Luxemburgo, especialistas em tratamento de água no Luxemburgo. Amaciadores de água profissionais para residências, empresas e indústrias. Garantia vitalícia, poupanças até 650€/ano.",
+    keywords: "amaciador água Luxemburgo, tratamento água, anti-calcário, água macia, Purefy",
+  },
+  lb: {
+    title: "Purefy Lëtzebuerg - Professionell Waasserenthäerter",
+    description: "Purefy Lëtzebuerg, Expert am Waassertraitement zu Lëtzebuerg. Professionell Waasserenthäerter fir Privatpersounen, Entreprisen an Industrien. Lieweg Garantie, Erspuernisser bis zu 650€/Joer.",
+    keywords: "Waasserenthäerter Lëtzebuerg, Waassertraitement, Anti-Kalk, weeches Waasser, Purefy",
+  },
+};
+
 export function getSiteInfo(language: Language) {
   return siteInfo[language];
 }
 
-export function getPageSEO(path: string, language: Language): PageSEO | null {
+export function getDefaultSEO(language: Language): PageSEO {
+  return defaultSEO[language];
+}
+
+export function getPageSEO(path: string, language: Language): PageSEO {
   const normalizedPath = path === "" ? "/" : path;
   
   if (pageSEO[normalizedPath]) {
@@ -219,5 +241,5 @@ export function getPageSEO(path: string, language: Language): PageSEO | null {
     }
   }
   
-  return null;
+  return defaultSEO[language];
 }

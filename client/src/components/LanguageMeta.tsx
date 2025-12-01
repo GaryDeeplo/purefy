@@ -122,56 +122,54 @@ export default function LanguageMeta() {
     const siteInfo = getSiteInfo(language);
     const pageSEO = getPageSEO(basePath, language);
 
-    if (pageSEO) {
-      document.title = pageSEO.title;
+    document.title = pageSEO.title;
 
-      const descMeta = document.createElement("meta");
-      descMeta.name = "description";
-      descMeta.content = pageSEO.description;
-      document.head.appendChild(descMeta);
-      createdElementsRef.current.push(descMeta);
+    const descMeta = document.createElement("meta");
+    descMeta.name = "description";
+    descMeta.content = pageSEO.description;
+    document.head.appendChild(descMeta);
+    createdElementsRef.current.push(descMeta);
 
-      const keywordsMeta = document.createElement("meta");
-      keywordsMeta.name = "keywords";
-      keywordsMeta.content = pageSEO.keywords;
-      document.head.appendChild(keywordsMeta);
-      createdElementsRef.current.push(keywordsMeta);
+    const keywordsMeta = document.createElement("meta");
+    keywordsMeta.name = "keywords";
+    keywordsMeta.content = pageSEO.keywords;
+    document.head.appendChild(keywordsMeta);
+    createdElementsRef.current.push(keywordsMeta);
 
-      const ogTags = [
-        { property: "og:title", content: pageSEO.title },
-        { property: "og:description", content: pageSEO.description },
-        { property: "og:url", content: `${baseUrl}${buildLocalizedPath(basePath, language)}` },
-        { property: "og:type", content: basePath.startsWith("/blog/") ? "article" : "website" },
-        { property: "og:locale", content: siteInfo.locale },
-        { property: "og:site_name", content: siteInfo.siteName },
-        { property: "og:image", content: `${baseUrl}/og-image.png` },
-        { property: "og:image:width", content: "1200" },
-        { property: "og:image:height", content: "630" },
-      ];
+    const ogTags = [
+      { property: "og:title", content: pageSEO.title },
+      { property: "og:description", content: pageSEO.description },
+      { property: "og:url", content: `${baseUrl}${buildLocalizedPath(basePath, language)}` },
+      { property: "og:type", content: basePath.startsWith("/blog/") ? "article" : "website" },
+      { property: "og:locale", content: siteInfo.locale },
+      { property: "og:site_name", content: siteInfo.siteName },
+      { property: "og:image", content: `${baseUrl}/og-image.png` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+    ];
 
-      ogTags.forEach(({ property, content }) => {
-        const meta = document.createElement("meta");
-        meta.setAttribute("property", property);
-        meta.content = content;
-        document.head.appendChild(meta);
-        createdElementsRef.current.push(meta);
-      });
+    ogTags.forEach(({ property, content }) => {
+      const meta = document.createElement("meta");
+      meta.setAttribute("property", property);
+      meta.content = content;
+      document.head.appendChild(meta);
+      createdElementsRef.current.push(meta);
+    });
 
-      const twitterTags = [
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: pageSEO.title },
-        { name: "twitter:description", content: pageSEO.description },
-        { name: "twitter:image", content: `${baseUrl}/og-image.png` },
-      ];
+    const twitterTags = [
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: pageSEO.title },
+      { name: "twitter:description", content: pageSEO.description },
+      { name: "twitter:image", content: `${baseUrl}/og-image.png` },
+    ];
 
-      twitterTags.forEach(({ name, content }) => {
-        const meta = document.createElement("meta");
-        meta.name = name;
-        meta.content = content;
-        document.head.appendChild(meta);
-        createdElementsRef.current.push(meta);
-      });
-    }
+    twitterTags.forEach(({ name, content }) => {
+      const meta = document.createElement("meta");
+      meta.name = name;
+      meta.content = content;
+      document.head.appendChild(meta);
+      createdElementsRef.current.push(meta);
+    });
 
     const jsonLdScript = document.createElement("script");
     jsonLdScript.type = "application/ld+json";
