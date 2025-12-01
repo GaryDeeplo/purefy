@@ -365,8 +365,8 @@ export default function Entreprises() {
               </Reveal>
 
               <div className="grid grid-cols-2 gap-4 sm:gap-6">
-                <Reveal delay={0.1} variants={fadeInUp}>
-                  <Card className="p-4 sm:p-6 bg-primary text-primary-foreground">
+                <Reveal delay={0.1} variants={fadeInUp} className="h-full">
+                  <Card className="p-4 sm:p-6 h-full bg-primary text-primary-foreground">
                   <div className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2">{c.stat1Value}</div>
                   <p className="text-xs sm:text-sm opacity-90">{c.stat1Label}</p>
                   <p className="text-xs mt-2 opacity-75 hidden sm:block">
@@ -374,8 +374,8 @@ export default function Entreprises() {
                   </p>
                 </Card>
                 </Reveal>
-                <Reveal delay={0.2} variants={fadeInUp}>
-                  <Card className="p-4 sm:p-6">
+                <Reveal delay={0.2} variants={fadeInUp} className="h-full">
+                  <Card className="p-4 sm:p-6 h-full">
                   <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{c.stat2Value}</div>
                   <p className="text-xs sm:text-sm text-muted-foreground">{c.stat2Label}</p>
                   <p className="text-xs mt-2 text-muted-foreground hidden sm:block">
@@ -383,8 +383,8 @@ export default function Entreprises() {
                   </p>
                 </Card>
                 </Reveal>
-                <Reveal delay={0.3} variants={fadeInUp}>
-                  <Card className="p-4 sm:p-6">
+                <Reveal delay={0.3} variants={fadeInUp} className="h-full">
+                  <Card className="p-4 sm:p-6 h-full">
                   <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{c.stat3Value}</div>
                   <p className="text-xs sm:text-sm text-muted-foreground">{c.stat3Label}</p>
                   <p className="text-xs mt-2 text-muted-foreground hidden sm:block">
@@ -392,8 +392,8 @@ export default function Entreprises() {
                   </p>
                 </Card>
                 </Reveal>
-                <Reveal delay={0.4} variants={fadeInUp}>
-                  <Card className="p-4 sm:p-6 bg-accent/30">
+                <Reveal delay={0.4} variants={fadeInUp} className="h-full">
+                  <Card className="p-4 sm:p-6 h-full bg-accent/30">
                   <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">{c.stat4Value}</div>
                   <p className="text-xs sm:text-sm text-muted-foreground">{c.stat4Label}</p>
                   <p className="text-xs mt-2 text-muted-foreground hidden sm:block">
@@ -453,8 +453,8 @@ export default function Entreprises() {
             </Reveal>
 
             <div className="grid lg:grid-cols-3 gap-8 mb-16">
-              <Reveal delay={0.1} variants={fadeInUp}>
-                <Card className="p-10 hover-elevate">
+              <Reveal delay={0.1} variants={fadeInUp} className="h-full">
+                <Card className="p-10 h-full hover-elevate">
                 <div className="mb-6">
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Building2 className="w-8 h-8 text-primary" />
@@ -473,8 +473,8 @@ export default function Entreprises() {
               </Card>
               </Reveal>
 
-              <Reveal delay={0.2} variants={fadeInUp}>
-                <Card className="p-10 hover-elevate">
+              <Reveal delay={0.2} variants={fadeInUp} className="h-full">
+                <Card className="p-10 h-full hover-elevate">
                 <div className="mb-6">
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Car className="w-8 h-8 text-primary" />
@@ -493,8 +493,8 @@ export default function Entreprises() {
               </Card>
               </Reveal>
 
-              <Reveal delay={0.3} variants={fadeInUp}>
-                <Card className="p-10 hover-elevate">
+              <Reveal delay={0.3} variants={fadeInUp} className="h-full">
+                <Card className="p-10 h-full hover-elevate">
                 <div className="mb-6">
                   <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                     <Briefcase className="w-8 h-8 text-primary" />

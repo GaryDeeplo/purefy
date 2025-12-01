@@ -165,9 +165,9 @@ export default function ExpertiseCards() {
             {expertiseItems.map((item, index) => {
             const Icon = item.icon;
             return (
-              <Reveal key={item.id} delay={index * 0.1} variants={fadeInUp}>
+              <Reveal key={item.id} delay={index * 0.1} variants={fadeInUp} className="h-full">
                 <Card
-                  className="relative overflow-hidden min-h-[400px] p-8 hover-elevate transition-all duration-300 group"
+                  className="relative overflow-hidden h-full min-h-[400px] p-8 hover-elevate transition-all duration-300 group"
                   data-testid={`card-expertise-${item.id}`}
                 >
                 <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${item.waveColor} rounded-bl-full opacity-50`} />

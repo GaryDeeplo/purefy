@@ -166,10 +166,10 @@ export default function Blog() {
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {posts.map((post, index) => (
-                <Reveal key={post.id} delay={index * 0.1} variants={fadeInUp}>
+                <Reveal key={post.id} delay={index * 0.1} variants={fadeInUp} className="h-full">
                   <Card 
                   key={post.id} 
-                  className="overflow-hidden hover-elevate transition-all duration-300 group"
+                  className="overflow-hidden h-full flex flex-col hover-elevate transition-all duration-300 group"
                   data-testid={`card-blog-${post.id}`}
                 >
                   {post.image && (

@@ -173,8 +173,8 @@ export default function Industries() {
             </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <Reveal delay={0.1} variants={fadeInUp}>
-                <Card className="p-8">
+              <Reveal delay={0.1} variants={fadeInUp} className="h-full">
+                <Card className="p-8 h-full">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Factory className="w-7 h-7 text-primary" />
                 </div>
@@ -185,8 +185,8 @@ export default function Industries() {
               </Card>
               </Reveal>
 
-              <Reveal delay={0.2} variants={fadeInUp}>
-                <Card className="p-8">
+              <Reveal delay={0.2} variants={fadeInUp} className="h-full">
+                <Card className="p-8 h-full">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Zap className="w-7 h-7 text-primary" />
                 </div>
@@ -197,8 +197,8 @@ export default function Industries() {
               </Card>
               </Reveal>
 
-              <Reveal delay={0.3} variants={fadeInUp}>
-                <Card className="p-8">
+              <Reveal delay={0.3} variants={fadeInUp} className="h-full">
+                <Card className="p-8 h-full">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Settings className="w-7 h-7 text-primary" />
                 </div>
@@ -209,8 +209,8 @@ export default function Industries() {
               </Card>
               </Reveal>
 
-              <Reveal delay={0.4} variants={fadeInUp}>
-                <Card className="p-8">
+              <Reveal delay={0.4} variants={fadeInUp} className="h-full">
+                <Card className="p-8 h-full">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <BarChart className="w-7 h-7 text-primary" />
                 </div>
@@ -221,8 +221,8 @@ export default function Industries() {
               </Card>
               </Reveal>
 
-              <Reveal delay={0.5} variants={fadeInUp}>
-                <Card className="p-8">
+              <Reveal delay={0.5} variants={fadeInUp} className="h-full">
+                <Card className="p-8 h-full">
                 <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
                   <Clock className="w-7 h-7 text-primary" />
                 </div>
@@ -233,8 +233,8 @@ export default function Industries() {
               </Card>
               </Reveal>
 
-              <Reveal delay={0.6} variants={fadeInUp}>
-                <Card className="p-8 bg-primary text-primary-foreground">
+              <Reveal delay={0.6} variants={fadeInUp} className="h-full">
+                <Card className="p-8 h-full bg-primary text-primary-foreground">
                 <div className="w-14 h-14 rounded-lg bg-white/20 flex items-center justify-center mb-6">
                   <Shield className="w-7 h-7" />
                 </div>

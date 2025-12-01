@@ -171,9 +171,9 @@ export default function ValuesGrid() {
             {values.map((value, index) => {
             const Icon = value.icon;
             return (
-              <Reveal key={value.id} delay={index * 0.1} variants={fadeInUp}>
+              <Reveal key={value.id} delay={index * 0.1} variants={fadeInUp} className="h-full">
                 <Card 
-                  className="p-8 hover-elevate transition-all duration-300"
+                  className="p-8 h-full hover-elevate transition-all duration-300"
                   data-testid={`card-value-${value.id}`}
                 >
                 <div className="mb-6">
