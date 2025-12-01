@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { TranslationProvider } from "@/lib/i18n";
 import { translations } from "@/locales";
 import ScrollToTop from "@/components/ScrollToTop";
+import LanguageMeta from "@/components/LanguageMeta";
 import Home from "@/pages/Home";
 import Entreprise from "@/pages/Entreprise";
 import Particuliers from "@/pages/Particuliers";
@@ -20,6 +21,7 @@ function Router() {
   return (
     <>
       <ScrollToTop />
+      <LanguageMeta />
       <Switch>
         {/* French routes (default, no prefix) */}
         <Route path="/" component={Home} />
