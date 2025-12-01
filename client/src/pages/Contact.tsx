@@ -52,7 +52,7 @@ export default function Contact() {
       `Message:\n${data.message}`
     );
     
-    window.location.href = `mailto:contact@purefy.eu?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:contact@purefy.lu?subject=${subject}&body=${body}`;
     
     toast({
       title: "Client email ouvert",
@@ -96,11 +96,11 @@ export default function Contact() {
                         <div>
                           <h3 className="font-semibold mb-1">Email</h3>
                           <a 
-                            href="mailto:contact@purefy.eu" 
+                            href="mailto:contact@purefy.lu" 
                             className="text-muted-foreground hover:text-primary transition-colors"
                             data-testid="link-contact-email"
                           >
-                            contact@purefy.eu
+                            contact@purefy.lu
                           </a>
                         </div>
                       </div>

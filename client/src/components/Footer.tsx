@@ -92,11 +92,11 @@ export default function Footer() {
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
                 <a 
-                  href="mailto:contact@purefy.eu" 
+                  href="mailto:contact@purefy.lu" 
                   className="hover:text-primary transition-colors"
                   data-testid="link-footer-email"
                 >
-                  contact@purefy.eu
+                  contact@purefy.lu
                 </a>
               </li>
               <li className="flex items-start gap-2">

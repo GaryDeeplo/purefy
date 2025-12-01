@@ -68,7 +68,7 @@ export default function QuoteForm() {
       `Message:\n${data.message || "Aucun message additionnel"}`
     );
     
-    window.location.href = `mailto:contact@purefy.eu?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:contact@purefy.lu?subject=${subject}&body=${body}`;
     
     toast({
       title: "Client email ouvert",
@@ -248,8 +248,8 @@ export default function QuoteForm() {
                 <a href="tel:+35243915045" className="block hover:opacity-80 transition-opacity">
                   +352 43 91 50 45
                 </a>
-                <a href="mailto:contact@purefy.eu" className="block hover:opacity-80 transition-opacity">
-                  contact@purefy.eu
+                <a href="mailto:contact@purefy.lu" className="block hover:opacity-80 transition-opacity">
+                  contact@purefy.lu
                 </a>
               </div>
             </Card>
