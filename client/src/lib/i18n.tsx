@@ -32,12 +32,14 @@ interface TranslationProviderProps {
   translations: Record<Language, Record<string, unknown>>;
 }
 
+const SUPPORTED_LANGUAGES: Language[] = ["fr", "pt", "lb"];
+
 export function TranslationProvider({ children, translations }: TranslationProviderProps) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored === "fr" || stored === "pt") {
-        return stored;
+      if (stored && SUPPORTED_LANGUAGES.includes(stored as Language)) {
+        return stored as Language;
       }
     }
     return "fr";

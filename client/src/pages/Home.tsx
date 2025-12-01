@@ -38,6 +38,17 @@ const homeContent: Record<Language, {
       button: "Obter o meu orçamento gratuito",
     },
   },
+  lb: {
+    partners: {
+      title: "Si vertrauen eis",
+      subtitle: "Vill renomméiert Betriber zu Lëtzebuerg a Belsch vertrauen op Purefy fir hir Waasserbehandlung",
+    },
+    cta: {
+      title: "Prett fir d'Qualitéit vun Ärem Waasser ze verbesseren?",
+      description: "Kontaktéiert eis Purefy Lëtzebuerg Experten fir eng gratis Analyse vun Ärem Waasser an e personaliséierten Devis ouni Verpflichtung. Eis Equipe begleet Iech op all Etapp vun Ärem Projet.",
+      button: "Mäi gratis Devis kréien",
+    },
+  },
 };
 
 export default function Home() {

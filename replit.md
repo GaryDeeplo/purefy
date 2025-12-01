@@ -57,12 +57,14 @@ The development environment leverages Vite with HMR for efficient development. T
 - **Intersection Observer API:** Native browser API for viewport detection (used by Reveal component).
 
 ### Internationalization (i18n)
-The site supports both French (fr) and Portuguese (pt) languages with a custom translation system:
+The site supports three languages - French (fr), Portuguese (pt), and Luxembourgish (lb) - with a custom translation system:
 - **TranslationProvider:** React Context provider wrapping the entire app in `client/src/lib/i18n.tsx`
 - **useTranslation hook:** Provides `{ language, setLanguage, t }` for components
 - **Language persistence:** User preference stored in localStorage under key `purefy-language`
-- **Language switcher:** Dropdown in Navigation component with FR/PT options and flag icons
-- **Translation pattern:** Each component defines a `pageContent` object with `fr` and `pt` translations
+- **Language switcher:** Dropdown in Navigation component with FR/PT/LB options and flag icons
+- **Translation files:** Located in `client/src/locales/` (fr.ts, pt.ts, lb.ts) with organized namespace structure
+- **Translation pattern:** Each component defines a `pageContent` or `content` object with `fr`, `pt`, and `lb` translations
+- **Supported languages:** French (default), Portuguese (European), Luxembourgish (Lëtzebuergesch)
 
 ### Date & Time
 - **date-fns:** Lightweight date manipulation library.

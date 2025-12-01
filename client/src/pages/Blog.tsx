@@ -32,6 +32,13 @@ const pageContent: Record<Language, {
     category: "Dicas e truques contra o calcário",
     minutes: "minutos",
   },
+  lb: {
+    title: "Purefy Blog",
+    subtitle: "Eis bescht Ressourcen fir Ären Alldag ze verbesseren an alles iwwer Waasserbehandlung ze wëssen.",
+    readArticle: "Artikel liesen →",
+    category: "Tipps an Tricken géint de Kalk",
+    minutes: "Minutten",
+  },
 };
 
 const blogPosts: Record<Language, Array<{
@@ -98,6 +105,35 @@ const blogPosts: Record<Language, Array<{
       author: "Mégane de Purefy",
       readTime: "3 minutos",
       date: "22 agosto 2025",
+      image: cookingWaterImage,
+    },
+  ],
+  lb: [
+    {
+      id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
+      title: "D'Virdeeler vum Osmosewaasser fir Ären Auto ze wäschen",
+      excerpt: "Wann Dir en Autobesëtzer sidd, deem säin Ausgesinn wichteg ass, wësst Dir wéi wichteg et ass, en regelméisseg ze wäschen. Awer hutt Dir scho mol drun geduecht, Osmosewaasser fir Ären Auto ze benotzen?",
+      author: "Mégane vun Purefy",
+      readTime: "3 Minutten",
+      date: "14. Oktober 2025",
+      image: blogImage,
+    },
+    {
+      id: "comment-ameliorer-le-gout-de-leau-du-robinet",
+      title: "Eis Tipps fir de Goût vum Krunn-Waasser ze verbesseren",
+      excerpt: "D'Krunn-Waasser kann heiansdo en onangenehme Goût hunn, deen den deegleche Konsum stéiert. Entdeckt eis Léisunge fir d'Qualitéit vun Ärem Waasser ze verbesseren.",
+      author: "Mégane vun Purefy",
+      readTime: "2 Minutten",
+      date: "5. September 2025",
+      image: tapWaterImage,
+    },
+    {
+      id: "peut-on-cuisiner-avec-de-leau-adoucie",
+      title: "Wat Dir wësse musst ier Dir mat enthäertem Waasser kacht",
+      excerpt: "Vill Leit zécken, enthäert Waasser an der Kichen ze benotzen. Awer kann ee wierklech mat enthäertem Waasser kachen? Fannt d'Äntwert op dës Fro an eisem Artikel.",
+      author: "Mégane vun Purefy",
+      readTime: "3 Minutten",
+      date: "22. August 2025",
       image: cookingWaterImage,
     },
   ],
