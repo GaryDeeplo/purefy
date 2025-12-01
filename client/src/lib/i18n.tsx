@@ -1,4 +1,6 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { useLocation } from "wouter";
+import { detectLanguageFromPath, buildLocalizedPath, getCurrentLogicalPath } from "./languageRouting";
 
 export type Language = "fr" | "pt" | "lb";
 
@@ -6,11 +8,10 @@ interface TranslationContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string) => string;
+  localePath: (path: string) => string;
 }
 
 const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
-
-const STORAGE_KEY = "purefy-language";
 
 function getNestedValue(obj: Record<string, unknown>, path: string): string {
   const keys = path.split(".");
@@ -32,39 +33,48 @@ interface TranslationProviderProps {
   translations: Record<Language, Record<string, unknown>>;
 }
 
-const SUPPORTED_LANGUAGES: Language[] = ["fr", "pt", "lb"];
-
 export function TranslationProvider({ children, translations }: TranslationProviderProps) {
+  const [location, setLocation] = useLocation();
+  
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored && SUPPORTED_LANGUAGES.includes(stored as Language)) {
-        return stored as Language;
-      }
+      return detectLanguageFromPath(window.location.pathname);
     }
     return "fr";
   });
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, language);
-    document.documentElement.lang = language;
-  }, [language]);
+    const detectedLang = detectLanguageFromPath(location);
+    if (detectedLang !== language) {
+      setLanguageState(detectedLang);
+    }
+    document.documentElement.lang = detectedLang === "lb" ? "lb" : detectedLang;
+  }, [location]);
 
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-  };
+  const setLanguage = useCallback((lang: Language) => {
+    if (lang !== language) {
+      const currentLogicalPath = getCurrentLogicalPath();
+      const newPath = buildLocalizedPath(currentLogicalPath, lang);
+      setLanguageState(lang);
+      setLocation(newPath);
+    }
+  }, [language, setLocation]);
 
-  const t = (key: string): string => {
+  const t = useCallback((key: string): string => {
     const translation = getNestedValue(translations[language] as Record<string, unknown>, key);
     if (translation === key) {
       const fallback = getNestedValue(translations.fr as Record<string, unknown>, key);
       return fallback;
     }
     return translation;
-  };
+  }, [language, translations]);
+
+  const localePath = useCallback((path: string): string => {
+    return buildLocalizedPath(path, language);
+  }, [language]);
 
   return (
-    <TranslationContext.Provider value={{ language, setLanguage, t }}>
+    <TranslationContext.Provider value={{ language, setLanguage, t, localePath }}>
       {children}
     </TranslationContext.Provider>
   );
