@@ -165,7 +165,75 @@ export const blogArticleSEO: Record<string, Record<Language, PageSEO>> = {
       keywords: "Waasserhäert Lëtzebuerg, Kalk Lëtzebuerg, haardt Waasser, Kaart Waasserhäert, Kalkproblemer, Enthäerter Lëtzebuerg, SEBES, Waasserqualitéit",
     },
   },
+  "situacao-dureza-agua-luxemburgo": {
+    fr: {
+      title: "État des lieux de la dureté de l'eau au Luxembourg | Analyse complète | Blog Purefy",
+      description: "Découvrez la situation actuelle de la dureté de l'eau au Luxembourg par région. Analyse des niveaux de calcaire, impacts sur votre quotidien et solutions efficaces. Guide complet Purefy.",
+      keywords: "dureté eau Luxembourg, calcaire Luxembourg, eau dure, carte dureté eau, problèmes calcaire, adoucisseur Luxembourg, SEBES, qualité eau",
+    },
+    pt: {
+      title: "Situação da dureza da água no Luxemburgo | Análise completa | Blog Purefy",
+      description: "Descubra a situação atual da dureza da água no Luxemburgo por região. Análise dos níveis de calcário, impactos no seu dia a dia e soluções eficazes. Guia completo Purefy.",
+      keywords: "dureza água Luxemburgo, calcário Luxemburgo, água dura, mapa dureza água, problemas calcário, amaciador Luxemburgo, SEBES, qualidade água",
+    },
+    lb: {
+      title: "Standbild vun der Waasserhäert zu Lëtzebuerg | Komplett Analyse | Purefy Blog",
+      description: "Entdeckt déi aktuell Situatioun vun der Waasserhäert zu Lëtzebuerg no Regioun. Analyse vun de Kalkniveauen, Auswierkungen op Ären Alldag a wierksam Léisungen. Komplett Purefy Guide.",
+      keywords: "Waasserhäert Lëtzebuerg, Kalk Lëtzebuerg, haardt Waasser, Kaart Waasserhäert, Kalkproblemer, Enthäerter Lëtzebuerg, SEBES, Waasserqualitéit",
+    },
+  },
+  "standbild-waasserhaert-letzebuerg": {
+    fr: {
+      title: "État des lieux de la dureté de l'eau au Luxembourg | Analyse complète | Blog Purefy",
+      description: "Découvrez la situation actuelle de la dureté de l'eau au Luxembourg par région. Analyse des niveaux de calcaire, impacts sur votre quotidien et solutions efficaces. Guide complet Purefy.",
+      keywords: "dureté eau Luxembourg, calcaire Luxembourg, eau dure, carte dureté eau, problèmes calcaire, adoucisseur Luxembourg, SEBES, qualité eau",
+    },
+    pt: {
+      title: "Situação da dureza da água no Luxemburgo | Análise completa | Blog Purefy",
+      description: "Descubra a situação atual da dureza da água no Luxemburgo por região. Análise dos níveis de calcário, impactos no seu dia a dia e soluções eficazes. Guia completo Purefy.",
+      keywords: "dureza água Luxemburgo, calcário Luxemburgo, água dura, mapa dureza água, problemas calcário, amaciador Luxemburgo, SEBES, qualidade água",
+    },
+    lb: {
+      title: "Standbild vun der Waasserhäert zu Lëtzebuerg | Komplett Analyse | Purefy Blog",
+      description: "Entdeckt déi aktuell Situatioun vun der Waasserhäert zu Lëtzebuerg no Regioun. Analyse vun de Kalkniveauen, Auswierkungen op Ären Alldag a wierksam Léisungen. Komplett Purefy Guide.",
+      keywords: "Waasserhäert Lëtzebuerg, Kalk Lëtzebuerg, haardt Waasser, Kaart Waasserhäert, Kalkproblemer, Enthäerter Lëtzebuerg, SEBES, Waasserqualitéit",
+    },
+  },
   "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture": {
+    fr: {
+      title: "Laver sa voiture à l'eau osmosée : avantages et conseils | Blog Purefy",
+      description: "Découvrez comment utiliser l'eau osmosée pour laver votre voiture sans traces de calcaire. Conseils d'experts Purefy pour un résultat professionnel à domicile.",
+      keywords: "eau osmosée voiture, lavage auto sans traces, eau pure lavage, calcaire carrosserie, conseils lavage voiture",
+    },
+    pt: {
+      title: "Lavar o carro com água osmótica: vantagens e dicas | Blog Purefy",
+      description: "Descubra como utilizar água osmótica para lavar o seu carro sem marcas de calcário. Dicas de especialistas Purefy para um resultado profissional em casa.",
+      keywords: "água osmótica carro, lavagem auto sem marcas, água pura lavagem, calcário carroçaria, dicas lavagem carro",
+    },
+    lb: {
+      title: "Auto mat Osmosewaasser wäschen: Virdeeler an Tipps | Purefy Blog",
+      description: "Entdeckt wéi Dir Osmosewaasser benotze kënnt fir Ären Auto ouni Kalkspueren ze wäschen. Purefy Expert Tipps fir e professionellt Resultat doheem.",
+      keywords: "Osmosewaasser Auto, Autowäsch ouni Spueren, rent Waasser Wäsch, Kalk Karosserie, Tipps Autowäsch",
+    },
+  },
+  "beneficios-agua-osmotica-lavar-carro": {
+    fr: {
+      title: "Laver sa voiture à l'eau osmosée : avantages et conseils | Blog Purefy",
+      description: "Découvrez comment utiliser l'eau osmosée pour laver votre voiture sans traces de calcaire. Conseils d'experts Purefy pour un résultat professionnel à domicile.",
+      keywords: "eau osmosée voiture, lavage auto sans traces, eau pure lavage, calcaire carrosserie, conseils lavage voiture",
+    },
+    pt: {
+      title: "Lavar o carro com água osmótica: vantagens e dicas | Blog Purefy",
+      description: "Descubra como utilizar água osmótica para lavar o seu carro sem marcas de calcário. Dicas de especialistas Purefy para um resultado profissional em casa.",
+      keywords: "água osmótica carro, lavagem auto sem marcas, água pura lavagem, calcário carroçaria, dicas lavagem carro",
+    },
+    lb: {
+      title: "Auto mat Osmosewaasser wäschen: Virdeeler an Tipps | Purefy Blog",
+      description: "Entdeckt wéi Dir Osmosewaasser benotze kënnt fir Ären Auto ouni Kalkspueren ze wäschen. Purefy Expert Tipps fir e professionellt Resultat doheem.",
+      keywords: "Osmosewaasser Auto, Autowäsch ouni Spueren, rent Waasser Wäsch, Kalk Karosserie, Tipps Autowäsch",
+    },
+  },
+  "virdeeler-osmosewaasser-auto-waschen": {
     fr: {
       title: "Laver sa voiture à l'eau osmosée : avantages et conseils | Blog Purefy",
       description: "Découvrez comment utiliser l'eau osmosée pour laver votre voiture sans traces de calcaire. Conseils d'experts Purefy pour un résultat professionnel à domicile.",
@@ -199,7 +267,75 @@ export const blogArticleSEO: Record<string, Record<Language, PageSEO>> = {
       keywords: "Goût Krunn-Waasser, Waasser verbesseren, Waasser schlechte Goût, Chlor Waasser, Waasserfilter, Enthäerter Goût",
     },
   },
+  "dicas-melhorar-sabor-agua-torneira": {
+    fr: {
+      title: "Améliorer le goût de l'eau du robinet : 4 solutions efficaces | Blog Purefy",
+      description: "L'eau du robinet a mauvais goût ? Découvrez nos 4 astuces pour améliorer la qualité et le goût de votre eau. Solutions Purefy pour une eau pure et agréable.",
+      keywords: "goût eau robinet, améliorer eau, eau mauvais goût, chlore eau, filtre eau, adoucisseur goût",
+    },
+    pt: {
+      title: "Melhorar o sabor da água da torneira: 4 soluções eficazes | Blog Purefy",
+      description: "A água da torneira tem mau sabor? Descubra as nossas 4 dicas para melhorar a qualidade e o sabor da sua água. Soluções Purefy para uma água pura e agradável.",
+      keywords: "sabor água torneira, melhorar água, água mau sabor, cloro água, filtro água, amaciador sabor",
+    },
+    lb: {
+      title: "De Goût vum Krunn-Waasser verbesseren: 4 effizient Léisungen | Purefy Blog",
+      description: "Huet d'Krunn-Waasser e schlechte Goût? Entdeckt eis 4 Tipps fir d'Qualitéit an de Goût vun Ärem Waasser ze verbesseren. Purefy Léisunge fir rent an agreabelt Waasser.",
+      keywords: "Goût Krunn-Waasser, Waasser verbesseren, Waasser schlechte Goût, Chlor Waasser, Waasserfilter, Enthäerter Goût",
+    },
+  },
+  "tipps-krunn-waasser-goût-verbesseren": {
+    fr: {
+      title: "Améliorer le goût de l'eau du robinet : 4 solutions efficaces | Blog Purefy",
+      description: "L'eau du robinet a mauvais goût ? Découvrez nos 4 astuces pour améliorer la qualité et le goût de votre eau. Solutions Purefy pour une eau pure et agréable.",
+      keywords: "goût eau robinet, améliorer eau, eau mauvais goût, chlore eau, filtre eau, adoucisseur goût",
+    },
+    pt: {
+      title: "Melhorar o sabor da água da torneira: 4 soluções eficazes | Blog Purefy",
+      description: "A água da torneira tem mau sabor? Descubra as nossas 4 dicas para melhorar a qualidade e o sabor da sua água. Soluções Purefy para uma água pura e agradável.",
+      keywords: "sabor água torneira, melhorar água, água mau sabor, cloro água, filtro água, amaciador sabor",
+    },
+    lb: {
+      title: "De Goût vum Krunn-Waasser verbesseren: 4 effizient Léisungen | Purefy Blog",
+      description: "Huet d'Krunn-Waasser e schlechte Goût? Entdeckt eis 4 Tipps fir d'Qualitéit an de Goût vun Ärem Waasser ze verbesseren. Purefy Léisunge fir rent an agreabelt Waasser.",
+      keywords: "Goût Krunn-Waasser, Waasser verbesseren, Waasser schlechte Goût, Chlor Waasser, Waasserfilter, Enthäerter Goût",
+    },
+  },
   "peut-on-cuisiner-avec-de-leau-adoucie": {
+    fr: {
+      title: "Cuisiner avec de l'eau adoucie : ce qu'il faut savoir | Blog Purefy",
+      description: "Est-il sûr de cuisiner avec de l'eau adoucie ? Découvrez les avantages et considérations pour utiliser l'eau adoucie en cuisine. Conseils d'experts Purefy.",
+      keywords: "cuisiner eau adoucie, eau douce cuisine, sodium eau, café eau douce, thé eau adoucie, qualité cuisson",
+    },
+    pt: {
+      title: "Cozinhar com água amaciada: o que precisa saber | Blog Purefy",
+      description: "É seguro cozinhar com água amaciada? Descubra as vantagens e considerações para utilizar água amaciada na cozinha. Dicas de especialistas Purefy.",
+      keywords: "cozinhar água amaciada, água macia cozinha, sódio água, café água macia, chá água amaciada, qualidade cozedura",
+    },
+    lb: {
+      title: "Mat enthäertem Waasser kachen: wat Dir wësse musst | Purefy Blog",
+      description: "Ass et sécher mat enthäertem Waasser ze kachen? Entdeckt d'Virdeeler an d'Considératiounen fir enthäert Waasser an der Kichen ze benotzen. Purefy Expert Tipps.",
+      keywords: "kachen enthäert Waasser, weeches Waasser Kichen, Natrium Waasser, Kaffi weeches Waasser, Téi enthäert Waasser, Kach Qualitéit",
+    },
+  },
+  "cozinhar-agua-amaciada": {
+    fr: {
+      title: "Cuisiner avec de l'eau adoucie : ce qu'il faut savoir | Blog Purefy",
+      description: "Est-il sûr de cuisiner avec de l'eau adoucie ? Découvrez les avantages et considérations pour utiliser l'eau adoucie en cuisine. Conseils d'experts Purefy.",
+      keywords: "cuisiner eau adoucie, eau douce cuisine, sodium eau, café eau douce, thé eau adoucie, qualité cuisson",
+    },
+    pt: {
+      title: "Cozinhar com água amaciada: o que precisa saber | Blog Purefy",
+      description: "É seguro cozinhar com água amaciada? Descubra as vantagens e considerações para utilizar água amaciada na cozinha. Dicas de especialistas Purefy.",
+      keywords: "cozinhar água amaciada, água macia cozinha, sódio água, café água macia, chá água amaciada, qualidade cozedura",
+    },
+    lb: {
+      title: "Mat enthäertem Waasser kachen: wat Dir wësse musst | Purefy Blog",
+      description: "Ass et sécher mat enthäertem Waasser ze kachen? Entdeckt d'Virdeeler an d'Considératiounen fir enthäert Waasser an der Kichen ze benotzen. Purefy Expert Tipps.",
+      keywords: "kachen enthäert Waasser, weeches Waasser Kichen, Natrium Waasser, Kaffi weeches Waasser, Téi enthäert Waasser, Kach Qualitéit",
+    },
+  },
+  "kachen-mat-enthaertem-waasser": {
     fr: {
       title: "Cuisiner avec de l'eau adoucie : ce qu'il faut savoir | Blog Purefy",
       description: "Est-il sûr de cuisiner avec de l'eau adoucie ? Découvrez les avantages et considérations pour utiliser l'eau adoucie en cuisine. Conseils d'experts Purefy.",
@@ -251,8 +387,16 @@ export function getPageSEO(path: string, language: Language): PageSEO {
     return pageSEO[normalizedPath][language];
   }
   
-  if (normalizedPath.startsWith("/blog/")) {
-    const articleId = normalizedPath.replace("/blog/", "");
+  const stripLanguagePrefix = (p: string): string => {
+    if (p.startsWith("/pt/")) return p.replace("/pt", "");
+    if (p.startsWith("/lu/")) return p.replace("/lu", "");
+    return p;
+  };
+  
+  const pathWithoutLang = stripLanguagePrefix(normalizedPath);
+  
+  if (pathWithoutLang.startsWith("/blog/")) {
+    const articleId = pathWithoutLang.replace("/blog/", "");
     if (blogArticleSEO[articleId]) {
       return blogArticleSEO[articleId][language];
     }

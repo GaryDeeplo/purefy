@@ -104,7 +104,7 @@ All pages use Wouter for client-side routing with language-specific URL prefixes
 - `/secteurs/entreprises` - Business customers page
 - `/secteurs/industries` - Industrial customers page
 - `/blog` - Blog listing page
-- `/blog/:id` - Individual blog article pages
+- `/blog/:id` - Individual blog article pages (French slugs)
 - `/contact` - Contact form page
 
 ### Portuguese Routes (/pt prefix)
@@ -114,7 +114,7 @@ All pages use Wouter for client-side routing with language-specific URL prefixes
 - `/pt/secteurs/entreprises` - Business customers page
 - `/pt/secteurs/industries` - Industrial customers page
 - `/pt/blog` - Blog listing page
-- `/pt/blog/:id` - Individual blog article pages
+- `/pt/blog/:id` - Individual blog article pages (Portuguese slugs)
 - `/pt/contact` - Contact form page
 
 ### Luxembourgish Routes (/lu prefix)
@@ -124,7 +124,26 @@ All pages use Wouter for client-side routing with language-specific URL prefixes
 - `/lu/secteurs/entreprises` - Business customers page
 - `/lu/secteurs/industries` - Industrial customers page
 - `/lu/blog` - Blog listing page
-- `/lu/blog/:id` - Individual blog article pages
+- `/lu/blog/:id` - Individual blog article pages (Luxembourgish slugs)
 - `/lu/contact` - Contact form page
+
+### Blog Article URL Slugs (Translated per Language)
+Blog articles have fully translated URL slugs for each language:
+- **Water Hardness Article:**
+  - FR: `/blog/etat-des-lieux-durete-eau-luxembourg`
+  - PT: `/pt/blog/situacao-dureza-agua-luxemburgo`
+  - LB: `/lu/blog/standbild-waasserhaert-letzebuerg`
+- **Osmosis Water Car Wash:**
+  - FR: `/blog/utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture`
+  - PT: `/pt/blog/beneficios-agua-osmotica-lavar-carro`
+  - LB: `/lu/blog/virdeeler-osmosewaasser-auto-waschen`
+- **Tap Water Taste:**
+  - FR: `/blog/comment-ameliorer-le-gout-de-leau-du-robinet`
+  - PT: `/pt/blog/dicas-melhorar-sabor-agua-torneira`
+  - LB: `/lu/blog/tipps-krunn-waasser-goût-verbesseren`
+- **Cooking with Softened Water:**
+  - FR: `/blog/peut-on-cuisiner-avec-de-leau-adoucie`
+  - PT: `/pt/blog/cozinhar-agua-amaciada`
+  - LB: `/lu/blog/kachen-mat-enthaertem-waasser`
 
 Note: Sector pages use the `/secteurs/` prefix by design for better site information architecture. The internal language code 'lb' maps to 'lu' in URLs.

@@ -92,7 +92,7 @@ const blogPosts: Record<Language, Array<{
   ],
   pt: [
     {
-      id: "etat-des-lieux-durete-eau-luxembourg",
+      id: "situacao-dureza-agua-luxemburgo",
       title: "Situação da dureza da água no Luxemburgo",
       excerpt: "Descubra a situação atual da dureza da água nas diferentes regiões do Luxemburgo. Análise completa dos níveis de calcário, impactos no seu dia a dia e soluções eficazes para proteger a sua casa.",
       author: "Mégane de Purefy",
@@ -101,7 +101,7 @@ const blogPosts: Record<Language, Array<{
       image: waterHardnessImage,
     },
     {
-      id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
+      id: "beneficios-agua-osmotica-lavar-carro",
       title: "Utilizar os benefícios da água osmótica para lavar o carro",
       excerpt: "Se é proprietário de um carro e se preocupa com a sua aparência, sabe o quão importante é lavá-lo regularmente. Mas já considerou utilizar água osmótica para lavar o seu carro?",
       author: "Mégane de Purefy",
@@ -110,7 +110,7 @@ const blogPosts: Record<Language, Array<{
       image: blogImage,
     },
     {
-      id: "comment-ameliorer-le-gout-de-leau-du-robinet",
+      id: "dicas-melhorar-sabor-agua-torneira",
       title: "As nossas dicas para melhorar o sabor da água da torneira",
       excerpt: "A água da torneira pode por vezes ter um sabor desagradável que dificulta o consumo diário. Descubra as nossas soluções para melhorar a qualidade da sua água.",
       author: "Mégane de Purefy",
@@ -119,7 +119,7 @@ const blogPosts: Record<Language, Array<{
       image: tapWaterImage,
     },
     {
-      id: "peut-on-cuisiner-avec-de-leau-adoucie",
+      id: "cozinhar-agua-amaciada",
       title: "O que saber antes de cozinhar com água amaciada",
       excerpt: "Muitas pessoas hesitam em utilizar água amaciada na cozinha. Mas pode-se realmente cozinhar com água amaciada? Encontre a resposta a esta pergunta no nosso artigo dedicado.",
       author: "Mégane de Purefy",
@@ -130,7 +130,7 @@ const blogPosts: Record<Language, Array<{
   ],
   lb: [
     {
-      id: "etat-des-lieux-durete-eau-luxembourg",
+      id: "standbild-waasserhaert-letzebuerg",
       title: "Standbild vun der Waasserhäert zu Lëtzebuerg",
       excerpt: "Entdeckt déi aktuell Situatioun vun der Waasserhäert an de verschiddene Regioune vu Lëtzebuerg. Komplett Analyse vun de Kalkniveauen, Auswierkungen op Ären Alldag a wierksam Léisunge fir Äert Doheem ze schützen.",
       author: "Mégane vun Purefy",
@@ -139,7 +139,7 @@ const blogPosts: Record<Language, Array<{
       image: waterHardnessImage,
     },
     {
-      id: "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture",
+      id: "virdeeler-osmosewaasser-auto-waschen",
       title: "D'Virdeeler vum Osmosewaasser fir Ären Auto ze wäschen",
       excerpt: "Wann Dir en Autobesëtzer sidd, deem säin Ausgesinn wichteg ass, wësst Dir wéi wichteg et ass, en regelméisseg ze wäschen. Awer hutt Dir scho mol drun geduecht, Osmosewaasser fir Ären Auto ze benotzen?",
       author: "Mégane vun Purefy",
@@ -148,7 +148,7 @@ const blogPosts: Record<Language, Array<{
       image: blogImage,
     },
     {
-      id: "comment-ameliorer-le-gout-de-leau-du-robinet",
+      id: "tipps-krunn-waasser-goût-verbesseren",
       title: "Eis Tipps fir de Goût vum Krunn-Waasser ze verbesseren",
       excerpt: "D'Krunn-Waasser kann heiansdo en onangenehme Goût hunn, deen den deegleche Konsum stéiert. Entdeckt eis Léisunge fir d'Qualitéit vun Ärem Waasser ze verbesseren.",
       author: "Mégane vun Purefy",
@@ -157,7 +157,7 @@ const blogPosts: Record<Language, Array<{
       image: tapWaterImage,
     },
     {
-      id: "peut-on-cuisiner-avec-de-leau-adoucie",
+      id: "kachen-mat-enthaertem-waasser",
       title: "Wat Dir wësse musst ier Dir mat enthäertem Waasser kacht",
       excerpt: "Vill Leit zécken, enthäert Waasser an der Kichen ze benotzen. Awer kann ee wierklech mat enthäertem Waasser kachen? Fannt d'Äntwert op dës Fro an eisem Artikel.",
       author: "Mégane vun Purefy",

@@ -23,9 +23,21 @@ type ArticleData = {
   image?: string;
 };
 
-type ArticleId = "etat-des-lieux-durete-eau-luxembourg" | "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture" | "comment-ameliorer-le-gout-de-leau-du-robinet" | "peut-on-cuisiner-avec-de-leau-adoucie";
+type ArticleId = 
+  | "etat-des-lieux-durete-eau-luxembourg" 
+  | "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture" 
+  | "comment-ameliorer-le-gout-de-leau-du-robinet" 
+  | "peut-on-cuisiner-avec-de-leau-adoucie"
+  | "situacao-dureza-agua-luxemburgo"
+  | "beneficios-agua-osmotica-lavar-carro"
+  | "dicas-melhorar-sabor-agua-torneira"
+  | "cozinhar-agua-amaciada"
+  | "standbild-waasserhaert-letzebuerg"
+  | "virdeeler-osmosewaasser-auto-waschen"
+  | "tipps-krunn-waasser-goût-verbesseren"
+  | "kachen-mat-enthaertem-waasser";
 
-const articles: Record<Language, Record<ArticleId, ArticleData>> = {
+const articles: Record<Language, Partial<Record<ArticleId, ArticleData>>> = {
   fr: {
     "etat-des-lieux-durete-eau-luxembourg": {
       title: "État des lieux de la dureté de l'eau au Luxembourg",
@@ -245,7 +257,7 @@ Cuisiner avec de l'eau adoucie est non seulement sûr, mais offre également plu
     },
   },
   pt: {
-    "etat-des-lieux-durete-eau-luxembourg": {
+    "situacao-dureza-agua-luxemburgo": {
       title: "Situação da dureza da água no Luxemburgo",
       content: `O Luxemburgo, pequeno país no coração da Europa, enfrenta um desafio que a maioria dos seus habitantes conhece: uma água particularmente calcária. Este artigo propõe-lhe um panorama completo da situação da dureza da água no nosso país, as suas origens geológicas, os seus impactos no seu dia a dia e as soluções eficazes para remediar a situação.
 
@@ -347,7 +359,7 @@ Não espere que o calcário danifique os seus aparelhos ou a sua canalização. 
       date: "28 novembro 2025",
       image: waterHardnessImage,
     },
-    "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture": {
+    "beneficios-agua-osmotica-lavar-carro": {
       title: "Utilizar os benefícios da água osmótica para lavar o carro",
       content: `Se é proprietário de um carro e se preocupa com a sua aparência, sabe o quão importante é lavá-lo regularmente. Mas já considerou utilizar água osmótica para lavar o seu carro?
 
@@ -385,7 +397,7 @@ A água osmótica é uma excelente escolha para os apaixonados por automóveis q
       date: "14 outubro 2025",
       image: blogImage,
     },
-    "comment-ameliorer-le-gout-de-leau-du-robinet": {
+    "dicas-melhorar-sabor-agua-torneira": {
       title: "As nossas dicas para melhorar o sabor da água da torneira",
       content: `A água da torneira pode por vezes ter um sabor desagradável que pode dificultar o consumo diário. Isto pode dever-se a uma variedade de fatores como a qualidade da água, os tubos de chumbo, as impurezas, ou simplesmente um excesso de cloro.
 
@@ -420,7 +432,7 @@ Com um sistema de amaciamento de água Purefy, desfruta de uma água pura e agra
       date: "5 setembro 2025",
       image: tapWaterImage,
     },
-    "peut-on-cuisiner-avec-de-leau-adoucie": {
+    "cozinhar-agua-amaciada": {
       title: "O que saber antes de cozinhar com água amaciada",
       content: `Muitas pessoas hesitam em utilizar água amaciada na cozinha. Mas pode-se realmente cozinhar com água amaciada?
 
@@ -463,7 +475,7 @@ Cozinhar com água amaciada não só é seguro, como também oferece várias van
     },
   },
   lb: {
-    "etat-des-lieux-durete-eau-luxembourg": {
+    "standbild-waasserhaert-letzebuerg": {
       title: "Standbild vun der Waasserhäert zu Lëtzebuerg",
       content: `Lëtzebuerg, e klengt Land am Häerz vun Europa, steet virun enger Erausfuerderung déi déi meescht Awunner kennen: e besonnesch kalkhaltegt Waasser. Dësen Artikel bitt Iech e komplett Iwwerbléck iwwer d'Situatioun vun der Waasserhäert an eisem Land, hir geologesch Originen, hir Auswierkungen op Ären Alldag, a wierksam Léisunge fir d'Situatioun ze verbesseren.
 
@@ -565,7 +577,7 @@ Waart net bis de Kalk Är Apparater oder Är Sanitärinstallatioun beschiedegt. 
       date: "28. November 2025",
       image: waterHardnessImage,
     },
-    "utiliser-les-bienfaits-de-leau-osmosee-pour-laver-sa-voiture": {
+    "virdeeler-osmosewaasser-auto-waschen": {
       title: "D'Virdeeler vum Osmosewaasser fir Ären Auto ze wäschen",
       content: `Wann Dir en Autobesëtzer sidd, deem säin Ausgesinn wichteg ass, wësst Dir wéi wichteg et ass, en regelméisseg ze wäschen. Awer hutt Dir scho mol drun geduecht, Osmosewaasser fir Ären Auto ze benotzen?
 
@@ -603,7 +615,7 @@ Osmosewaasser ass eng exzellent Wiel fir Autopassionéiert déi professionell Re
       date: "14. Oktober 2025",
       image: blogImage,
     },
-    "comment-ameliorer-le-gout-de-leau-du-robinet": {
+    "tipps-krunn-waasser-goût-verbesseren": {
       title: "Eis Tipps fir de Goût vum Krunn-Waasser ze verbesseren",
       content: `D'Krunn-Waasser kann heiansdo en onangenehme Goût hunn deen den deegleche Konsum stéiert. Dëst kann un enger Rei vu Faktoren leien wéi d'Waasserqualitéit, d'Bläiréier, d'Onreinheeten, oder einfach ze vill Chlor.
 
@@ -638,7 +650,7 @@ Mat engem Purefy Waasserenthäerter-System genéisst Dir rent a gutt schmeckend 
       date: "5. September 2025",
       image: tapWaterImage,
     },
-    "peut-on-cuisiner-avec-de-leau-adoucie": {
+    "kachen-mat-enthaertem-waasser": {
       title: "Wat Dir wësse musst ier Dir mat enthäertem Waasser kacht",
       content: `Vill Leit zécken, enthäert Waasser an der Kichen ze benotzen. Awer kann ee wierklech mat enthäertem Waasser kachen?
 
