@@ -15,8 +15,32 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 5001
+localPort = 36445
+externalPort = 3002
+
+[[ports]]
+localPort = 36979
+externalPort = 3000
+
+[[ports]]
+localPort = 41989
 externalPort = 3001
+
+[[ports]]
+localPort = 42501
+externalPort = 5000
+
+[[ports]]
+localPort = 42757
+externalPort = 6000
+
+[[ports]]
+localPort = 43761
+externalPort = 3003
+
+[[ports]]
+localPort = 44507
+externalPort = 4200
 
 [env]
 PORT = "5000"
@@ -41,6 +65,3 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
-
-[workflows.workflow.metadata]
-outputType = "webview"
