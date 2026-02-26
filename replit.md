@@ -1,7 +1,7 @@
 # Purefy Luxembourg - Water Softener Solutions
 
 ## Overview
-Purefy Luxembourg is a web application designed for a water treatment company, specializing in water softeners. The platform aims to serve as a marketing and lead generation tool for residential, business, and industrial clients in Luxembourg. It features a multi-page application with seven pages showcasing company expertise, values, testimonials, and a quote request system. The design emphasizes trust, transparency, and conversion optimization, positioning Purefy as a professional service provider with a strong local identity.
+Purefy Luxembourg is a web application designed for a water treatment company, specializing in water softeners. The platform aims to serve as a marketing and lead generation tool for residential, business, and industrial clients in Luxembourg. It features a multi-page application with seven pages showcasing company expertise, values, testimonials, and a quote request system. The design follows a modern Lomma Webflow-inspired aesthetic with bento grid layouts, dark/light section alternation, bold uppercase typography, and rounded-2xl cards. The homepage features a full-bleed hero with dark wash and floating stats card, partner logos strip, bento feature hub, testimonial section, milestones stats, sector cards, FAQ accordion, and CTA section.
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
@@ -11,10 +11,20 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 The frontend is built with React 18 and TypeScript, utilizing Wouter for routing and Vite for fast builds. Styling is managed with Tailwind CSS and custom design tokens, complemented by Shadcn/ui (based on Radix UI) for accessible UI components. State management is handled by TanStack Query, and forms use React Hook Form with Zod validation. The architecture follows a component-based structure, emphasizes responsive design with a mobile-first approach, and uses strict TypeScript for type checking. All images are optimized to WebP format for performance.
 
+**Homepage Design (Lomma-inspired):** The homepage uses a modern bento grid layout with:
+- Full-bleed hero with dark wash gradient and floating white stats card (650€/an savings)
+- Partner logos strip on dark (#171717) background
+- Bento grid feature hub with mixed dark/light cards and image overlays
+- Testimonial section with quote card and YouTube video embed
+- Milestones stats section (650€, 30 years, 98%, 1000+)
+- Sectors section with image cards for Particuliers, Entreprises, Industries
+- FAQ accordion section with 5 questions about water softeners
+- Final CTA section
+
 **Mobile Responsiveness:** Progressive typography scaling across all breakpoints ensures optimal readability:
-- Hero titles: `text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl`
-- Hero section heights: `min-h-[500px] sm:min-h-[550px] md:min-h-[600px/650px]`
-- Statistics cards: Responsive padding (`p-4 sm:p-6`), progressive font sizes (`text-2xl sm:text-3xl md:text-4xl`), secondary text hidden on mobile (`hidden sm:block`)
+- Hero titles: `text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl` (font-black)
+- Hero section heights: `min-h-[550px] sm:min-h-[600px] md:min-h-[700px] lg:min-h-[800px]`
+- Bento grid cards: Responsive grid with `grid-cols-1 md:grid-cols-2` and `gap-4 md:gap-5`
 - Mobile navigation auto-closes when clicking navigation links for better UX
 
 **Animation System:** The site features a comprehensive scroll-triggered animation system using Framer Motion with Intersection Observer API. A reusable `Reveal` component wraps content sections to fade them in as users scroll. The system respects `prefers-reduced-motion` for accessibility, supports configurable delay for stagger effects on card grids, and includes a `ScrollToTop` component that automatically scrolls to the top on route changes. Animation variants (fadeIn, fadeInUp, fadeInDown) are centralized in `client/src/lib/animations.ts` for consistency.
