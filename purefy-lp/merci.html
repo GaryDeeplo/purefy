@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0077B6">
+<title>Merci — Purefy</title>
+<meta name="description" content="Merci pour votre demande de devis. Un expert Purefy vous recontacte sous 24 h.">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-var.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .merci { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--c-bg-alt); text-align: center; padding: 48px 20px; }
+  .merci__card { background: #fff; border-radius: var(--radius-lg); padding: 48px 32px; max-width: 560px; box-shadow: var(--shadow-lg); }
+  .merci__icon { width: 88px; height: 88px; border-radius: 50%; background: var(--c-success); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .merci__logo { height: 40px; margin-bottom: 24px; }
+  .merci__h { font-size: 28px; margin: 0 0 10px; color: var(--c-text); }
+  .merci__p { color: var(--c-text-soft); margin: 0 0 24px; font-size: 16px; }
+  .merci__next { background: var(--c-bg-alt); border-radius: var(--radius-md); padding: 20px; text-align: left; font-size: 14px; color: var(--c-text-soft); margin: 0 0 24px; }
+  .merci__next strong { color: var(--c-text); display: block; margin-bottom: 8px; }
+  .merci__next ol { margin: 0; padding-left: 20px; }
+  .merci__next li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<script>window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'merci_page_view' });</script>
+
+<main class="merci">
+  <div class="merci__card">
+    <picture>
+      <source srcset="assets/img/logo-purefy.webp" type="image/webp">
+      <img class="merci__logo" src="assets/img/logo-purefy.png" alt="Purefy" width="160" height="40">
+    </picture>
+    <div class="merci__icon" aria-hidden="true">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <h1 class="merci__h">Merci pour votre demande !</h1>
+    <p class="merci__p">Un expert Purefy vous contactera dans les <strong>24 heures</strong> pour planifier votre analyse gratuite à domicile.</p>
+
+    <div class="merci__next">
+      <strong>La suite, en 3 étapes :</strong>
+      <ol>
+        <li>Nous vous appelons pour convenir d'un créneau d'analyse.</li>
+        <li>Un technicien Purefy vient tester votre eau, gratuitement.</li>
+        <li>Vous recevez un devis personnalisé, sans engagement.</li>
+      </ol>
+    </div>
+
+    <p style="font-size:13px;color:var(--c-text-soft);margin:0;">
+      Besoin de nous joindre plus vite ?<br>
+      <a href="tel:+3243915045" style="color:var(--c-primary);font-weight:600;">+32 4 391 50 45</a>
+    </p>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script>
+  (function () {
+    /* Conversion secondaire : événement dédié merci_page */
+    var params = new URLSearchParams(location.search);
+    if (params.get('from') === 'lp') {
+      window.dataLayer.push({
+        event: 'generate_lead_confirmed',
+        value: (window.PUREFY_CONFIG && window.PUREFY_CONFIG.CONVERSION_VALUE) || 150,
+        currency: 'EUR'
+      });
+    }
+  })();
+</script>
+</body>
+</html>

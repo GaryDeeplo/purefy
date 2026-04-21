@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Landing page payante — pas d'indexation (évite cannibalisation du site principal)
