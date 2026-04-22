@@ -62,6 +62,24 @@ python3 -m http.server 8000
 
 ---
 
+## 🤖 Swap des assets bloqués en 1 commande
+
+Certaines ressources (vidéo YouTube, logo purefy.be, photos produit) n'ont pas pu être récupérées lors du build initial (allowlist sandbox). Un script est prêt pour les chercher automatiquement depuis ton PC :
+
+```bash
+cd purefy-lp
+bash scripts/fetch-assets.sh
+```
+
+Il installe `yt-dlp` + `ffmpeg` si absents (brew sur Mac, apt sur Linux), télécharge la vidéo YouTube témoignage, extrait 8 s de boucle hero + poster, tente de récupérer le logo depuis purefy.be, et imprime la liste des swaps manuels restants (avis Google, photo produit). **Idempotent** : sûr à relancer autant de fois que tu veux.
+
+Variables d'env pour customiser :
+```bash
+YT_URL="https://youtu.be/XXXX" YT_CLIP_START=10 YT_CLIP_DURATION=8 bash scripts/fetch-assets.sh
+```
+
+---
+
 ## ⚙️ Placeholders À REMPLACER avant mise en ligne
 
 Tout est centralisé dans **`assets/js/config.js`** :
